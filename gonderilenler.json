@@ -1,0 +1,24 @@
+{
+  "tarih": "2026-12-14",
+  "hisseler": [
+    "DOCO"
+  ],
+  "portfoy_uyarilari": [],
+  "gun_sonu_gonderildi": false,
+  "portfoy_zirveler": {
+    "CELHA": 32.1,
+    "PGSUS": 158.9,
+    "THYAO": 334.0
+  },
+  "haftalik_takip": {
+    "hafta": "2026-W50",
+    "karne_gonderildi": false,
+    "sinyaller": {
+      "DOCO": {
+        "giris_fiyat": 13320.0,
+        "tarih": "2026-12-14",
+        "puan": 81
+      }
+    }
+  }
+}
