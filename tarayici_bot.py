@@ -1,25 +1,43 @@
+import json
 import os
 import urllib.parse
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 import feedparser
 import pandas as pd
 import requests
 from google import genai
 
-# GitHub Secrets üzerinden okunan gizli bilgiler
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-MIN_HACIM_MILYON = 10  # En az 10 milyon TL günlük hacim
-TOP_N = 15             # Haber analizi yapılacak lider hisse sayısı
+MIN_HACIM_MILYON = 10
+TOP_N = 15
+HAFIZA_DOSYASI = "gonderilenler.json"
+
+
+def hafiza_yukle(bugun):
+    if os.path.exists(HAFIZA_DOSYASI):
+        try:
+            with open(HAFIZA_DOSYASI, "r", encoding="utf-8") as f:
+                veri = json.load(f)
+            if veri.get("tarih") == bugun:
+                return veri
+        except Exception:
+            pass
+    return {"tarih": bugun, "hisseler": [], "gun_sonu_gonderildi": False}
+
+
+def hafiza_kaydet(veri):
+    with open(HAFIZA_DOSYASI, "w", encoding="utf-8") as f:
+        json.dump(veri, f, ensure_ascii=False, indent=2)
 
 
 def telegram_gonder(mesaj):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print("HATA: TELEGRAM_TOKEN veya TELEGRAM_CHAT_ID eksik.")
-        return
+        return False
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
@@ -29,6 +47,7 @@ def telegram_gonder(mesaj):
     }
     resp = requests.post(url, json=payload, timeout=15)
     print("Telegram yanıtı:", resp.status_code, resp.text)
+    return resp.status_code == 200
 
 
 def tradingview_bist_cek():
@@ -180,43 +199,74 @@ def haber_puanla(kod):
 
 
 def main():
-    tr_saat = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M")
+    tr_simdi = datetime.now(timezone(timedelta(hours=3)))
+    bugun = tr_simdi.strftime("%Y-%m-%d")
+    tr_saat = tr_simdi.strftime("%d.%m.%Y %H:%M")
+
+    hafiza = hafiza_yukle(bugun)
+    gonderilen_set = set(hafiza["hisseler"])
+
     df = tradingview_bist_cek()
     if df.empty:
         print("Veri çekilemedi.")
         return
 
     df = df.sort_values(by=["OnPuan", "GoreceliGuc"], ascending=False).head(TOP_N)
-    olumlular = []
+    tum_adaylar = []
 
     for row in df.to_dict("records"):
         h_puan, h_ozet = haber_puanla(row["Hisse"])
-        toplam = max(0, min(100, row["OnPuan"] + h_puan))
-        if toplam >= 65 and row["EMA50Ustu"]:
-            row["Toplam"] = toplam
-            row["HaberPuan"] = h_puan
-            row["HaberOzet"] = h_ozet
-            olumlular.append(row)
+        row["Toplam"] = max(0, min(100, row["OnPuan"] + h_puan))
+        row["HaberPuan"] = h_puan
+        row["HaberOzet"] = h_ozet
+        tum_adaylar.append(row)
 
-    olumlular.sort(key=lambda x: x["Toplam"], reverse=True)
+    tum_adaylar.sort(key=lambda x: x["Toplam"], reverse=True)
 
-    if not olumlular:
-        print(f"[{tr_saat}] Olumlu sinyal veren hisse bulunamadı.")
-        return
+    # 1) GÜN İÇİ ANLIK SİNYALLER (Sadece bugün daha önce gönderilmemiş olumlular)
+    yeni_olumlular = [
+        h for h in tum_adaylar
+        if h["Toplam"] >= 65 and h["EMA50Ustu"] and h["Hisse"] not in gonderilen_set
+    ]
 
-    satirlar = [f"🟢 <b>BIST OLUMLU SİNYAL RAPORU</b> ({tr_saat})\n"]
-    for h in olumlular[:10]:  # Mesaj çok uzamasın diye en güçlü 10 hisse
-        satir = (
-            f"<b>{h['Hisse']}</b> | {h['Fiyat']} TL (%{h['Degisim']})\n"
-            f"• Puan: <b>{h['Toplam']}/100</b> (Tek:{h['Teknik']} Tem:{h['Temel']} Hab:{h['HaberPuan']})\n"
-            f"• RSI: {h['RSI']} | TV: {h['TV']} | Stop: {h['StopLoss']} TL\n"
-            f"• <a href=\"{h['Grafik']}\">Grafiği Aç</a>"
-        )
-        if h["HaberOzet"]:
-            satir += f"\n• <i>{h['HaberOzet']}</i>"
-        satirlar.append(satir + "\n")
+    if yeni_olumlular:
+        satirlar = [f"🟢 <b>YENİ BIST OLUMLU SİNYAL</b> ({tr_saat})\n"]
+        for h in yeni_olumlular[:10]:
+            satir = (
+                f"<b>{h['Hisse']}</b> | {h['Fiyat']} TL (%{h['Degisim']})\n"
+                f"• Puan: <b>{h['Toplam']}/100</b> (Tek:{h['Teknik']} Tem:{h['Temel']} Hab:{h['HaberPuan']})\n"
+                f"• RSI: {h['RSI']} | TV: {h['TV']} | Stop: {h['StopLoss']} TL\n"
+                f"• <a href=\"{h['Grafik']}\">Grafiği Aç</a>"
+            )
+            if h["HaberOzet"]:
+                satir += f"\n• <i>{h['HaberOzet']}</i>"
+            satirlar.append(satir + "\n")
 
-    telegram_gonder("\n".join(satirlar))
+        if telegram_gonder("\n".join(satirlar)):
+            for h in yeni_olumlular[:10]:
+                gonderilen_set.add(h["Hisse"])
+            hafiza["hisseler"] = sorted(gonderilen_set)
+    else:
+        print(f"[{tr_saat}] Yeni olumlu hisse yok (öncekiler zaten gönderildi).")
+
+    # 2) GÜN SONU KAPANIŞ RAPORU (Saat 18:10 sonrası günde 1 kez)
+    if tr_simdi.hour == 18 and tr_simdi.minute >= 10 and not hafiza["gun_sonu_gonderildi"]:
+        ozet_satirlar = [
+            f"📊 <b>BIST GÜN SONU KAPANIŞ ÖZETİ</b> ({tr_saat})\n",
+            f"Bugün toplam <b>{len(gonderilen_set)}</b> farklı hisse olumlu sinyal verdi.\n",
+            "<b>🏆 Günün En Yüksek Puanlı İlk 5 Hissesi:</b>\n",
+        ]
+        for i, h in enumerate(tum_adaylar[:5], 1):
+            ozet_satirlar.append(
+                f"{i}. <b>{h['Hisse']}</b> — {h['Fiyat']} TL (%{h['Degisim']}) | "
+                f"Puan: <b>{h['Toplam']}</b> | TV: {h['TV']} | "
+                f"<a href=\"{h['Grafik']}\">Grafik</a>"
+            )
+
+        if telegram_gonder("\n".join(ozet_satirlar)):
+            hafiza["gun_sonu_gonderildi"] = True
+
+    hafiza_kaydet(hafiza)
 
 
 if __name__ == "__main__":
