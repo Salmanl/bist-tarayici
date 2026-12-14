@@ -1,14 +1,21 @@
 {
   "tarih": "2026-12-14",
   "hisseler": [
-    "DOCO"
+    "CCOLA",
+    "DOCO",
+    "MPARK"
   ],
-  "portfoy_uyarilari": [],
+  "portfoy_uyarilari": [
+    "ENJSA"
+  ],
   "gun_sonu_gonderildi": false,
   "portfoy_zirveler": {
     "CELHA": 32.38,
     "PGSUS": 161.8,
-    "THYAO": 338.0
+    "THYAO": 338.0,
+    "ENJSA": 100.9,
+    "KTLEV": 14.47,
+    "MPARK": 446.0
   },
   "haftalik_takip": {
     "hafta": "2026-W50",
@@ -18,6 +25,16 @@
         "giris_fiyat": 13320.0,
         "tarih": "2026-12-14",
         "puan": 81
+      },
+      "CCOLA": {
+        "giris_fiyat": 80.1,
+        "tarih": "2026-12-14",
+        "puan": 75
+      },
+      "MPARK": {
+        "giris_fiyat": 445.5,
+        "tarih": "2026-12-14",
+        "puan": 75
       }
     }
   }
