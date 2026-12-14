@@ -8,14 +8,14 @@
   "portfoy_uyarilari": [
     "ENJSA"
   ],
-  "gun_sonu_gonderildi": false,
+  "gun_sonu_gonderildi": true,
   "portfoy_zirveler": {
     "CELHA": 32.38,
     "PGSUS": 161.8,
     "THYAO": 338.0,
-    "ENJSA": 100.9,
-    "KTLEV": 14.47,
-    "MPARK": 446.0
+    "ENJSA": 101.0,
+    "KTLEV": 14.56,
+    "MPARK": 447.75
   },
   "haftalik_takip": {
     "hafta": "2026-W50",
