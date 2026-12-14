@@ -20,9 +20,12 @@ HAFIZA_DOSYASI = "gonderilenler.json"
 
 # --- KENDİ PORTFÖYÜN (OTOMATİK %6 STOP + İZ SÜREN STOP + EMA20 TAKİBİ) ---
 PORTFOY = {
-    "CELHA": {"maliyet": 31.955, "stop": None},
-    "PGSUS": {"maliyet": 153.40, "stop": None},
-    "THYAO": {"maliyet": 322.75, "stop": None},
+    "CELHA": {"maliyet": 31.968, "adet": 18},
+    "ENJSA": {"maliyet": 100.900, "adet": 37},
+    "KTLEV": {"maliyet": 14.320, "adet": 300},
+    "MPARK": {"maliyet": 446.000, "adet": 11},
+    "PGSUS": {"maliyet": 153.400, "adet": 10},
+    "THYAO": {"maliyet": 322.750, "adet": 9},
 }
 
 
@@ -410,8 +413,11 @@ def portfoy_kontrol(portfoy_verileri, hafiza, tr_saat):
             continue
         v = portfoy_verileri[kod]
         fiyat = v["fiyat"]
-        maliyet = ayar.get("maliyet")
-        stop = ayar.get("stop") or (round(maliyet * 0.94, 2) if maliyet else None)
+        maliyet = ayar.get("maliyet") if isinstance(ayar, dict) else ayar
+        adet = ayar.get("adet", 0) if isinstance(ayar, dict) else 0
+        stop = (ayar.get("stop") if isinstance(ayar, dict) else None) or (
+            round(maliyet * 0.94, 2) if maliyet else None
+        )
         ema20 = v["ema20"]
 
         # Zirve fiyatını güncelle
@@ -436,11 +442,15 @@ def portfoy_kontrol(portfoy_verileri, hafiza, tr_saat):
             sebep.append(f"EMA20 ({ema20} TL) altına indi!")
 
         if sebep:
-            kar_zarar = (
-                f" | K/Z: %{round(((fiyat - maliyet) / maliyet) * 100, 1)}"
-                if maliyet
-                else ""
-            )
+            kar_zarar = ""
+            if maliyet:
+                kz_yuzde = round(((fiyat - maliyet) / maliyet) * 100, 1)
+                if adet > 0:
+                    kz_tl = round((fiyat - maliyet) * adet, 2)
+                    isaret = "+" if kz_tl >= 0 else ""
+                    kar_zarar = f" | K/Z: %{kz_yuzde} ({isaret}{kz_tl} TL)"
+                else:
+                    kar_zarar = f" | K/Z: %{kz_yuzde}"
             uyarilar.append(
                 f"🔴 <b>{kod}</b> — {fiyat} TL (%{v['degisim']}){kar_zarar}\n"
                 f"• {' '.join(sebep)}\n"
