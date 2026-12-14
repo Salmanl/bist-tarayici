@@ -384,7 +384,7 @@ def haber_puanla(kod):
             "İlk satırda sadece -10 ile +10 arası etki puanı yaz (örnek: PUAN: 6). "
             "İkinci satırda tek cümleyle Türkçe özet yaz."
         )
-        resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+        resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
         satirlar = resp.text.strip().splitlines()
         puan = 0
         ozet = ""
