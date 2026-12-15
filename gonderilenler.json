@@ -7,16 +7,17 @@
     "MHRGY"
   ],
   "portfoy_uyarilari": [
-    "ENJSA"
+    "ENJSA",
+    "KTLEV"
   ],
   "gun_sonu_gonderildi": false,
   "portfoy_zirveler": {
     "CELHA": 32.38,
-    "PGSUS": 162.7,
+    "PGSUS": 163.5,
     "THYAO": 338.0,
-    "ENJSA": 101.1,
+    "ENJSA": 101.2,
     "KTLEV": 14.56,
-    "MPARK": 455.0
+    "MPARK": 456.0
   },
   "haftalik_takip": {
     "hafta": "2026-W50",
