@@ -1,16 +1,15 @@
 {
-  "tarih": "2026-12-15",
+  "tarih": "2026-12-16",
   "hisseler": [
-    "AHGAZ",
     "CCOLA",
     "DOCO",
-    "MHRGY"
+    "MPARK"
   ],
   "portfoy_uyarilari": [
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": true,
+  "gun_sonu_gonderildi": false,
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 165.5,
