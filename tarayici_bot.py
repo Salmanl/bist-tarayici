@@ -24,8 +24,8 @@ HAFIZA_DOSYASI = "gonderilenler.json"
 TURKIYE_SAATI = timezone(timedelta(hours=3))
 
 # Tarama filtreleri (tek yerden kolayca degistirebilirsin)
-MIN_GUNLUK_HACIM_TL = 25_000_000       # Sig tahtalari eler (25 Milyon TL)
-MIN_PIYASA_DEGERI_TL = 1_500_000_000   # Cok kucuk/spekulatif tahtalari eler (1.5 Milyar TL)
+MIN_GUNLUK_HACIM_TL = 5_000_000       # Sig tahtalari eler (25 Milyon TL)
+MIN_PIYASA_DEGERI_TL = 500_000_000   # Cok kucuk/spekulatif tahtalari eler (1.5 Milyar TL)
 MAX_SEANS_ICI_SINYAL = 5               # Tek calistirmada en fazla kac yeni sinyal gitsin
 STOP_LOSS_YUZDE = 6.0                  # Portfoy sabit zarar kes (%)
 IZ_SUREN_STOP_YUZDE = 7.0              # +%10 kar sonrasi zirveden dusus uyarisi (%)
