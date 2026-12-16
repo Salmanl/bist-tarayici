@@ -51,13 +51,18 @@
     }
   },
   "gunluk_sinyaller": {
-    "2026-12-16": {}
+    "2026-12-16": {},
+    "2026-12-17": {}
   },
   "haftalik_kayitlar": [],
   "portfoy_alarmlar": {
     "2026-12-16": [
       "ENJSA_EMA20",
       "KTLEV_STOP"
+    ],
+    "2026-12-17": [
+      "KTLEV_STOP",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": ""
