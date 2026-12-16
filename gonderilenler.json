@@ -49,5 +49,16 @@
         "puan": 76
       }
     }
-  }
+  },
+  "gunluk_sinyaller": {
+    "2026-12-16": {}
+  },
+  "haftalik_kayitlar": [],
+  "portfoy_alarmlar": {
+    "2026-12-16": [
+      "ENJSA_EMA20",
+      "KTLEV_STOP"
+    ]
+  },
+  "haftalik_karne_gonderildi": ""
 }
