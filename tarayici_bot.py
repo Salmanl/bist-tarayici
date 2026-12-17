@@ -1,6 +1,7 @@
 import html
 import json
 import os
+import re
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -16,7 +17,7 @@ except ImportError:
 
 
 # =============================================================================
-# 1. AYARLAR VE PORTFOY TANIMLARI
+# 1. AYARLAR, PORTFOY VE OZEL IZLEME LISTESI
 # =============================================================================
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
@@ -26,16 +27,27 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 HAFIZA_DOSYASI = "gonderilenler.json"
 TURKIYE_SAATI = timezone(timedelta(hours=3))
 
-# Tarama filtreleri
+# Tarama ve risk filtreleri
 MIN_GUNLUK_HACIM_TL = 5_000_000        # 5 Milyon TL
 MIN_PIYASA_DEGERI_TL = 500_000_000     # 500 Milyon TL
-SIG_HACIM_UYARI_ESIGI = 25_000_000     # Elenmez, sadece Telegram'da uyari notu duser
-MAX_SEANS_ICI_SINYAL = 5               # Tek calistirmada en fazla kac yeni sinyal gitsin
-STOP_LOSS_YUZDE = 6.0                  # Portfoy sabit zarar kes (%)
+SIG_HACIM_UYARI_ESIGI = 25_000_000     # Elenmez, Telegram'da uyari notu duser
+MAX_HISSE_FIYATI_TL = 1_500.0          # Tek lot ust siniri (DOCO tipi hisseleri eler)
+SINYAL_SOGUMA_GUN = 5                  # Ayni hisse kac gun tekrar sinyal atmasin
+MAX_GUNLUK_PRIM_YUZDE = 7.5            # Tavana yaklasmis gec kalinmis hisseyi eler
+MIN_GUNLUK_DEGISIM_YUZDE = -2.0        # Gun ici sert satis baskisindaki hisseyi eler
+MAX_SEANS_ICI_SINYAL = 5               # Tek calistirmada en fazla yeni sinyal
+
+# Risk bazli lot hesabi
+ISLEM_BASI_MAX_RISK_TL = 300.0         # Stop olursa goze alinan en yuksek zarar (TL)
+ISLEM_BASI_MAX_BUTCE_TL = 3_000.0      # Tek trade pozisyonu icin tavan tutar (TL)
+
+# Portfoy koruma kurallari
+STOP_LOSS_YUZDE = 6.0                  # Sabit zarar kes (%)
 IZ_SUREN_STOP_YUZDE = 7.0              # +%10 kar sonrasi zirveden dusus uyarisi (%)
 
-# Mevcut portfoyun (cekirdek = uzun vade, trade = kisa vadeli kuralli islem)
+# Guncel 8 hisseli portfoy (cekirdek = uzun vade, trade = kisa vadeli kuralli islem)
 PORTFOY = {
+    "CCOLA": {"adet": 19,  "maliyet": 80.650,  "tip": "cekirdek"},
     "CELHA": {"adet": 18,  "maliyet": 31.968,  "tip": "trade"},
     "ENJSA": {"adet": 37,  "maliyet": 100.900, "tip": "cekirdek"},
     "KTLEV": {"adet": 300, "maliyet": 14.320,  "tip": "trade"},
@@ -45,11 +57,89 @@ PORTFOY = {
     "THYAO": {"adet": 9,   "maliyet": 322.750, "tip": "cekirdek"},
 }
 
+# Portfoy disi ozel kirilim + KAP izleme listesi
+IZLEME_LISTESI = {
+    "ATATP": {
+        "hedef_kirilim": 181.00,
+        "min_rvol": 1.30,
+        "not": "EMA200 üzeri hacimli trend dönüşü",
+    },
+}
+
+# (kelimeler, etiket, puan_etkisi, direkt_ele)
 KIRMIZI_BAYRAK_KURALLARI = [
-    (["vbts", "brüt takas", "tek fiyat", "emir paketi", "kredili işlem yasağı"], "VBTS / Tedbir Haberi", -8),
-    (["bedelli sermaye", "bedelli artırım"], "Bedelli Sermaye Artırımı", -6),
-    (["pay satış", "hisse satışı", "ortak satışı", "işlem gören tipe dönüşüm"], "Ortak/Pay Satış Baskısı", -5),
-    (["zarar açıkladı", "net zarar"], "Zarar Bilançosu Haberi", -4),
+    (
+        ["işlem yasağı", "yapay piyasa", "piyasa dolandırıcılığı", "suç duyurusu", "idari para cezası", "spk cezası"],
+        "SPK / İşlem Yasağı",
+        -10,
+        True,
+    ),
+    (
+        ["vbts", "brüt takas", "tek fiyat", "emir paketi", "kredili işlem yasağı"],
+        "VBTS / Tedbir Haberi",
+        -8,
+        True,
+    ),
+    (
+        ["yakın izleme", "gözaltı pazarı", "konkordato", "iflas"],
+        "Yakın İzleme / Konkordato",
+        -10,
+        True,
+    ),
+    (
+        ["bedelli sermaye", "bedelli artırım"],
+        "Bedelli Sermaye Artırımı",
+        -6,
+        False,
+    ),
+    (
+        ["pay satış", "hisse satışı", "ortak satışı", "işlem gören tipe dönüşüm"],
+        "Ortak/Pay Satış Baskısı",
+        -5,
+        False,
+    ),
+    (
+        ["zarar açıkladı", "net zarar"],
+        "Zarar Bilançosu Haberi",
+        -4,
+        False,
+    ),
+]
+
+OLUMLU_KAP_KURALLARI = [
+    (["yeni iş ilişkisi", "ihale kazandı", "sözleşme imzaladı", "sipariş aldı", "anlaşma imzaladı"], "Yeni İş / İhale"),
+    (["temettü", "kâr payı", "kar payı"], "Temettü / Kâr Payı"),
+    (["pay geri alım", "geri alım programı", "payların geri alınması"], "Pay Geri Alımı"),
+    (["bedelsiz sermaye", "bedelsiz artırım"], "Bedelsiz Sermaye"),
+    (["net kârını artırdı", "rekor kâr", "bilanço açıkladı", "finansal sonuçlar"], "Bilanço / Kâr Haberi"),
+]
+
+YALANLAMA_KELIMELERI = [
+    "yalanladı",
+    "yalanlandı",
+    "asılsız",
+    "iptal edildi",
+    "reddedildi",
+    "gerçeği yansıtmamaktadır",
+    "kaldırıldı",
+    "sona erdi",
+]
+
+GUVENILIR_KAYNAKLAR = [
+    "kap",
+    "foreks",
+    "bloomberg",
+    "ekonomim",
+    "investing",
+    "matriks",
+    "dünya",
+    "reuters",
+    "anadolu ajansı",
+    "ntv",
+    "paragaranti",
+    "midas",
+    "rotatborsa",
+    "rotaborsa",
 ]
 
 TV_SCAN_URL = "https://scanner.tradingview.com/turkey/scan"
@@ -57,6 +147,7 @@ TV_COLUMNS = [
     "name",
     "description",
     "sector",
+    "industry",
     "close",
     "open",
     "high",
@@ -72,12 +163,15 @@ TV_COLUMNS = [
     "EMA20",
     "EMA50",
     "EMA200",
+    "Perf.W",
+    "Perf.1M",
     "ChaikinMoneyFlow",
     "MoneyFlow",
     "relative_volume_10d_calc",
     "relative_volume_10d_calc|60",
     "price_earnings_ttm",
     "enterprise_value_ebitda_ttm",
+    "price_book_ratio",
     "return_on_equity",
     "operating_margin_ttm",
     "debt_to_equity",
@@ -89,7 +183,7 @@ TV_COLUMNS = [
 
 
 # =============================================================================
-# 2. YARDIMCI FONKSIYONLAR (ZAMAN, HAFIZA, TELEGRAM)
+# 2. YARDIMCI FONKSIYONLAR (ZAMAN, METIN, HAFIZA, TELEGRAM)
 # =============================================================================
 def simdi_tsi():
     return datetime.now(TURKIYE_SAATI)
@@ -104,6 +198,48 @@ def sayi(deger, varsayilan=0.0):
         return varsayilan
 
 
+def tr_kucult(metin):
+    if not metin:
+        return ""
+    return metin.replace("İ", "i").replace("I", "ı").lower()
+
+
+def sirket_kisa_adi_cikar(aciklama, sembol):
+    if not aciklama:
+        return ""
+    temiz = re.sub(r"[^A-Za-zÇĞİÖŞÜçğıöşü0-9\s]", " ", aciklama)
+    durak_kelimeler = {
+        "a", "s", "as", "aş", "t", "tas", "taş", "ve", "tic", "ticaret",
+        "san", "sanayi", "ltd", "sti", "şti", "anonim", "sirketi", "şirketi",
+        "turk", "türk", "holding", "yatirim", "yatırım", "ortakligi", "ortaklığı",
+    }
+    kelimeler = []
+    for k in temiz.split():
+        if tr_kucult(k) in durak_kelimeler or len(k) < 2:
+            continue
+        kelimeler.append(k)
+        if len(kelimeler) >= 2:
+            break
+    kisa = " ".join(kelimeler).strip()
+    if len(kisa) < 4 or tr_kucult(kisa) == tr_kucult(sembol):
+        return ""
+    return kisa
+
+
+def hisse_tipi_belirle(sembol, aciklama, sektor, endustri):
+    birlesik = tr_kucult(f"{aciklama} {sektor} {endustri}")
+    if sembol.endswith(("GYO", "GY")) or any(
+        k in birlesik for k in ["gyo", "gayrimenkul", "real estate", "reit"]
+    ):
+        return "GYO"
+    if any(
+        k in birlesik
+        for k in ["finance", "finans", "bank", "sigorta", "insurance", "leasing", "faktoring", "aracı kurum", "araci kurum", "tasarruf"]
+    ):
+        return "FINANS"
+    return "STANDART"
+
+
 def hafiza_yukle():
     varsayilan = {
         "gunluk_sinyaller": {},
@@ -111,6 +247,8 @@ def hafiza_yukle():
         "portfoy_zirveler": {},
         "portfoy_alarmlar": {},
         "portfoy_gorulen_haberler": {},
+        "izleme_alarmlar": {},
+        "izleme_gorulen_haberler": {},
         "gun_sonu_gonderildi": "",
         "haftalik_karne_gonderildi": "",
     }
@@ -129,7 +267,7 @@ def hafiza_yukle():
         return varsayilan
 
 
-def hafiza_kaydet(hafiza, bugun_str):
+def hafiza_kaydet(hafiza):
     sinir_tarih = (simdi_tsi() - timedelta(days=14)).strftime("%Y-%m-%d")
     hafiza["gunluk_sinyaller"] = {
         t: v for t, v in hafiza["gunluk_sinyaller"].items() if t >= sinir_tarih
@@ -137,14 +275,29 @@ def hafiza_kaydet(hafiza, bugun_str):
     hafiza["portfoy_alarmlar"] = {
         t: v for t, v in hafiza["portfoy_alarmlar"].items() if t >= sinir_tarih
     }
+    hafiza["izleme_alarmlar"] = {
+        t: v for t, v in hafiza["izleme_alarmlar"].items() if t >= sinir_tarih
+    }
     hafiza["portfoy_gorulen_haberler"] = {
         k: t for k, t in hafiza["portfoy_gorulen_haberler"].items() if t >= sinir_tarih
+    }
+    hafiza["izleme_gorulen_haberler"] = {
+        k: t for k, t in hafiza["izleme_gorulen_haberler"].items() if t >= sinir_tarih
     }
     hafiza["haftalik_kayitlar"] = [
         k for k in hafiza["haftalik_kayitlar"] if k.get("tarih", "") >= sinir_tarih
     ]
     with open(HAFIZA_DOSYASI, "w", encoding="utf-8") as f:
         json.dump(hafiza, f, ensure_ascii=False, indent=2)
+
+
+def sogumadaki_semboller(hafiza, gun_sayisi):
+    sinir = (simdi_tsi() - timedelta(days=gun_sayisi)).strftime("%Y-%m-%d")
+    sonuc = set()
+    for tarih, kayitlar in hafiza.get("gunluk_sinyaller", {}).items():
+        if tarih >= sinir and isinstance(kayitlar, dict):
+            sonuc.update(kayitlar.keys())
+    return sonuc
 
 
 def telegram_gonder(mesaj):
@@ -181,7 +334,7 @@ def telegram_gonder(mesaj):
 # 3. TRADINGVIEW VERI CEKME VE PIYASA REJIMI
 # =============================================================================
 def xu100_cek():
-    cols = ["close", "change", "EMA20", "EMA50", "RSI"]
+    cols = ["close", "change", "EMA20", "EMA50", "RSI", "Perf.W", "Perf.1M"]
     payload = {
         "symbols": {"tickers": ["BIST:XU100"]},
         "columns": cols,
@@ -213,14 +366,18 @@ def piyasa_rejimi_hesapla(xu100):
     else:
         rejim, esik, ikon = "SEÇİCİ / YATAY", 64, "🟡"
 
-    ozet = f"{ikon} <b>Piyasa Rejimi:</b> {rejim} | XU100: <code>{fiyat:,.0f}</code> ({degisim:+.2f}%) | Eşik: <b>{esik}</b>"
+    ozet = (
+        f"{ikon} <b>Piyasa Rejimi:</b> {rejim} | XU100: <code>{fiyat:,.0f}</code> "
+        f"({degisim:+.2f}%) | Eşik: <b>{esik}</b>"
+    )
     return rejim, esik, ozet
 
 
 def bist_hisselerini_cek():
+    # Depo sertifikalari (dr) haric, yalnizca normal BIST hisse senetleri (stock)
     payload = {
         "filter": [
-            {"left": "type", "operation": "in_range", "right": ["stock", "dr"]},
+            {"left": "type", "operation": "in_range", "right": ["stock"]},
             {"left": "close", "operation": "greater", "right": 0},
         ],
         "options": {"lang": "tr"},
@@ -241,18 +398,29 @@ def bist_hisselerini_cek():
 
 
 # =============================================================================
-# 4. CANLI HABER MOTORU (GOOGLE NEWS RSS + KIRMIZI BAYRAK + GEMINI)
+# 4. V2 CANLI HABER MOTORU (CIFT SORGU + SPK KALKANI + YALANLAMA + GEMINI)
 # =============================================================================
-def canli_haberleri_cek(sembol, limit=6, sadece_kritik=False):
+def canli_haberleri_cek(sembol, aciklama="", limit=7, sadece_kritik=False):
+    kisa_ad = sirket_kisa_adi_cikar(aciklama, sembol)
+    kimlik = f'("{sembol}" OR "{kisa_ad}")' if kisa_ad else f'"{sembol}"'
+
     sorgular = [
-        f'"{sembol}" (KAP OR VBTS OR "brüt takas" OR "tek fiyat" OR bedelli OR temettü OR ihale OR bilanço OR "pay alım" OR "pay satış") when:7d',
+        (
+            f'{kimlik} (KAP OR SPK OR VBTS OR "işlem yasağı" OR "yapay piyasa" OR "brüt takas" '
+            f'OR "tek fiyat" OR "yakın izleme" OR bedelli OR bedelsiz OR temettü OR ihale '
+            f'OR "yeni iş" OR bilanço OR "pay geri alım" OR "pay satış") when:7d'
+        ),
     ]
     if not sadece_kritik:
+        sorgular.append(
+            f'{kimlik} (hisse OR BIST OR borsa) '
+            f'(Bloomberg OR Foreks OR Ekonomim OR Investing OR Matriks OR Dünya OR KAP) when:10d'
+        )
         sorgular.append(f'"{sembol}" (hisse OR BIST OR borsa) when:14d')
 
     basliklar_goruldu = set()
     haberler = []
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; BISTTarayici/1.0)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; BISTTarayici/2.0)"}
 
     for sorgu in sorgular:
         if len(haberler) >= limit:
@@ -266,10 +434,12 @@ def canli_haberleri_cek(sembol, limit=6, sadece_kritik=False):
             kok = ET.fromstring(r.content)
             for item in kok.findall(".//item"):
                 baslik = (item.findtext("title") or "").strip()
-                if not baslik or baslik in basliklar_goruldu:
+                norm_baslik = tr_kucult(baslik)
+                if not baslik or norm_baslik in basliklar_goruldu:
                     continue
 
                 kaynak = (item.findtext("source") or "Finans").strip()
+                guvenilir = any(g in tr_kucult(kaynak) for g in GUVENILIR_KAYNAKLAR)
                 pub_raw = item.findtext("pubDate") or ""
                 try:
                     dt = parsedate_to_datetime(pub_raw)
@@ -279,56 +449,85 @@ def canli_haberleri_cek(sembol, limit=6, sadece_kritik=False):
                     tarih_str = "Güncel"
                     ts = 0.0
 
-                basliklar_goruldu.add(baslik)
+                basliklar_goruldu.add(norm_baslik)
                 haberler.append({
                     "baslik": baslik,
                     "kaynak": kaynak,
+                    "guvenilir": guvenilir,
                     "tarih": tarih_str,
                     "ts": ts,
                 })
         except Exception as e:
             print(f"[Haber RSS] {sembol} cekilemedi: {e}")
 
-    haberler.sort(key=lambda x: x["ts"], reverse=True)
+    # En yeni ve guvenilir kaynaklari one al
+    haberler.sort(key=lambda x: (x["ts"], 1 if x["guvenilir"] else 0), reverse=True)
     return haberler[:limit]
 
 
 def haber_kirmizi_bayrak_tara(haberler):
     uyarilar = []
     ceza = 0
-    tum_metin = " ".join(h["baslik"].lower() for h in haberler)
+    direkt_ele = False
+    yalanlama_notlari = []
 
-    for kelimeler, etiket, puan_etkisi in KIRMIZI_BAYRAK_KURALLARI:
-        if any(k in tum_metin for k in kelimeler):
-            uyarilar.append(etiket)
-            ceza += puan_etkisi
+    for haber in haberler:
+        metin = tr_kucult(haber["baslik"])
+        yalanlama_var = any(y in metin for y in YALANLAMA_KELIMELERI)
 
-    return uyarilar, max(-10, ceza)
+        for kelimeler, etiket, puan_etkisi, sert_eleme in KIRMIZI_BAYRAK_KURALLARI:
+            if any(k in metin for k in kelimeler):
+                if yalanlama_var:
+                    yalanlama_notlari.append(f"{etiket} (yalanlama/bitiş ifadesi var)")
+                    continue
+                if etiket not in uyarilar:
+                    uyarilar.append(etiket)
+                    ceza += puan_etkisi
+                if sert_eleme:
+                    direkt_ele = True
+
+    return {
+        "uyarilar": uyarilar,
+        "ceza": max(-10, ceza),
+        "direkt_ele": direkt_ele,
+        "yalanlama_notlari": list(dict.fromkeys(yalanlama_notlari)),
+    }
 
 
-def gemini_katalizor_puanla(sembol, aciklama, sektor, v):
-    haberler = canli_haberleri_cek(sembol, limit=6, sadece_kritik=False)
-    bayrak_uyarilar, bayrak_ceza = haber_kirmizi_bayrak_tara(haberler)
+def gemini_katalizor_puanla(sembol, aciklama, sektor):
+    haberler = canli_haberleri_cek(sembol, aciklama=aciklama, limit=7, sadece_kritik=False)
+    bayrak = haber_kirmizi_bayrak_tara(haberler)
+
+    # SPK islem yasagi, VBTS, yakin izleme veya konkordato varsa Gemini'ye bile girmeden ele
+    if bayrak["direkt_ele"]:
+        ozet = f"Doğrudan elendi: {', '.join(bayrak['uyarilar'])}"
+        return -10, ozet, bayrak["uyarilar"], True
 
     if not haberler:
-        return 0, "Son 14 günde öne çıkan yeni haber/KAP bulunamadı.", bayrak_uyarilar
+        return 0, "Son 14 günde öne çıkan yeni haber/KAP bulunamadı.", bayrak["uyarilar"], False
 
     haber_metni = "\n".join(
         f"- [{h['tarih']} | {h['kaynak']}] {h['baslik']}" for h in haberler
     )
+    bayrak_durumu = ", ".join(bayrak["uyarilar"]) if bayrak["uyarilar"] else "Yok"
+    yalanlama_durumu = ", ".join(bayrak["yalanlama_notlari"]) if bayrak["yalanlama_notlari"] else "Yok"
 
     if not GEMINI_API_KEY or genai is None:
-        return bayrak_ceza, f"Son haber: {haberler[0]['baslik'][:120]}", bayrak_uyarilar
+        ilk = haberler[0]
+        return bayrak["ceza"], f"[{ilk['kaynak']}] {ilk['baslik'][:120]}", bayrak["uyarilar"], False
 
     prompt = (
         f"Borsa Istanbul hissesi {sembol} ({aciklama}, Sektor: {sektor}) icin asagidaki "
-        f"GERCEK ve GUNCEL haber basliklarini analiz et.\n\n"
+        f"GERCEK, TARIHLI ve GUNCEL haber basliklarini analiz et.\n\n"
+        f"OTOMATIK BAYRAK TESPITI: {bayrak_durumu}\n"
+        f"YALANLAMA/BITIS KONTROLU: {yalanlama_durumu}\n\n"
         f"HABERLER:\n{haber_metni}\n\n"
-        f"Kural: Yeni ihale, guclu bilanco, pay geri alim, temettu, yatirim/kapasite artisi gibi "
-        f"somut olumlu katalizor varsa pozitif puan (+1 ile +10); VBTS tedbiri, bedelli, ortak satisi, "
-        f"zayif bilanco veya spekulatif uyari varsa negatif puan (-1 ile -10); siradan/notr haberlerde 0 ver.\n"
-        f"Sadece su JSON formatinda yanit ver, baska metin ekleme:\n"
-        f'{{"puan": 0, "yorum": "Haberlere dayali tek kisa Turkce ozet cumle"}}'
+        f"Kurallar:\n"
+        f"1. Son 7 gunde somut yeni is/ihale, guclu bilanco, pay geri alimi, temettu veya kapasite yatirimi varsa +1 ile +10 arasi puan ver.\n"
+        f"2. Bedelli, ortak satisi, zarar, SPK/VBTS riski veya olumsuz haber varsa -1 ile -10 arasi puan ver.\n"
+        f"3. Haber eskiyse, siradan piyasa yorumuysa veya sadece soylenti yalanlandiysa 0 ver.\n"
+        f"4. Sadece su JSON formatinda yanit ver, baska metin ekleme:\n"
+        f'{{"puan": 0, "yorum": "En kritik haberi ve kaynagini iceren tek kisa Turkce cumle"}}'
     )
 
     try:
@@ -340,20 +539,21 @@ def gemini_katalizor_puanla(sembol, aciklama, sektor, v):
         if bas != -1 and son != -1:
             veri = json.loads(metin[bas : son + 1])
             ai_puan = max(-10, min(10, int(veri.get("puan", 0))))
-            if bayrak_ceza < 0:
-                ai_puan = min(ai_puan, bayrak_ceza)
-            yorum = str(veri.get("yorum", "")).strip()[:170]
-            return ai_puan, yorum, bayrak_uyarilar
+            if bayrak["ceza"] < 0:
+                ai_puan = min(ai_puan, bayrak["ceza"])
+            yorum = str(veri.get("yorum", "")).strip()[:180]
+            return ai_puan, yorum, bayrak["uyarilar"], False
     except Exception as e:
         print(f"[Gemini] {sembol} haber analizi hatasi: {e}")
 
-    return bayrak_ceza, f"Son haber: {haberler[0]['baslik'][:120]}", bayrak_uyarilar
+    ilk = haberler[0]
+    return bayrak["ceza"], f"[{ilk['kaynak']}] {ilk['baslik'][:120]}", bayrak["uyarilar"], False
 
 
 # =============================================================================
-# 5. 100 PUANLIK SKOR MOTORU (35 TEKNIK + 20 PARA AKISI + 35 TEMEL + 10 HABER)
+# 5. V2 100 PUANLIK SKOR MOTORU (35 TEKNIK+RS + 20 PARA AKISI + 35 TEMEL + 10 HABER)
 # =============================================================================
-def teknik_puanla(v):
+def teknik_puanla(v, xu100):
     puan = 0
     etiketler = []
 
@@ -366,31 +566,31 @@ def teknik_puanla(v):
     di_pos = sayi(v.get("ADX+DI"))
     di_neg = sayi(v.get("ADX-DI"))
 
-    # A) EMA ve Minervini Trend Dizilimi (Max 15)
+    # A) EMA ve Minervini Trend Dizilimi (Max 14)
     if ema20 > 0 and ema50 > 0 and ema200 > 0:
         if fiyat > ema20 > ema50 > ema200:
-            puan += 15
+            puan += 14
             etiketler.append("Minervini Dizilim")
         elif fiyat > ema20 > ema50:
-            puan += 11
+            puan += 10
         elif fiyat > ema20:
             puan += 6
     elif ema20 > 0 and fiyat > ema20:
         puan += 7
 
-    # B) Trend Gucu ADX + Yon (Max 8)
+    # B) Trend Gucu ADX + Yon (Max 7)
     if adx >= 20 and di_pos > di_neg:
-        puan += 8
+        puan += 7
     elif adx >= 14 and di_pos > di_neg:
-        puan += 5
+        puan += 4
     elif di_pos > di_neg:
         puan += 2
 
-    # C) RSI Dengesi + Asiri Uzama Kontrolu (Max 12)
+    # C) RSI Dengesi + EMA20 Uzama Kontrolu (Max 10)
     if 52 <= rsi <= 68:
-        puan += 8
+        puan += 6
     elif 45 <= rsi < 52 or 68 < rsi <= 74:
-        puan += 5
+        puan += 4
     elif rsi > 78:
         puan -= 4
         etiketler.append("RSI Şişkin")
@@ -402,6 +602,24 @@ def teknik_puanla(v):
         elif uzama_orani > 0.15:
             puan -= 5
             etiketler.append("EMA20'den Uzamış")
+
+    # D) Endekse Gore Goreceli Guc - Relative Strength (Max +4, Min -3)
+    hisse_w = v.get("Perf.W")
+    hisse_m = v.get("Perf.1M")
+    xu_w = xu100.get("Perf.W")
+    xu_m = xu100.get("Perf.1M")
+    rs_fark_w = (sayi(hisse_w) - sayi(xu_w)) if (hisse_w is not None and xu_w is not None) else None
+    rs_fark_m = (sayi(hisse_m) - sayi(xu_m)) if (hisse_m is not None and xu_m is not None) else None
+
+    if rs_fark_w is not None and rs_fark_m is not None:
+        if rs_fark_w >= 2.0 and rs_fark_m >= 2.0:
+            puan += 4
+            etiketler.append("Endeks Lideri (RS+)")
+        elif rs_fark_w >= 2.0 or rs_fark_m >= 3.0:
+            puan += 2
+        elif rs_fark_w <= -4.0 and rs_fark_m <= -5.0:
+            puan -= 3
+            etiketler.append("Endeksten Zayıf")
 
     return max(0, min(35, puan)), etiketler
 
@@ -415,12 +633,11 @@ def para_akisi_puanla(v, sabah_seansi):
     close = sayi(v.get("close"))
     kapanis_gucu = (close - low) / (high - low) if (high - low) > 0 else 0.5
 
-    # A) CMF - Bos gelirse gun ici mum para akisi vekili ile hesapla (Max 8, Min -5)
+    # A) CMF (bos gelirse gun ici mum para akisi vekili ile hesaplar)
     cmf_ham = v.get("ChaikinMoneyFlow")
     if cmf_ham is not None:
         cmf_val = sayi(cmf_ham, 0.0)
     else:
-        # Gun ici Chaikin carpani (-0.25 ile +0.25 olceginde yedek hesap)
         cmf_val = (((close - low) - (high - close)) / (high - low) * 0.25) if (high - low) > 0 else 0.0
 
     if cmf_val >= 0.15:
@@ -434,7 +651,7 @@ def para_akisi_puanla(v, sabah_seansi):
         puan -= 5
         etiketler.append("Para Çıkışı")
 
-    # B) MFI - Hacim Agirlikli Momentum (Max 5, Min -3)
+    # B) MFI
     mfi_ham = v.get("MoneyFlow")
     mfi_val = sayi(mfi_ham, 50.0)
     if mfi_ham is not None:
@@ -446,7 +663,7 @@ def para_akisi_puanla(v, sabah_seansi):
             puan -= 3
             etiketler.append("MFI Aşırı Alım")
 
-    # C) RVOL + Kapanis Gucu (Saatlik bos gelirse gunluge otomatik duser) (Max 7, Min -6)
+    # C) RVOL + Kapanis Gucu (saatlik bos gelirse gunluge otomatik duser)
     rvol_gun = sayi(v.get("relative_volume_10d_calc"))
     rvol_saat = sayi(v.get("relative_volume_10d_calc|60"))
     if sabah_seansi and rvol_saat > 0:
@@ -481,56 +698,119 @@ def para_akisi_puanla(v, sabah_seansi):
     }
 
 
-def temel_puanla(v):
+def temel_puanla(v, hisse_tipi):
     puan = 0
     uyarilar = []
 
     fk = v.get("price_earnings_ttm")
     fd_favok = v.get("enterprise_value_ebitda_ttm")
+    pddd = v.get("price_book_ratio")
     roe = v.get("return_on_equity")
     faaliyet_marji = v.get("operating_margin_ttm")
     borc_ozkaynak = v.get("debt_to_equity")
     cari_oran = v.get("current_ratio")
     ciro_buyume = v.get("total_revenue_yoy_growth_ttm")
 
-    # A) Degerleme (Max 10)
-    if fk is not None and 0 < fk <= 15:
-        puan += 5
-    elif fk is not None and 15 < fk <= 28:
-        puan += 3
+    if hisse_tipi == "GYO":
+        # GYO'lar F/K ile degil gercek PD/DD + bilanço sagligi ile puanlanir
+        if pddd is not None and pddd > 0:
+            if pddd <= 0.65:
+                puan += 14
+            elif pddd <= 0.85:
+                puan += 9
+            elif pddd <= 1.00:
+                puan += 4
+            else:
+                puan -= 8
+                uyarilar.append(f"GYO Pahalı (PD/DD: {pddd:.2f})")
 
-    if fd_favok is not None and 0 < fd_favok <= 10:
-        puan += 5
-    elif fd_favok is not None and 10 < fd_favok <= 16:
-        puan += 3
+        if roe is not None and roe >= 20:
+            puan += 6
+        elif roe is not None and roe >= 10:
+            puan += 3
 
-    # B) Karlilik (Max 10)
-    if roe is not None and roe >= 22:
-        puan += 5
-    elif roe is not None and roe >= 12:
-        puan += 3
+        if faaliyet_marji is not None and faaliyet_marji >= 20:
+            puan += 5
+        elif faaliyet_marji is not None and faaliyet_marji >= 10:
+            puan += 3
 
-    if faaliyet_marji is not None and faaliyet_marji >= 12:
-        puan += 5
-    elif faaliyet_marji is not None and faaliyet_marji >= 6:
-        puan += 3
+        if borc_ozkaynak is not None and borc_ozkaynak <= 1.0:
+            puan += 5
+        elif borc_ozkaynak is not None and borc_ozkaynak <= 1.8:
+            puan += 2
 
-    # C) Mali Saglik (Max 8)
-    if borc_ozkaynak is not None and borc_ozkaynak <= 1.2:
-        puan += 4
-    elif borc_ozkaynak is not None and borc_ozkaynak <= 2.0:
-        puan += 2
+        if cari_oran is not None and cari_oran >= 1.3:
+            puan += 5
+        elif cari_oran is not None and cari_oran >= 1.0:
+            puan += 2
 
-    if cari_oran is not None and cari_oran >= 1.4:
-        puan += 4
-    elif cari_oran is not None and cari_oran >= 1.0:
-        puan += 2
+    elif hisse_tipi == "FINANS":
+        # Banka, sigorta ve finans sirketleri icin adil olcek (F/K + PD/DD + ROE + Buyume)
+        if fk is not None and 0 < fk <= 8:
+            puan += 10
+        elif fk is not None and 8 < fk <= 14:
+            puan += 6
+        elif fk is not None and 14 < fk <= 20:
+            puan += 3
 
-    # D) Ciro Buyumesi (Max 7)
-    if ciro_buyume is not None and ciro_buyume >= 35:
-        puan += 7
-    elif ciro_buyume is not None and ciro_buyume >= 18:
-        puan += 4
+        if pddd is not None and 0 < pddd <= 1.3:
+            puan += 10
+        elif pddd is not None and 1.3 < pddd <= 2.2:
+            puan += 6
+        elif pddd is not None and 2.2 < pddd <= 3.0:
+            puan += 3
+        elif pddd is not None and pddd > 3.5:
+            puan -= 4
+            uyarilar.append(f"Yüksek Finans PD/DD ({pddd:.2f})")
+
+        if roe is not None and roe >= 28:
+            puan += 10
+        elif roe is not None and roe >= 18:
+            puan += 6
+        elif roe is not None and roe >= 12:
+            puan += 3
+
+        if ciro_buyume is not None and ciro_buyume >= 35:
+            puan += 5
+        elif ciro_buyume is not None and ciro_buyume >= 18:
+            puan += 3
+
+    else:
+        # Standart sanayi, teknoloji, hizmet, perakende sirketleri
+        if fk is not None and 0 < fk <= 15:
+            puan += 5
+        elif fk is not None and 15 < fk <= 28:
+            puan += 3
+
+        if fd_favok is not None and 0 < fd_favok <= 10:
+            puan += 5
+        elif fd_favok is not None and 10 < fd_favok <= 16:
+            puan += 3
+
+        if roe is not None and roe >= 22:
+            puan += 5
+        elif roe is not None and roe >= 12:
+            puan += 3
+
+        if faaliyet_marji is not None and faaliyet_marji >= 12:
+            puan += 5
+        elif faaliyet_marji is not None and faaliyet_marji >= 6:
+            puan += 3
+
+        if borc_ozkaynak is not None and borc_ozkaynak <= 1.2:
+            puan += 4
+        elif borc_ozkaynak is not None and borc_ozkaynak <= 2.0:
+            puan += 2
+
+        if cari_oran is not None and cari_oran >= 1.4:
+            puan += 4
+        elif cari_oran is not None and cari_oran >= 1.0:
+            puan += 2
+
+        if ciro_buyume is not None and ciro_buyume >= 35:
+            puan += 7
+        elif ciro_buyume is not None and ciro_buyume >= 18:
+            puan += 4
 
     halka_acik = sayi(v.get("float_shares_outstanding"))
     toplam_pay = sayi(v.get("total_shares_outstanding_fundamental"))
@@ -549,12 +829,87 @@ def risk_ve_hedef_hesapla(fiyat, atr):
     hedef_2r = fiyat + (2.0 * risk)
     hedef_3r = fiyat + (3.0 * risk)
     risk_yuzde = (risk / fiyat) * 100
-    return stop, hedef_2r, hedef_3r, risk_yuzde
+
+    # Risk bazli pozisyon boyutlandirma (Max 300 TL stop zarari ve Max 3.000 TL islem tutari)
+    risk_lot = int(ISLEM_BASI_MAX_RISK_TL // risk)
+    butce_lot = int(ISLEM_BASI_MAX_BUTCE_TL // fiyat) if fiyat > 0 else 0
+    onerilen_lot = max(1, min(risk_lot, butce_lot)) if butce_lot >= 1 else 0
+    pozisyon_tutari = onerilen_lot * fiyat
+    gercek_risk_tl = onerilen_lot * risk
+
+    return {
+        "stop": stop,
+        "hedef_2r": hedef_2r,
+        "hedef_3r": hedef_3r,
+        "risk_yuzde": risk_yuzde,
+        "onerilen_lot": onerilen_lot,
+        "pozisyon_tutari": pozisyon_tutari,
+        "gercek_risk_tl": gercek_risk_tl,
+    }
+
+
+def portfoy_sektor_haritasi_olustur(hisse_haritasi):
+    sektor_map = {}
+    for sembol in PORTFOY:
+        v = hisse_haritasi.get(sembol)
+        sektor = (v.get("sector") or "").strip() if v else ""
+        if sektor:
+            sektor_map.setdefault(sektor, []).append(sembol)
+    return sektor_map
 
 
 # =============================================================================
-# 6. PORTFOY KORUMA KALKANI (FIYAT + CANLI KAP/VBTS HABER KALKANI)
+# 6. PORTFOY KORUMA KALKANI (FIYAT + OLUMSUZ & OLUMLU KAP ALARMLARI)
 # =============================================================================
+def haber_olay_kontrol_et(sembol, aciklama, tip_etiket, gorulen_haberler, bugun_alarmlar, bugun_str, mesaj_listesi):
+    haberler = canli_haberleri_cek(sembol, aciklama=aciklama, limit=6, sadece_kritik=True)
+    for haber in haberler:
+        haber_anahtar = f"{sembol}|{tr_kucult(haber['baslik'][:120])}"
+        if haber_anahtar in gorulen_haberler:
+            continue
+
+        metin = tr_kucult(haber["baslik"])
+        yalanlama_var = any(y in metin for y in YALANLAMA_KELIMELERI)
+
+        kirmizi_etiketler = [
+            etiket
+            for kelimeler, etiket, _, _ in KIRMIZI_BAYRAK_KURALLARI
+            if any(k in metin for k in kelimeler)
+        ]
+
+        if kirmizi_etiketler and not yalanlama_var:
+            gorulen_haberler[haber_anahtar] = bugun_str
+            ana_etiket = kirmizi_etiketler[0]
+            gunluk_anahtar = f"{sembol}_KIRMIZI_{ana_etiket}"
+            if gunluk_anahtar not in bugun_alarmlar:
+                mesaj_listesi.append(
+                    f"📢 <b>KAP KIRMIZI BAYRAK ({sembol} | {tip_etiket})</b>\n"
+                    f"Tür: <b>{html.escape(', '.join(kirmizi_etiketler))}</b>\n"
+                    f"Başlık: <i>{html.escape(haber['baslik'])}</i>\n"
+                    f"Kaynak: {html.escape(haber['kaynak'])} ({html.escape(haber['tarih'])})"
+                )
+                bugun_alarmlar.add(gunluk_anahtar)
+            continue
+
+        olumlu_etiketler = [
+            etiket
+            for kelimeler, etiket in OLUMLU_KAP_KURALLARI
+            if any(k in metin for k in kelimeler)
+        ]
+        if olumlu_etiketler and not kirmizi_etiketler:
+            gorulen_haberler[haber_anahtar] = bugun_str
+            ana_etiket = olumlu_etiketler[0]
+            gunluk_anahtar = f"{sembol}_OLUMLU_{ana_etiket}"
+            if gunluk_anahtar not in bugun_alarmlar:
+                mesaj_listesi.append(
+                    f"🌟 <b>OLUMLU KAP / HABER ({sembol} | {tip_etiket})</b>\n"
+                    f"Tür: <b>{html.escape(', '.join(olumlu_etiketler))}</b>\n"
+                    f"Başlık: <i>{html.escape(haber['baslik'])}</i>\n"
+                    f"Kaynak: {html.escape(haber['kaynak'])} ({html.escape(haber['tarih'])})"
+                )
+                bugun_alarmlar.add(gunluk_anahtar)
+
+
 def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
     bugun_alarmlar = set(hafiza["portfoy_alarmlar"].get(bugun_str, []))
     gorulen_haberler = hafiza.setdefault("portfoy_gorulen_haberler", {})
@@ -563,6 +918,7 @@ def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
     for sembol, bilgi in PORTFOY.items():
         tip = bilgi.get("tip", "trade").upper()
         veri = hisse_haritasi.get(sembol)
+        aciklama = (veri.get("description") or "") if veri else ""
 
         if veri:
             fiyat = sayi(veri.get("close"))
@@ -606,45 +962,81 @@ def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
                     )
                     bugun_alarmlar.add(ema_anahtar)
 
-        haberler = canli_haberleri_cek(sembol, limit=4, sadece_kritik=True)
-        for haber in haberler:
-            haber_anahtar = f"{sembol}|{haber['baslik'][:120]}"
-            if haber_anahtar in gorulen_haberler:
-                continue
-
-            baslik_kucuk = haber["baslik"].lower()
-            eslesen_etiketler = [
-                etiket
-                for kelimeler, etiket, _ in KIRMIZI_BAYRAK_KURALLARI
-                if any(k in baslik_kucuk for k in kelimeler)
-            ]
-            if not eslesen_etiketler:
-                continue
-
-            gorulen_haberler[haber_anahtar] = bugun_str
-            ana_etiket = eslesen_etiketler[0]
-            gunluk_haber_anahtar = f"{sembol}_HABER_{ana_etiket}"
-
-            if gunluk_haber_anahtar not in bugun_alarmlar:
-                yeni_mesajlar.append(
-                    f"📢 <b>KAP / HABER KIRMIZI BAYRAK ({sembol} | {tip})</b>\n"
-                    f"Tür: <b>{html.escape(', '.join(eslesen_etiketler))}</b>\n"
-                    f"Başlık: <i>{html.escape(haber['baslik'])}</i>\n"
-                    f"Kaynak: {html.escape(haber['kaynak'])} ({html.escape(haber['tarih'])})"
-                )
-                bugun_alarmlar.add(gunluk_haber_anahtar)
+        haber_olay_kontrol_et(
+            sembol, aciklama, tip, gorulen_haberler, bugun_alarmlar, bugun_str, yeni_mesajlar
+        )
 
     hafiza["portfoy_alarmlar"][bugun_str] = list(bugun_alarmlar)
     if yeni_mesajlar:
-        telegram_gonder("📌 <b>PORTFÖY KORUMA ALARMI</b>\n\n" + "\n\n".join(yeni_mesajlar))
-        print(f"[Portfoy] {len(yeni_mesajlar)} yeni koruma uyarisi gonderildi.")
+        telegram_gonder("📌 <b>PORTFÖY KORUMA VE KAP ALARMI</b>\n\n" + "\n\n".join(yeni_mesajlar))
+        print(f"[Portfoy] {len(yeni_mesajlar)} yeni uyari gonderildi.")
     else:
-        print(f"[Portfoy] Yeni alarm yok (Bugun daha once gonderilen alarm sayisi: {len(bugun_alarmlar)}).")
+        print(f"[Portfoy] Yeni alarm yok (Bugun daha once gonderilen: {len(bugun_alarmlar)}).")
+
+
+def izleme_listesi_kontrol_et(hisse_haritasi, hafiza, bugun_str, sabah_seansi):
+    if not IZLEME_LISTESI:
+        return
+
+    bugun_alarmlar = set(hafiza["izleme_alarmlar"].get(bugun_str, []))
+    gorulen_haberler = hafiza.setdefault("izleme_gorulen_haberler", {})
+    yeni_mesajlar = []
+
+    for sembol, kural in IZLEME_LISTESI.items():
+        veri = hisse_haritasi.get(sembol)
+        aciklama = (veri.get("description") or "") if veri else ""
+
+        if veri:
+            fiyat = sayi(veri.get("close"))
+            degisim = sayi(veri.get("change"))
+            rvol_gun = sayi(veri.get("relative_volume_10d_calc"))
+            rvol_saat = sayi(veri.get("relative_volume_10d_calc|60"))
+            aktif_rvol = rvol_saat if (sabah_seansi and rvol_saat > 0) else rvol_gun
+
+            hedef = kural["hedef_kirilim"]
+            min_rvol = kural.get("min_rvol", 1.2)
+            kirilim_anahtar = f"{sembol}_KIRILIM"
+
+            if fiyat >= hedef and aktif_rvol >= min_rvol and kirilim_anahtar not in bugun_alarmlar:
+                yeni_mesajlar.append(
+                    f"🎯 <b>KIRILIM ALARMI ({sembol})</b>\n"
+                    f"Fiyat: <code>{fiyat:.2f} TL</code> ({degisim:+.2f}%) ≥ Hedef: <code>{hedef:.2f} TL</code>\n"
+                    f"Hacim (RVOL): <code>{aktif_rvol:.2f}x</code> | Not: <i>{html.escape(kural.get('not', ''))}</i>"
+                )
+                bugun_alarmlar.add(kirilim_anahtar)
+
+        haber_olay_kontrol_et(
+            sembol, aciklama, "İZLEME", gorulen_haberler, bugun_alarmlar, bugun_str, yeni_mesajlar
+        )
+
+    hafiza["izleme_alarmlar"][bugun_str] = list(bugun_alarmlar)
+    if yeni_mesajlar:
+        telegram_gonder("👀 <b>ÖZEL İZLEME LİSTESİ ALARMI</b>\n\n" + "\n\n".join(yeni_mesajlar))
+        print(f"[Izleme] {len(yeni_mesajlar)} yeni izleme alarmi gonderildi.")
 
 
 # =============================================================================
-# 7. GUN SONU OZETI VE CUMA HAFTALIK KARNE
+# 7. GUN SONU OZETI VE AKILLI CUMA HAFTALIK KARNE (2R / STOP TAKIBI)
 # =============================================================================
+def haftalik_kayitlari_guncelle(hafiza, hisse_haritasi):
+    son_7_gun = (simdi_tsi() - timedelta(days=7)).strftime("%Y-%m-%d")
+    for k in hafiza.get("haftalik_kayitlar", []):
+        if k.get("tarih", "") < son_7_gun:
+            continue
+        v = hisse_haritasi.get(k.get("sembol"))
+        if not v:
+            continue
+        high = sayi(v.get("high"), sayi(v.get("close")))
+        low = sayi(v.get("low"), sayi(v.get("close")))
+        stop = sayi(k.get("stop"))
+        hedef_2r = sayi(k.get("hedef_2r"))
+
+        if hedef_2r > 0 and high >= hedef_2r and not k.get("stop_goruldu"):
+            k["hedef_2r_goruldu"] = True
+        if stop > 0 and low > 0 and low <= stop and not k.get("hedef_2r_goruldu"):
+            k["stop_goruldu"] = True
+
+
 def gun_sonu_ozeti_gonder(rejim_ozet, analiz_listesi, hisse_haritasi, bugun_str):
     en_iyiler = sorted(analiz_listesi, key=lambda x: x["on_puan"], reverse=True)[:5]
 
@@ -714,10 +1106,17 @@ def haftalik_karne_gonder(hafiza, hisse_haritasi):
         return
 
     sonuclar = []
+    hedef_2r_list = []
+    stop_list = []
+
     for k in kayitlar:
         sembol = k["sembol"]
         giris = sayi(k["fiyat"])
         guncel = sayi(hisse_haritasi.get(sembol, {}).get("close"))
+        if k.get("hedef_2r_goruldu"):
+            hedef_2r_list.append(sembol)
+        if k.get("stop_goruldu"):
+            stop_list.append(sembol)
         if giris > 0 and guncel > 0:
             getiri = ((guncel - giris) / giris) * 100
             sonuclar.append((sembol, k["tarih"], giris, guncel, getiri))
@@ -731,11 +1130,16 @@ def haftalik_karne_gonder(hafiza, hisse_haritasi):
     en_iyi = max(sonuclar, key=lambda x: x[4])
     en_kotu = min(sonuclar, key=lambda x: x[4])
 
+    hedef_str = f" ({', '.join(hedef_2r_list)})" if hedef_2r_list else ""
+    stop_str = f" ({', '.join(stop_list)})" if stop_list else ""
+
     mesaj = (
         f"📋 <b>HAFTALIK SİNYAL DENETİM KARNESİ</b>\n\n"
         f"• Toplam Sinyal: <b>{len(sonuclar)}</b>\n"
         f"• Pozitif Kapanan: <b>{kazanan}</b> (Başarı: <b>%{basari_orani:.1f}</b>)\n"
         f"• Ortalama Getiri: <b>{ort_getiri:+.2f}%</b>\n"
+        f"• 🎯 2R Hedefine Ulaşan: <b>{len(hedef_2r_list)}</b>{html.escape(hedef_str)}\n"
+        f"• 🛑 Stop Kıran: <b>{len(stop_list)}</b>{html.escape(stop_str)}\n"
         f"• En İyi Sinyal: <b>{en_iyi[0]}</b> ({en_iyi[4]:+.2f}%)\n"
         f"• En Zayıf Sinyal: <b>{en_kotu[0]}</b> ({en_kotu[4]:+.2f}%)"
     )
@@ -752,7 +1156,7 @@ def ana_calistir():
     sabah_seansi = (simdi.hour < 14) or (simdi.hour == 14 and simdi.minute < 30)
     gun_sonu_penceresi = (simdi.hour == 18 and simdi.minute >= 10) or (simdi.hour == 19 and simdi.minute == 0)
 
-    print(f"[Baslatildi] {simdi.strftime('%Y-%m-%d %H:%M TSI')}")
+    print(f"[Baslatildi - V2] {simdi.strftime('%Y-%m-%d %H:%M TSI')}")
     hafiza = hafiza_yukle()
 
     xu100 = xu100_cek()
@@ -760,24 +1164,32 @@ def ana_calistir():
 
     ham_hisseler = bist_hisselerini_cek()
     hisse_haritasi = {h["name"]: h for h in ham_hisseler}
+    portfoy_sektorleri = portfoy_sektor_haritasi_olustur(hisse_haritasi)
 
-    # Veri kalitesi teshisi (GitHub Actions loglarinda gorunur)
+    # Haftalik sinyallerin 2R / Stop durumlarini canli guncelle
+    haftalik_kayitlari_guncelle(hafiza, hisse_haritasi)
+
+    # Veri kalitesi teshisi
     dolu_cmf = sum(1 for h in ham_hisseler if h.get("ChaikinMoneyFlow") is not None)
     dolu_mfi = sum(1 for h in ham_hisseler if h.get("MoneyFlow") is not None)
     dolu_rvol_1g = sum(1 for h in ham_hisseler if h.get("relative_volume_10d_calc") is not None)
     dolu_rvol_1s = sum(1 for h in ham_hisseler if h.get("relative_volume_10d_calc|60") is not None)
     print(
-        f"[Teshis] Toplam BIST: {len(ham_hisseler)} | "
+        f"[Teshis] Toplam BIST (stock): {len(ham_hisseler)} | "
         f"CMF dolu: {dolu_cmf} | MFI dolu: {dolu_mfi} | "
         f"RVOL(1G) dolu: {dolu_rvol_1g} | RVOL(1S) dolu: {dolu_rvol_1s}"
     )
 
-    # 1) Portfoy koruma + canli haber kirmizi bayrak alarmlari
+    # 1) Portfoy koruma + olumlu/olumsuz KAP alarmlari
     portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str)
 
-    # 2) Tum BIST hisselerini 5M TL hacim ve 500M TL piyasa degeri filtresinden gecir
+    # 2) Ozel izleme listesi (ATATP vb.) kirilim ve KAP alarmlari
+    izleme_listesi_kontrol_et(hisse_haritasi, hafiza, bugun_str, sabah_seansi)
+
+    # 3) Tum BIST hisselerini likidite, fiyat ve piyasa degeri filtresinden gecir
     analiz_listesi = []
     for v in ham_hisseler:
+        sembol = v["name"]
         fiyat = sayi(v.get("close"))
         hacim_lot = sayi(v.get("volume"))
         hacim_tl = fiyat * hacim_lot
@@ -786,10 +1198,17 @@ def ana_calistir():
         aktif_hacim_esigi = (MIN_GUNLUK_HACIM_TL * 0.4) if sabah_seansi else MIN_GUNLUK_HACIM_TL
         if hacim_tl < aktif_hacim_esigi or piyasa_degeri < MIN_PIYASA_DEGERI_TL:
             continue
+        if fiyat > MAX_HISSE_FIYATI_TL:
+            continue
 
-        tek_puan, tek_etiket = teknik_puanla(v)
+        aciklama = v.get("description") or sembol
+        sektor = v.get("sector") or "Bilinmiyor"
+        endustri = v.get("industry") or ""
+        hisse_tipi = hisse_tipi_belirle(sembol, aciklama, sektor, endustri)
+
+        tek_puan, tek_etiket = teknik_puanla(v, xu100)
         akis = para_akisi_puanla(v, sabah_seansi)
-        tem_puan, tem_uyari = temel_puanla(v)
+        tem_puan, tem_uyari = temel_puanla(v, hisse_tipi)
 
         if not sabah_seansi and hacim_tl < SIG_HACIM_UYARI_ESIGI:
             tem_uyari.append(f"Sığ Hacim ({hacim_tl / 1_000_000:.1f}M TL)")
@@ -797,9 +1216,10 @@ def ana_calistir():
         on_puan = tek_puan + akis["puan"] + tem_puan  # Max 90
 
         analiz_listesi.append({
-            "sembol": v["name"],
-            "aciklama": v.get("description") or v["name"],
-            "sektor": v.get("sector") or "Bilinmiyor",
+            "sembol": sembol,
+            "aciklama": aciklama,
+            "sektor": sektor,
+            "hisse_tipi": hisse_tipi,
             "fiyat": fiyat,
             "degisim": sayi(v.get("change")),
             "atr": sayi(v.get("ATR")),
@@ -813,16 +1233,16 @@ def ana_calistir():
         })
 
     en_yuksek_5 = sorted(analiz_listesi, key=lambda x: x["on_puan"], reverse=True)[:5]
-    print(f"[Teshis] Likiditeyi gecen: {len(analiz_listesi)} | Rejim: {rejim} | Esik: {esik_puan}")
+    print(f"[Teshis] Filtreyi gecen: {len(analiz_listesi)} | Rejim: {rejim} | Esik: {esik_puan}")
     for x in en_yuksek_5:
         print(
-            f"  -> {x['sembol']}: OnSkor={x['on_puan']} "
+            f"  -> {x['sembol']} ({x['hisse_tipi']}): OnSkor={x['on_puan']} "
             f"(Tek={x['tek_puan']}, Akis={x['akis']['puan']}, Tem={x['tem_puan']}) | "
-            f"CMF={x['akis']['cmf']:.2f} | MFI={x['akis']['mfi']:.0f} | "
+            f"Deg={x['degisim']:+.2f}% | CMF={x['akis']['cmf']:.2f} | "
             f"RVOL({x['akis']['rvol_tipi']})={x['akis']['rvol']:.2f}x"
         )
 
-    # 3) Gun Sonu Ozeti & Cuma Haftalik Karne (18:10-19:00 TSI arasi gunde 1 kez)
+    # 4) Gun Sonu Ozeti & Cuma Haftalik Karne (18:10-19:00 TSI arasi gunde 1 kez)
     if gun_sonu_penceresi:
         if hafiza.get("gun_sonu_gonderildi") != bugun_str:
             gun_sonu_ozeti_gonder(rejim_ozet, analiz_listesi, hisse_haritasi, bugun_str)
@@ -832,56 +1252,82 @@ def ana_calistir():
             haftalik_karne_gonder(hafiza, hisse_haritasi)
             hafiza["haftalik_karne_gonderildi"] = hafta_str
 
-        hafiza_kaydet(hafiza, bugun_str)
+        hafiza_kaydet(hafiza)
         print("[Tamamlandi] Gun sonu akisi bitti.")
         return
 
-    # 4) Seans Ici Sinyal Secimi
+    # 5) Seans Ici Sinyal Secimi (5 gun soguma + tavan/dusuk prim korumasi)
     bugun_gonderilenler = hafiza["gunluk_sinyaller"].setdefault(bugun_str, {})
+    soguma_seti = sogumadaki_semboller(hafiza, SINYAL_SOGUMA_GUN)
+
     adaylar = [
         x for x in analiz_listesi
-        if x["sembol"] not in bugun_gonderilenler
+        if x["sembol"] not in soguma_seti
+        and x["sembol"] not in PORTFOY
         and not x["akis"]["dagitim_riski"]
         and x["akis"]["cmf"] > -0.02
+        and MIN_GUNLUK_DEGISIM_YUZDE <= x["degisim"] <= MAX_GUNLUK_PRIM_YUZDE
         and x["on_puan"] >= (esik_puan - 8)
     ]
     adaylar.sort(key=lambda x: x["on_puan"], reverse=True)
     print(f"[Teshis] Gemini on elemesine giren aday sayisi: {len(adaylar)}")
 
     gonderilen_sayisi = 0
-    for aday in adaylar[: MAX_SEANS_ICI_SINYAL * 2]:
+    for aday in adaylar[: MAX_SEANS_ICI_SINYAL * 3]:
         if gonderilen_sayisi >= MAX_SEANS_ICI_SINYAL:
             break
 
-        haber_puan, haber_yorum, haber_uyarilari = gemini_katalizor_puanla(
-            aday["sembol"], aday["aciklama"], aday["sektor"], aday["ham"]
+        haber_puan, haber_yorum, haber_uyarilari, direkt_ele = gemini_katalizor_puanla(
+            aday["sembol"], aday["aciklama"], aday["sektor"]
         )
+        if direkt_ele:
+            print(f"  [Elendi - Kirmizi Bayrak] {aday['sembol']}: {haber_yorum}")
+            continue
+
         toplam_puan = max(0, min(100, aday["on_puan"] + haber_puan))
-        print(f"  [Aday] {aday['sembol']}: OnSkor={aday['on_puan']} + Haber={haber_puan:+d} => Toplam={toplam_puan} (Esik={esik_puan})")
+        print(
+            f"  [Aday] {aday['sembol']}: OnSkor={aday['on_puan']} + Haber={haber_puan:+d} "
+            f"=> Toplam={toplam_puan} (Esik={esik_puan})"
+        )
 
         if toplam_puan < esik_puan:
             continue
 
         tum_uyarilar = list(dict.fromkeys(aday["uyarilar"] + haber_uyarilari))
-        stop, hedef_2r, hedef_3r, risk_yuzde = risk_ve_hedef_hesapla(aday["fiyat"], aday["atr"])
+        risk = risk_ve_hedef_hesapla(aday["fiyat"], aday["atr"])
         akis = aday["akis"]
+
+        # Sektor cakisma kontrolu
+        ayni_sektor_hisseler = portfoy_sektorleri.get(aday["sektor"], [])
+        if ayni_sektor_hisseler:
+            sektor_notu = f"⚠️ <b>Sektör Çakışması:</b> Portföyde zaten {', '.join(ayni_sektor_hisseler)} var"
+        else:
+            sektor_notu = "✨ <b>Portföy Uyumu:</b> Yeni sektör (çeşitlilik katkısı)"
 
         etiket_str = ", ".join(aday["etiketler"]) if aday["etiketler"] else "Standart Trend"
         uyari_satiri = f"\n⚠️ <b>Risk Notu:</b> {html.escape(', '.join(tum_uyarilar))}" if tum_uyarilar else ""
         yorum_satiri = f"\n📰 <b>Haber / AI ({haber_puan:+d}):</b> {html.escape(haber_yorum)}" if haber_yorum else ""
+        lot_satiri = (
+            f"\n📐 <b>Önerilen Boyut:</b> <code>{risk['onerilen_lot']} lot</code> "
+            f"(~<code>{risk['pozisyon_tutari']:,.0f} TL</code> | Stop riski: ~<code>{risk['gercek_risk_tl']:.0f} TL</code>)"
+            if risk["onerilen_lot"] > 0
+            else ""
+        )
 
         mesaj = (
             f"🚀 <b>BIST SİNYAL: {html.escape(aday['sembol'])}</b> ({html.escape(aday['sektor'])})\n"
             f"<i>{html.escape(aday['aciklama'])}</i>\n\n"
             f"💵 <b>Fiyat:</b> <code>{aday['fiyat']:.2f} TL</code> ({aday['degisim']:+.2f}%)\n"
             f"⭐ <b>Toplam Puan:</b> <b>{toplam_puan}/100</b> "
-            f"(Tek: {aday['tek_puan']}/35 | Akış: {akis['puan']}/20 | Tem: {aday['tem_puan']}/35)\n"
+            f"(Tek+RS: {aday['tek_puan']}/35 | Akış: {akis['puan']}/20 | Tem: {aday['tem_puan']}/35)\n"
             f"💰 <b>Para Akışı:</b> CMF <code>{akis['cmf']:.2f}</code> | "
             f"MFI <code>{akis['mfi']:.0f}</code> | RVOL({akis['rvol_tipi']}) <code>{akis['rvol']:.2f}x</code>\n"
-            f"🏷️ <b>Öne Çıkan:</b> {html.escape(etiket_str)}\n\n"
-            f"🛑 <b>Stop (ATR):</b> <code>{stop:.2f} TL</code> (-%{risk_yuzde:.1f})\n"
-            f"🎯 <b>1. Hedef (2R):</b> <code>{hedef_2r:.2f} TL</code> <i>(%50 kâr al + stopu maliyete çek)</i>\n"
-            f"🎯 <b>2. Hedef (3R):</b> <code>{hedef_3r:.2f} TL</code>"
+            f"🏷️ <b>Öne Çıkan:</b> {html.escape(etiket_str)}\n"
+            f"{sektor_notu}\n\n"
+            f"🛑 <b>Stop (ATR):</b> <code>{risk['stop']:.2f} TL</code> (-%{risk['risk_yuzde']:.1f})\n"
+            f"🎯 <b>1. Hedef (2R):</b> <code>{risk['hedef_2r']:.2f} TL</code> <i>(%50 kâr al + stopu maliyete çek)</i>\n"
+            f"🎯 <b>2. Hedef (3R):</b> <code>{risk['hedef_3r']:.2f} TL</code>"
+            f"{lot_satiri}"
             f"{uyari_satiri}"
             f"{yorum_satiri}"
         )
@@ -890,19 +1336,23 @@ def ana_calistir():
             bugun_gonderilenler[aday["sembol"]] = {
                 "fiyat": aday["fiyat"],
                 "puan": toplam_puan,
-                "stop": round(stop, 2),
-                "hedef_2r": round(hedef_2r, 2),
+                "stop": round(risk["stop"], 2),
+                "hedef_2r": round(risk["hedef_2r"], 2),
             }
             hafiza["haftalik_kayitlar"].append({
                 "tarih": bugun_str,
                 "sembol": aday["sembol"],
                 "fiyat": aday["fiyat"],
                 "puan": toplam_puan,
+                "stop": round(risk["stop"], 2),
+                "hedef_2r": round(risk["hedef_2r"], 2),
+                "hedef_2r_goruldu": False,
+                "stop_goruldu": False,
             })
             gonderilen_sayisi += 1
 
-    hafiza_kaydet(hafiza, bugun_str)
-    print(f"[Tamamlandi] Rejim: {rejim} | Esik: {esik_puan} | Gonderilen yeni sinyal: {gonderilen_sayisi}")
+    hafiza_kaydet(hafiza)
+    print(f"[Tamamlandi - V2] Rejim: {rejim} | Esik: {esik_puan} | Gonderilen yeni sinyal: {gonderilen_sayisi}")
 
 
 if __name__ == "__main__":
