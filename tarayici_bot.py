@@ -40,6 +40,7 @@ PORTFOY = {
     "ENJSA": {"adet": 37,  "maliyet": 100.900, "tip": "cekirdek"},
     "KTLEV": {"adet": 300, "maliyet": 14.320,  "tip": "trade"},
     "MPARK": {"adet": 11,  "maliyet": 446.000, "tip": "cekirdek"},
+    "PCILT": {"adet": 200, "maliyet": 27.322,  "tip": "cekirdek"},
     "PGSUS": {"adet": 10,  "maliyet": 153.400, "tip": "cekirdek"},
     "THYAO": {"adet": 9,   "maliyet": 322.750, "tip": "cekirdek"},
 }
