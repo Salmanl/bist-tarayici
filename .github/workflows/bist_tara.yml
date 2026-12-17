@@ -1,42 +1,55 @@
 name: BIST Otomatik Tarayici
 
 on:
-  schedule:
-    # Hafta ici (Pzt-Cum) 10:00-18:30 (TSI) her 30 dakikada bir
-    - cron: '*/30 7-15 * * 1-5'
-    # Gun sonu kapanis ozeti icin ozel tetikleyici (18:15 TSI)
-    - cron: '15 15 * * 1-5'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: bist-tarayici-lock
+  cancel-in-progress: false
+
 jobs:
   tara:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Kodlari indir
+      - name: Depoyu indir
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Python kur
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Kutuphaneleri yukle
-        run: pip install -r requirements.txt
+      - name: Kütüphaneleri yükle
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          pip install requests google-genai
 
-      - name: BIST Tarayiciyi Calistir
+      - name: Tarayıcı botu çalıştır
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python tarayici_bot.py
 
-      - name: Gunluk hafizayi kaydet
+      - name: Hafıza dosyasını (gonderilenler.json) kaydet
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add gonderilenler.json
-          git diff --staged --quiet || git commit -m "Gunluk sinyal hafizasi guncellendi"
-          git push
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f gonderilenler.json ]; then
+            git add gonderilenler.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Hafıza güncellendi [skip ci]"
+              git pull --rebase origin main
+              git push origin main
+            else
+              echo "gonderilenler.json dosyasında değişiklik yok."
+            fi
+          fi
