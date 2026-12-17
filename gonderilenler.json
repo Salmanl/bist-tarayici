@@ -52,17 +52,67 @@
   },
   "gunluk_sinyaller": {
     "2026-12-16": {},
-    "2026-12-17": {}
+    "2026-12-17": {
+      "EGEGY": {
+        "fiyat": 19.78,
+        "puan": 71,
+        "stop": 17.81,
+        "hedef_2r": 23.72
+      },
+      "DOCO": {
+        "fiyat": 13217.5,
+        "puan": 82,
+        "stop": 12507.17,
+        "hedef_2r": 14638.16
+      },
+      "ATATP": {
+        "fiyat": 187.6,
+        "puan": 72,
+        "stop": 170.2,
+        "hedef_2r": 222.39
+      },
+      "PCILT": {
+        "fiyat": 27.3,
+        "puan": 74,
+        "stop": 25.14,
+        "hedef_2r": 31.63
+      }
+    }
   },
-  "haftalik_kayitlar": [],
+  "haftalik_kayitlar": [
+    {
+      "tarih": "2026-12-17",
+      "sembol": "EGEGY",
+      "fiyat": 19.78,
+      "puan": 71
+    },
+    {
+      "tarih": "2026-12-17",
+      "sembol": "DOCO",
+      "fiyat": 13217.5,
+      "puan": 82
+    },
+    {
+      "tarih": "2026-12-17",
+      "sembol": "ATATP",
+      "fiyat": 187.6,
+      "puan": 72
+    },
+    {
+      "tarih": "2026-12-17",
+      "sembol": "PCILT",
+      "fiyat": 27.3,
+      "puan": 74
+    }
+  ],
   "portfoy_alarmlar": {
     "2026-12-16": [
       "ENJSA_EMA20",
       "KTLEV_STOP"
     ],
     "2026-12-17": [
-      "ENJSA_EMA20",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "",
