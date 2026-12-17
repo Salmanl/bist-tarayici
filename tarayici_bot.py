@@ -2,7 +2,10 @@ import html
 import json
 import os
 import time
+import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 import requests
 
@@ -23,9 +26,10 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 HAFIZA_DOSYASI = "gonderilenler.json"
 TURKIYE_SAATI = timezone(timedelta(hours=3))
 
-# Tarama filtreleri (tek yerden kolayca degistirebilirsin)
-MIN_GUNLUK_HACIM_TL = 5_000_000       # Sig tahtalari eler (25 Milyon TL)
-MIN_PIYASA_DEGERI_TL = 500_000_000   # Cok kucuk/spekulatif tahtalari eler (1.5 Milyar TL)
+# Tarama filtreleri
+MIN_GUNLUK_HACIM_TL = 5_000_000        # 5 Milyon TL
+MIN_PIYASA_DEGERI_TL = 500_000_000     # 500 Milyon TL
+SIG_HACIM_UYARI_ESIGI = 25_000_000     # Elenmez, sadece Telegram'da uyari notu duser
 MAX_SEANS_ICI_SINYAL = 5               # Tek calistirmada en fazla kac yeni sinyal gitsin
 STOP_LOSS_YUZDE = 6.0                  # Portfoy sabit zarar kes (%)
 IZ_SUREN_STOP_YUZDE = 7.0              # +%10 kar sonrasi zirveden dusus uyarisi (%)
@@ -39,6 +43,14 @@ PORTFOY = {
     "PGSUS": {"adet": 10,  "maliyet": 153.400, "tip": "cekirdek"},
     "THYAO": {"adet": 9,   "maliyet": 322.750, "tip": "cekirdek"},
 }
+
+# Hem tarama adaylarinda hem portfoy kalkaninda kullanilan kirmizi bayrak kurallari
+KIRMIZI_BAYRAK_KURALLARI = [
+    (["vbts", "brüt takas", "tek fiyat", "emir paketi", "kredili işlem yasağı"], "VBTS / Tedbir Haberi", -8),
+    (["bedelli sermaye", "bedelli artırım"], "Bedelli Sermaye Artırımı", -6),
+    (["pay satış", "hisse satışı", "ortak satışı", "işlem gören tipe dönüşüm"], "Ortak/Pay Satış Baskısı", -5),
+    (["zarar açıkladı", "net zarar"], "Zarar Bilançosu Haberi", -4),
+]
 
 TV_SCAN_URL = "https://scanner.tradingview.com/turkey/scan"
 TV_COLUMNS = [
@@ -98,6 +110,7 @@ def hafiza_yukle():
         "haftalik_kayitlar": [],
         "portfoy_zirveler": {},
         "portfoy_alarmlar": {},
+        "portfoy_gorulen_haberler": {},
         "gun_sonu_gonderildi": "",
         "haftalik_karne_gonderildi": "",
     }
@@ -117,13 +130,15 @@ def hafiza_yukle():
 
 
 def hafiza_kaydet(hafiza, bugun_str):
-    # Eski gunluk kayitlari 14 gunden sonra temizle (dosya sismesin)
     sinir_tarih = (simdi_tsi() - timedelta(days=14)).strftime("%Y-%m-%d")
     hafiza["gunluk_sinyaller"] = {
         t: v for t, v in hafiza["gunluk_sinyaller"].items() if t >= sinir_tarih
     }
     hafiza["portfoy_alarmlar"] = {
         t: v for t, v in hafiza["portfoy_alarmlar"].items() if t >= sinir_tarih
+    }
+    hafiza["portfoy_gorulen_haberler"] = {
+        k: t for k, t in hafiza["portfoy_gorulen_haberler"].items() if t >= sinir_tarih
     }
     hafiza["haftalik_kayitlar"] = [
         k for k in hafiza["haftalik_kayitlar"] if k.get("tarih", "") >= sinir_tarih
@@ -138,7 +153,6 @@ def telegram_gonder(mesaj):
         return False
 
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    # Telegram 4096 karakter siniri icin guvenli parcalama
     parcalar = [mesaj[i : i + 3900] for i in range(0, len(mesaj), 3900)]
     basarili = True
     for parca in parcalar:
@@ -224,7 +238,119 @@ def bist_hisselerini_cek():
 
 
 # =============================================================================
-# 4. 100 PUANLIK SKOR MOTORU (35 TEKNIK + 20 PARA AKISI + 35 TEMEL + 10 HABER)
+# 4. CANLI HABER MOTORU (GOOGLE NEWS RSS + KIRMIZI BAYRAK + GEMINI)
+# =============================================================================
+def canli_haberleri_cek(sembol, limit=6, sadece_kritik=False):
+    """Google News TR RSS uzerinden son 7-14 gunun KAP, VBTS ve finans haberlerini ceker."""
+    sorgular = [
+        f'"{sembol}" (KAP OR VBTS OR "brüt takas" OR "tek fiyat" OR bedelli OR temettü OR ihale OR bilanço OR "pay alım" OR "pay satış") when:7d',
+    ]
+    if not sadece_kritik:
+        sorgular.append(f'"{sembol}" (hisse OR BIST OR borsa) when:14d')
+
+    basliklar_goruldu = set()
+    haberler = []
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; BISTTarayici/1.0)"}
+
+    for sorgu in sorgular:
+        if len(haberler) >= limit:
+            break
+        encoded = urllib.parse.quote_plus(sorgu)
+        url = f"https://news.google.com/rss/search?q={encoded}&hl=tr&gl=TR&ceid=TR:tr"
+        try:
+            r = requests.get(url, headers=headers, timeout=10)
+            if r.status_code != 200:
+                continue
+            kok = ET.fromstring(r.content)
+            for item in kok.findall(".//item"):
+                baslik = (item.findtext("title") or "").strip()
+                if not baslik or baslik in basliklar_goruldu:
+                    continue
+
+                kaynak = (item.findtext("source") or "Finans").strip()
+                pub_raw = item.findtext("pubDate") or ""
+                try:
+                    dt = parsedate_to_datetime(pub_raw)
+                    tarih_str = dt.astimezone(TURKIYE_SAATI).strftime("%d.%m %H:%M")
+                    ts = dt.timestamp()
+                except Exception:
+                    tarih_str = "Güncel"
+                    ts = 0.0
+
+                basliklar_goruldu.add(baslik)
+                haberler.append({
+                    "baslik": baslik,
+                    "kaynak": kaynak,
+                    "tarih": tarih_str,
+                    "ts": ts,
+                })
+        except Exception as e:
+            print(f"[Haber RSS] {sembol} cekilemedi: {e}")
+
+    haberler.sort(key=lambda x: x["ts"], reverse=True)
+    return haberler[:limit]
+
+
+def haber_kirmizi_bayrak_tara(haberler):
+    """Kritik KAP/VBTS risklerini yapay zekaya birakmadan kesin olarak yakalar."""
+    uyarilar = []
+    ceza = 0
+    tum_metin = " ".join(h["baslik"].lower() for h in haberler)
+
+    for kelimeler, etiket, puan_etkisi in KIRMIZI_BAYRAK_KURALLARI:
+        if any(k in tum_metin for k in kelimeler):
+            uyarilar.append(etiket)
+            ceza += puan_etkisi
+
+    return uyarilar, max(-10, ceza)
+
+
+def gemini_katalizor_puanla(sembol, aciklama, sektor, v):
+    haberler = canli_haberleri_cek(sembol, limit=6, sadece_kritik=False)
+    bayrak_uyarilar, bayrak_ceza = haber_kirmizi_bayrak_tara(haberler)
+
+    if not haberler:
+        return 0, "Son 14 günde öne çıkan yeni haber/KAP bulunamadı.", bayrak_uyarilar
+
+    haber_metni = "\n".join(
+        f"- [{h['tarih']} | {h['kaynak']}] {h['baslik']}" for h in haberler
+    )
+
+    if not GEMINI_API_KEY or genai is None:
+        return bayrak_ceza, f"Son haber: {haberler[0]['baslik'][:120]}", bayrak_uyarilar
+
+    prompt = (
+        f"Borsa Istanbul hissesi {sembol} ({aciklama}, Sektor: {sektor}) icin asagidaki "
+        f"GERCEK ve GUNCEL haber basliklarini analiz et.\n\n"
+        f"HABERLER:\n{haber_metni}\n\n"
+        f"Kural: Yeni ihale, guclu bilanco, pay geri alim, temettu, yatirim/kapasite artisi gibi "
+        f"somut olumlu katalizor varsa pozitif puan (+1 ile +10); VBTS tedbiri, bedelli, ortak satisi, "
+        f"zayif bilanco veya spekulatif uyari varsa negatif puan (-1 ile -10); siradan/notr haberlerde 0 ver.\n"
+        f"Sadece su JSON formatinda yanit ver, baska metin ekleme:\n"
+        f'{{"puan": 0, "yorum": "Haberlere dayali tek kisa Turkce ozet cumle"}}'
+    )
+
+    try:
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
+        metin = (resp.text or "").strip()
+        bas = metin.find("{")
+        son = metin.rfind("}")
+        if bas != -1 and son != -1:
+            veri = json.loads(metin[bas : son + 1])
+            ai_puan = max(-10, min(10, int(veri.get("puan", 0))))
+            if bayrak_ceza < 0:
+                ai_puan = min(ai_puan, bayrak_ceza)
+            yorum = str(veri.get("yorum", "")).strip()[:170]
+            return ai_puan, yorum, bayrak_uyarilar
+    except Exception as e:
+        print(f"[Gemini] {sembol} haber analizi hatasi: {e}")
+
+    return bayrak_ceza, f"Son haber: {haberler[0]['baslik'][:120]}", bayrak_uyarilar
+
+
+# =============================================================================
+# 5. 100 PUANLIK SKOR MOTORU (35 TEKNIK + 20 PARA AKISI + 35 TEMEL + 10 HABER)
 # =============================================================================
 def teknik_puanla(v):
     puan = 0
@@ -266,7 +392,6 @@ def teknik_puanla(v):
         puan -= 4
         etiketler.append("RSI Şişkin")
 
-    # Fiyatin EMA20'den asiri uzaklasmasi (kovalama riski)
     if ema20 > 0:
         uzama_orani = (fiyat - ema20) / ema20
         if 0.0 <= uzama_orani <= 0.08:
@@ -402,36 +527,6 @@ def temel_puanla(v):
     return max(0, min(35, puan)), uyarilar
 
 
-def gemini_katalizor_puanla(sembol, aciklama, sektor, v):
-    if not GEMINI_API_KEY or genai is None:
-        return 0, ""
-
-    prompt = (
-        f"Borsa Istanbul hissesi {sembol} ({aciklama}, Sektor: {sektor}) icin "
-        f"kisa temel/sektor riski degerlendirmesi yap. "
-        f"Guncel F/K: {v.get('price_earnings_ttm')}, ROE: {v.get('return_on_equity')}, "
-        f"Gunluk degisim: %{sayi(v.get('change')):.2f}. "
-        f"Sadece su JSON formatinda yanit ver, baska metin ekleme: "
-        f'{{"puan": 0, "yorum": "Tek kisa Turkce cumle"}} '
-        f"(puan -10 ile +10 arasi tam sayi olsun; spekulatif/manipulatif risk varsa negatif, "
-        f"guclu kurumsal/defansif yapi varsa pozitif ver)."
-    )
-    try:
-        client = genai.Client(api_key=GEMINI_API_KEY)
-        resp = client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
-        metin = (resp.text or "").strip()
-        bas = metin.find("{")
-        son = metin.rfind("}")
-        if bas != -1 and son != -1:
-            veri = json.loads(metin[bas : son + 1])
-            puan = max(-10, min(10, int(veri.get("puan", 0))))
-            yorum = str(veri.get("yorum", "")).strip()[:160]
-            return puan, yorum
-    except Exception as e:
-        print(f"[Gemini] {sembol} puanlama atlandi: {e}")
-    return 0, ""
-
-
 def risk_ve_hedef_hesapla(fiyat, atr):
     aktif_atr = atr if atr > 0 else fiyat * 0.03
     stop = max(0.01, fiyat - (2.0 * aktif_atr))
@@ -443,64 +538,88 @@ def risk_ve_hedef_hesapla(fiyat, atr):
 
 
 # =============================================================================
-# 5. PORTFOY KORUMA KALKANI
+# 6. PORTFOY KORUMA KALKANI (FIYAT + CANLI KAP/VBTS HABER KALKANI)
 # =============================================================================
 def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
     bugun_alarmlar = set(hafiza["portfoy_alarmlar"].get(bugun_str, []))
+    gorulen_haberler = hafiza.setdefault("portfoy_gorulen_haberler", {})
     yeni_mesajlar = []
 
     for sembol, bilgi in PORTFOY.items():
-        veri = hisse_haritasi.get(sembol)
-        if not veri:
-            continue
-
-        fiyat = sayi(veri.get("close"))
-        ema20 = sayi(veri.get("EMA20"))
-        maliyet = bilgi["maliyet"]
-        adet = bilgi["adet"]
         tip = bilgi.get("tip", "trade").upper()
+        veri = hisse_haritasi.get(sembol)
 
-        if fiyat <= 0:
-            continue
+        # A) Fiyat, Stop, Iz Suren Stop ve EMA20 Kontrolleri
+        if veri:
+            fiyat = sayi(veri.get("close"))
+            ema20 = sayi(veri.get("EMA20"))
+            maliyet = bilgi["maliyet"]
+            adet = bilgi["adet"]
 
-        kz_yuzde = ((fiyat - maliyet) / maliyet) * 100
-        kz_tl = (fiyat - maliyet) * adet
+            if fiyat > 0:
+                kz_yuzde = ((fiyat - maliyet) / maliyet) * 100
+                kz_tl = (fiyat - maliyet) * adet
 
-        # Zirve takibi (iz suren stop icin)
-        eski_zirve = sayi(hafiza["portfoy_zirveler"].get(sembol), maliyet)
-        guncel_zirve = max(eski_zirve, fiyat)
-        hafiza["portfoy_zirveler"][sembol] = round(guncel_zirve, 4)
+                eski_zirve = sayi(hafiza["portfoy_zirveler"].get(sembol), maliyet)
+                guncel_zirve = max(eski_zirve, fiyat)
+                hafiza["portfoy_zirveler"][sembol] = round(guncel_zirve, 4)
 
-        # 1) Sabit -%6 Stop-Loss Uyarisi
-        stop_anahtar = f"{sembol}_STOP"
-        if kz_yuzde <= -STOP_LOSS_YUZDE and stop_anahtar not in bugun_alarmlar:
-            yeni_mesajlar.append(
-                f"🚨 <b>STOP-LOSS UYARISI ({sembol} | {tip})</b>\n"
-                f"Fiyat: <code>{fiyat:.2f} TL</code> | Maliyet: <code>{maliyet:.2f} TL</code>\n"
-                f"Durum: <b>{kz_yuzde:+.2f}%</b> ({kz_tl:+,.0f} TL) — -%{STOP_LOSS_YUZDE:.0f} sınırı aşıldı."
-            )
-            bugun_alarmlar.add(stop_anahtar)
+                stop_anahtar = f"{sembol}_STOP"
+                if kz_yuzde <= -STOP_LOSS_YUZDE and stop_anahtar not in bugun_alarmlar:
+                    yeni_mesajlar.append(
+                        f"🚨 <b>STOP-LOSS UYARISI ({sembol} | {tip})</b>\n"
+                        f"Fiyat: <code>{fiyat:.2f} TL</code> | Maliyet: <code>{maliyet:.2f} TL</code>\n"
+                        f"Durum: <b>{kz_yuzde:+.2f}%</b> ({kz_tl:+,.0f} TL) — -%{STOP_LOSS_YUZDE:.0f} sınırı aşıldı."
+                    )
+                    bugun_alarmlar.add(stop_anahtar)
 
-        # 2) Iz Suren Stop (En az +%10 kar gordukten sonra zirveden -%7 geri cekilme)
-        zirve_kar = ((guncel_zirve - maliyet) / maliyet) * 100
-        zirveden_dusus = ((guncel_zirve - fiyat) / guncel_zirve) * 100 if guncel_zirve > 0 else 0
-        iz_anahtar = f"{sembol}_TRAILING"
-        if zirve_kar >= 10.0 and zirveden_dusus >= IZ_SUREN_STOP_YUZDE and iz_anahtar not in bugun_alarmlar:
-            yeni_mesajlar.append(
-                f"🛡️ <b>İZ SÜREN STOP UYARISI ({sembol} | {tip})</b>\n"
-                f"Zirve: <code>{guncel_zirve:.2f} TL</code> → Güncel: <code>{fiyat:.2f} TL</code> (-%{zirveden_dusus:.1f})\n"
-                f"Mevcut K/Z: <b>{kz_yuzde:+.2f}%</b> ({kz_tl:+,.0f} TL) — Kâr koruma değerlendir."
-            )
-            bugun_alarmlar.add(iz_anahtar)
+                zirve_kar = ((guncel_zirve - maliyet) / maliyet) * 100
+                zirveden_dusus = ((guncel_zirve - fiyat) / guncel_zirve) * 100 if guncel_zirve > 0 else 0
+                iz_anahtar = f"{sembol}_TRAILING"
+                if zirve_kar >= 10.0 and zirveden_dusus >= IZ_SUREN_STOP_YUZDE and iz_anahtar not in bugun_alarmlar:
+                    yeni_mesajlar.append(
+                        f"🛡️ <b>İZ SÜREN STOP UYARISI ({sembol} | {tip})</b>\n"
+                        f"Zirve: <code>{guncel_zirve:.2f} TL</code> → Güncel: <code>{fiyat:.2f} TL</code> (-%{zirveden_dusus:.1f})\n"
+                        f"Mevcut K/Z: <b>{kz_yuzde:+.2f}%</b> ({kz_tl:+,.0f} TL) — Kâr koruma değerlendir."
+                    )
+                    bugun_alarmlar.add(iz_anahtar)
 
-        # 3) EMA20 Trend Kirilimi Uyarisi
-        ema_anahtar = f"{sembol}_EMA20"
-        if ema20 > 0 and fiyat < ema20 and ema_anahtar not in bugun_alarmlar:
-            yeni_mesajlar.append(
-                f"⚠️ <b>EMA20 ALTI SEYİR ({sembol} | {tip})</b>\n"
-                f"Fiyat: <code>{fiyat:.2f} TL</code> | EMA20: <code>{ema20:.2f} TL</code> | K/Z: <b>{kz_yuzde:+.2f}%</b>"
-            )
-            bugun_alarmlar.add(ema_anahtar)
+                ema_anahtar = f"{sembol}_EMA20"
+                if ema20 > 0 and fiyat < ema20 and ema_anahtar not in bugun_alarmlar:
+                    yeni_mesajlar.append(
+                        f"⚠️ <b>EMA20 ALTI SEYİR ({sembol} | {tip})</b>\n"
+                        f"Fiyat: <code>{fiyat:.2f} TL</code> | EMA20: <code>{ema20:.2f} TL</code> | K/Z: <b>{kz_yuzde:+.2f}%</b>"
+                    )
+                    bugun_alarmlar.add(ema_anahtar)
+
+        # B) Portfoy Hisseleri Icin Canli VBTS / KAP Kirmizi Bayrak Kontrolu
+        haberler = canli_haberleri_cek(sembol, limit=4, sadece_kritik=True)
+        for haber in haberler:
+            haber_anahtar = f"{sembol}|{haber['baslik'][:120]}"
+            if haber_anahtar in gorulen_haberler:
+                continue
+
+            baslik_kucuk = haber["baslik"].lower()
+            eslesen_etiketler = [
+                etiket
+                for kelimeler, etiket, _ in KIRMIZI_BAYRAK_KURALLARI
+                if any(k in baslik_kucuk for k in kelimeler)
+            ]
+            if not eslesen_etiketler:
+                continue
+
+            gorulen_haberler[haber_anahtar] = bugun_str
+            ana_etiket = eslesen_etiketler[0]
+            gunluk_haber_anahtar = f"{sembol}_HABER_{ana_etiket}"
+
+            if gunluk_haber_anahtar not in bugun_alarmlar:
+                yeni_mesajlar.append(
+                    f"📢 <b>KAP / HABER KIRMIZI BAYRAK ({sembol} | {tip})</b>\n"
+                    f"Tür: <b>{html.escape(', '.join(eslesen_etiketler))}</b>\n"
+                    f"Başlık: <i>{html.escape(haber['baslik'])}</i>\n"
+                    f"Kaynak: {html.escape(haber['kaynak'])} ({html.escape(haber['tarih'])})"
+                )
+                bugun_alarmlar.add(gunluk_haber_anahtar)
 
     hafiza["portfoy_alarmlar"][bugun_str] = list(bugun_alarmlar)
     if yeni_mesajlar:
@@ -508,13 +627,11 @@ def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
 
 
 # =============================================================================
-# 6. GUN SONU OZETI VE CUMA HAFTALIK KARNE
+# 7. GUN SONU OZETI VE CUMA HAFTALIK KARNE
 # =============================================================================
 def gun_sonu_ozeti_gonder(rejim_ozet, analiz_listesi, hisse_haritasi, bugun_str):
-    # En yuksek puanli ilk 5
     en_iyiler = sorted(analiz_listesi, key=lambda x: x["on_puan"], reverse=True)[:5]
 
-    # Kurumsal para girisi liderleri (dagitim tuzagi olmayan, RVOL >= 1.4 ve CMF > 0.05)
     para_liderleri = [
         x for x in analiz_listesi
         if not x["akis"]["dagitim_riski"] and x["akis"]["cmf"] >= 0.05 and x["akis"]["rvol"] >= 1.4
@@ -548,7 +665,6 @@ def gun_sonu_ozeti_gonder(rejim_ozet, analiz_listesi, hisse_haritasi, bugun_str)
     else:
         satirlar.append("• Bugün kriterleri geçen güçlü para girişi lideri oluşmadı.")
 
-    # Portfoy ozeti
     satirlar.append("")
     satirlar.append("💼 <b>Portföy Kapanış Özeti:</b>")
     top_maliyet = 0.0
@@ -611,7 +727,7 @@ def haftalik_karne_gonder(hafiza, hisse_haritasi):
 
 
 # =============================================================================
-# 7. ANA CALISTIRMA AKISI
+# 8. ANA CALISTIRMA AKISI
 # =============================================================================
 def ana_calistir():
     simdi = simdi_tsi()
@@ -629,10 +745,10 @@ def ana_calistir():
     ham_hisseler = bist_hisselerini_cek()
     hisse_haritasi = {h["name"]: h for h in ham_hisseler}
 
-    # 1) Portfoy koruma alarmlari (hacim filtresinden bagimsiz her zaman calisir)
+    # 1) Portfoy koruma + canli haber kirmizi bayrak alarmlari
     portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str)
 
-    # 2) Tum BIST hisselerini likidite + puanlama suzgecinden gecir
+    # 2) Tum BIST hisselerini 5M TL hacim ve 500M TL piyasa degeri filtresinden gecir
     analiz_listesi = []
     for v in ham_hisseler:
         fiyat = sayi(v.get("close"))
@@ -640,7 +756,6 @@ def ana_calistir():
         hacim_tl = fiyat * hacim_lot
         piyasa_degeri = sayi(v.get("market_cap_basic"))
 
-        # Sabahlari gunluk TL hacim birikmedigi icin 14:30 oncesi esigi yariya esnetiyoruz
         aktif_hacim_esigi = (MIN_GUNLUK_HACIM_TL * 0.4) if sabah_seansi else MIN_GUNLUK_HACIM_TL
         if hacim_tl < aktif_hacim_esigi or piyasa_degeri < MIN_PIYASA_DEGERI_TL:
             continue
@@ -648,6 +763,10 @@ def ana_calistir():
         tek_puan, tek_etiket = teknik_puanla(v)
         akis = para_akisi_puanla(v, sabah_seansi)
         tem_puan, tem_uyari = temel_puanla(v)
+
+        if not sabah_seansi and hacim_tl < SIG_HACIM_UYARI_ESIGI:
+            tem_uyari.append(f"Sığ Hacim ({hacim_tl / 1_000_000:.1f}M TL)")
+
         on_puan = tek_puan + akis["puan"] + tem_puan  # Max 90
 
         analiz_listesi.append({
@@ -680,7 +799,7 @@ def ana_calistir():
         print("[Tamamlandi] Gun sonu akisi bitti.")
         return
 
-    # 4) Seans Ici Sinyal Secimi (Dagitim riski olanlar ve negatif CMF otomatik elenir)
+    # 4) Seans Ici Sinyal Secimi (Canli haber + Gemini katalizor puani ile)
     bugun_gonderilenler = hafiza["gunluk_sinyaller"].setdefault(bugun_str, {})
     adaylar = [
         x for x in analiz_listesi
@@ -696,7 +815,7 @@ def ana_calistir():
         if gonderilen_sayisi >= MAX_SEANS_ICI_SINYAL:
             break
 
-        haber_puan, haber_yorum = gemini_katalizor_puanla(
+        haber_puan, haber_yorum, haber_uyarilari = gemini_katalizor_puanla(
             aday["sembol"], aday["aciklama"], aday["sektor"], aday["ham"]
         )
         toplam_puan = max(0, min(100, aday["on_puan"] + haber_puan))
@@ -704,12 +823,13 @@ def ana_calistir():
         if toplam_puan < esik_puan:
             continue
 
+        tum_uyarilar = list(dict.fromkeys(aday["uyarilar"] + haber_uyarilari))
         stop, hedef_2r, hedef_3r, risk_yuzde = risk_ve_hedef_hesapla(aday["fiyat"], aday["atr"])
         akis = aday["akis"]
 
         etiket_str = ", ".join(aday["etiketler"]) if aday["etiketler"] else "Standart Trend"
-        uyari_satiri = f"\n⚠️ <b>Risk Notu:</b> {html.escape(', '.join(aday['uyarilar']))}" if aday["uyarilar"] else ""
-        yorum_satiri = f"\n🤖 <b>AI Notu ({haber_puan:+d}):</b> {html.escape(haber_yorum)}" if haber_yorum else ""
+        uyari_satiri = f"\n⚠️ <b>Risk Notu:</b> {html.escape(', '.join(tum_uyarilar))}" if tum_uyarilar else ""
+        yorum_satiri = f"\n📰 <b>Haber / AI ({haber_puan:+d}):</b> {html.escape(haber_yorum)}" if haber_yorum else ""
 
         mesaj = (
             f"🚀 <b>BIST SİNYAL: {html.escape(aday['sembol'])}</b> ({html.escape(aday['sektor'])})\n"
