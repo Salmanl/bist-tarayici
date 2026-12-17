@@ -44,7 +44,6 @@ PORTFOY = {
     "THYAO": {"adet": 9,   "maliyet": 322.750, "tip": "cekirdek"},
 }
 
-# Hem tarama adaylarinda hem portfoy kalkaninda kullanilan kirmizi bayrak kurallari
 KIRMIZI_BAYRAK_KURALLARI = [
     (["vbts", "brüt takas", "tek fiyat", "emir paketi", "kredili işlem yasağı"], "VBTS / Tedbir Haberi", -8),
     (["bedelli sermaye", "bedelli artırım"], "Bedelli Sermaye Artırımı", -6),
@@ -149,7 +148,8 @@ def hafiza_kaydet(hafiza, bugun_str):
 
 def telegram_gonder(mesaj):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("[Telegram] Token veya Chat ID eksik, konsola yaziliyor:\n", mesaj)
+        print("[Telegram] HATA: TELEGRAM_TOKEN veya TELEGRAM_CHAT_ID bos!")
+        print(mesaj)
         return False
 
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
@@ -165,8 +165,10 @@ def telegram_gonder(mesaj):
         try:
             r = requests.post(url, json=payload, timeout=15)
             if r.status_code != 200:
-                print(f"[Telegram] Hata ({r.status_code}): {r.text}")
+                print(f"[Telegram] API Hatasi ({r.status_code}): {r.text}")
                 basarili = False
+            else:
+                print("[Telegram] Mesaj basariyla iletildi.")
             time.sleep(0.4)
         except Exception as e:
             print(f"[Telegram] Istek hatasi: {e}")
@@ -201,14 +203,14 @@ def piyasa_rejimi_hesapla(xu100):
     degisim = sayi(xu100.get("change"))
 
     if fiyat <= 0 or ema20 <= 0 or ema50 <= 0:
-        return "BELIRSIZ", 75, "XU100 verisi alinamadi (Varsayilan esik: 75)"
+        return "BELIRSIZ", 62, "XU100 verisi alinamadi (Varsayilan esik: 62)"
 
     if fiyat > ema20 and ema20 > ema50:
-        rejim, esik, ikon = "GÜÇLÜ BOĞA", 70, "🟢"
+        rejim, esik, ikon = "GÜÇLÜ BOĞA", 58, "🟢"
     elif fiyat < ema20 and fiyat < ema50:
-        rejim, esik, ikon = "ZAYIF / AYI", 82, "🔴"
+        rejim, esik, ikon = "ZAYIF / AYI", 70, "🔴"
     else:
-        rejim, esik, ikon = "SEÇİCİ / YATAY", 75, "🟡"
+        rejim, esik, ikon = "SEÇİCİ / YATAY", 64, "🟡"
 
     ozet = f"{ikon} <b>Piyasa Rejimi:</b> {rejim} | XU100: <code>{fiyat:,.0f}</code> ({degisim:+.2f}%) | Eşik: <b>{esik}</b>"
     return rejim, esik, ozet
@@ -241,7 +243,6 @@ def bist_hisselerini_cek():
 # 4. CANLI HABER MOTORU (GOOGLE NEWS RSS + KIRMIZI BAYRAK + GEMINI)
 # =============================================================================
 def canli_haberleri_cek(sembol, limit=6, sadece_kritik=False):
-    """Google News TR RSS uzerinden son 7-14 gunun KAP, VBTS ve finans haberlerini ceker."""
     sorgular = [
         f'"{sembol}" (KAP OR VBTS OR "brüt takas" OR "tek fiyat" OR bedelli OR temettü OR ihale OR bilanço OR "pay alım" OR "pay satış") when:7d',
     ]
@@ -292,7 +293,6 @@ def canli_haberleri_cek(sembol, limit=6, sadece_kritik=False):
 
 
 def haber_kirmizi_bayrak_tara(haberler):
-    """Kritik KAP/VBTS risklerini yapay zekaya birakmadan kesin olarak yakalar."""
     uyarilar = []
     ceza = 0
     tum_metin = " ".join(h["baslik"].lower() for h in haberler)
@@ -371,32 +371,34 @@ def teknik_puanla(v):
             puan += 15
             etiketler.append("Minervini Dizilim")
         elif fiyat > ema20 > ema50:
-            puan += 10
+            puan += 11
         elif fiyat > ema20:
-            puan += 5
+            puan += 6
     elif ema20 > 0 and fiyat > ema20:
-        puan += 6
+        puan += 7
 
     # B) Trend Gucu ADX + Yon (Max 8)
     if adx >= 20 and di_pos > di_neg:
         puan += 8
-    elif adx >= 15 and di_pos > di_neg:
-        puan += 4
+    elif adx >= 14 and di_pos > di_neg:
+        puan += 5
+    elif di_pos > di_neg:
+        puan += 2
 
     # C) RSI Dengesi + Asiri Uzama Kontrolu (Max 12)
     if 52 <= rsi <= 68:
         puan += 8
     elif 45 <= rsi < 52 or 68 < rsi <= 74:
-        puan += 4
+        puan += 5
     elif rsi > 78:
         puan -= 4
         etiketler.append("RSI Şişkin")
 
     if ema20 > 0:
         uzama_orani = (fiyat - ema20) / ema20
-        if 0.0 <= uzama_orani <= 0.08:
+        if 0.0 <= uzama_orani <= 0.09:
             puan += 4
-        elif uzama_orani > 0.14:
+        elif uzama_orani > 0.15:
             puan -= 5
             etiketler.append("EMA20'den Uzamış")
 
@@ -407,47 +409,60 @@ def para_akisi_puanla(v, sabah_seansi):
     puan = 0
     etiketler = []
 
-    cmf = v.get("ChaikinMoneyFlow")
-    mfi = v.get("MoneyFlow")
-    rvol_gun = sayi(v.get("relative_volume_10d_calc"))
-    rvol_saat = sayi(v.get("relative_volume_10d_calc|60"))
-    aktif_rvol = rvol_saat if sabah_seansi else rvol_gun
-
-    # A) CMF - Kurumsal Toplama / Dagitim (Max 8, Min -5)
-    cmf_val = sayi(cmf, 0.0)
-    if cmf is not None:
-        if cmf_val >= 0.15:
-            puan += 8
-            etiketler.append("Güçlü CMF")
-        elif cmf_val >= 0.05:
-            puan += 4
-        elif cmf_val <= -0.05:
-            puan -= 5
-            etiketler.append("Para Çıkışı")
-
-    # B) MFI - Hacim Agirlikli Momentum (Max 5, Min -3)
-    mfi_val = sayi(mfi, 50.0)
-    if mfi is not None:
-        if 55 <= mfi_val <= 78:
-            puan += 5
-        elif 45 <= mfi_val < 55:
-            puan += 2
-        elif mfi_val > 82:
-            puan -= 3
-            etiketler.append("MFI Aşırı Alım")
-
-    # C) RVOL + Kapanis Gucu (Boga Tuzagi Filtresi) (Max 7, Min -6)
     high = sayi(v.get("high"))
     low = sayi(v.get("low"))
     close = sayi(v.get("close"))
     kapanis_gucu = (close - low) / (high - low) if (high - low) > 0 else 0.5
+
+    # A) CMF - Bos gelirse gun ici mum para akisi vekili ile hesapla (Max 8, Min -5)
+    cmf_ham = v.get("ChaikinMoneyFlow")
+    if cmf_ham is not None:
+        cmf_val = sayi(cmf_ham, 0.0)
+    else:
+        # Gun ici Chaikin carpani (-0.25 ile +0.25 olceginde yedek hesap)
+        cmf_val = (((close - low) - (high - close)) / (high - low) * 0.25) if (high - low) > 0 else 0.0
+
+    if cmf_val >= 0.15:
+        puan += 8
+        etiketler.append("Güçlü CMF")
+    elif cmf_val >= 0.05:
+        puan += 5
+    elif cmf_val > 0.0:
+        puan += 2
+    elif cmf_val <= -0.05:
+        puan -= 5
+        etiketler.append("Para Çıkışı")
+
+    # B) MFI - Hacim Agirlikli Momentum (Max 5, Min -3)
+    mfi_ham = v.get("MoneyFlow")
+    mfi_val = sayi(mfi_ham, 50.0)
+    if mfi_ham is not None:
+        if 55 <= mfi_val <= 78:
+            puan += 5
+        elif 45 <= mfi_val < 55:
+            puan += 3
+        elif mfi_val > 82:
+            puan -= 3
+            etiketler.append("MFI Aşırı Alım")
+
+    # C) RVOL + Kapanis Gucu (Saatlik bos gelirse gunluge otomatik duser) (Max 7, Min -6)
+    rvol_gun = sayi(v.get("relative_volume_10d_calc"))
+    rvol_saat = sayi(v.get("relative_volume_10d_calc|60"))
+    if sabah_seansi and rvol_saat > 0:
+        aktif_rvol = rvol_saat
+        rvol_tipi = "1S"
+    else:
+        aktif_rvol = rvol_gun
+        rvol_tipi = "1G"
 
     dagitim_riski = False
     if aktif_rvol >= 2.0 and kapanis_gucu >= 0.65:
         puan += 7
         etiketler.append("Hacim Patlaması")
     elif aktif_rvol >= 1.5 and kapanis_gucu >= 0.55:
-        puan += 4
+        puan += 5
+    elif aktif_rvol >= 1.1 and kapanis_gucu >= 0.50:
+        puan += 2
     elif aktif_rvol >= 2.0 and kapanis_gucu < 0.35:
         puan -= 6
         dagitim_riski = True
@@ -458,7 +473,7 @@ def para_akisi_puanla(v, sabah_seansi):
         "cmf": cmf_val,
         "mfi": mfi_val,
         "rvol": aktif_rvol,
-        "rvol_tipi": "1S" if sabah_seansi else "1G",
+        "rvol_tipi": rvol_tipi,
         "kapanis_gucu": kapanis_gucu,
         "dagitim_riski": dagitim_riski,
         "etiketler": etiketler,
@@ -480,43 +495,42 @@ def temel_puanla(v):
     # A) Degerleme (Max 10)
     if fk is not None and 0 < fk <= 15:
         puan += 5
-    elif fk is not None and 15 < fk <= 25:
-        puan += 2
+    elif fk is not None and 15 < fk <= 28:
+        puan += 3
 
     if fd_favok is not None and 0 < fd_favok <= 10:
         puan += 5
-    elif fd_favok is not None and 10 < fd_favok <= 15:
-        puan += 2
-
-    # B) Karlilik (Max 10)
-    if roe is not None and roe >= 25:
-        puan += 5
-    elif roe is not None and roe >= 15:
+    elif fd_favok is not None and 10 < fd_favok <= 16:
         puan += 3
 
-    if faaliyet_marji is not None and faaliyet_marji >= 15:
+    # B) Karlilik (Max 10)
+    if roe is not None and roe >= 22:
         puan += 5
-    elif faaliyet_marji is not None and faaliyet_marji >= 8:
-        puan += 2
+    elif roe is not None and roe >= 12:
+        puan += 3
+
+    if faaliyet_marji is not None and faaliyet_marji >= 12:
+        puan += 5
+    elif faaliyet_marji is not None and faaliyet_marji >= 6:
+        puan += 3
 
     # C) Mali Saglik (Max 8)
-    if borc_ozkaynak is not None and borc_ozkaynak <= 1.0:
+    if borc_ozkaynak is not None and borc_ozkaynak <= 1.2:
         puan += 4
-    elif borc_ozkaynak is not None and borc_ozkaynak <= 1.8:
+    elif borc_ozkaynak is not None and borc_ozkaynak <= 2.0:
         puan += 2
 
-    if cari_oran is not None and cari_oran >= 1.5:
+    if cari_oran is not None and cari_oran >= 1.4:
         puan += 4
-    elif cari_oran is not None and cari_oran >= 1.1:
+    elif cari_oran is not None and cari_oran >= 1.0:
         puan += 2
 
     # D) Ciro Buyumesi (Max 7)
-    if ciro_buyume is not None and ciro_buyume >= 45:
+    if ciro_buyume is not None and ciro_buyume >= 35:
         puan += 7
-    elif ciro_buyume is not None and ciro_buyume >= 25:
+    elif ciro_buyume is not None and ciro_buyume >= 18:
         puan += 4
 
-    # Halka Aciklik Risk Kontrolu
     halka_acik = sayi(v.get("float_shares_outstanding"))
     toplam_pay = sayi(v.get("total_shares_outstanding_fundamental"))
     if halka_acik > 0 and toplam_pay > 0:
@@ -549,7 +563,6 @@ def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
         tip = bilgi.get("tip", "trade").upper()
         veri = hisse_haritasi.get(sembol)
 
-        # A) Fiyat, Stop, Iz Suren Stop ve EMA20 Kontrolleri
         if veri:
             fiyat = sayi(veri.get("close"))
             ema20 = sayi(veri.get("EMA20"))
@@ -592,7 +605,6 @@ def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
                     )
                     bugun_alarmlar.add(ema_anahtar)
 
-        # B) Portfoy Hisseleri Icin Canli VBTS / KAP Kirmizi Bayrak Kontrolu
         haberler = canli_haberleri_cek(sembol, limit=4, sadece_kritik=True)
         for haber in haberler:
             haber_anahtar = f"{sembol}|{haber['baslik'][:120]}"
@@ -624,6 +636,9 @@ def portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str):
     hafiza["portfoy_alarmlar"][bugun_str] = list(bugun_alarmlar)
     if yeni_mesajlar:
         telegram_gonder("📌 <b>PORTFÖY KORUMA ALARMI</b>\n\n" + "\n\n".join(yeni_mesajlar))
+        print(f"[Portfoy] {len(yeni_mesajlar)} yeni koruma uyarisi gonderildi.")
+    else:
+        print(f"[Portfoy] Yeni alarm yok (Bugun daha once gonderilen alarm sayisi: {len(bugun_alarmlar)}).")
 
 
 # =============================================================================
@@ -634,7 +649,7 @@ def gun_sonu_ozeti_gonder(rejim_ozet, analiz_listesi, hisse_haritasi, bugun_str)
 
     para_liderleri = [
         x for x in analiz_listesi
-        if not x["akis"]["dagitim_riski"] and x["akis"]["cmf"] >= 0.05 and x["akis"]["rvol"] >= 1.4
+        if not x["akis"]["dagitim_riski"] and x["akis"]["cmf"] >= 0.05 and x["akis"]["rvol"] >= 1.3
     ]
     para_liderleri = sorted(
         para_liderleri,
@@ -745,6 +760,17 @@ def ana_calistir():
     ham_hisseler = bist_hisselerini_cek()
     hisse_haritasi = {h["name"]: h for h in ham_hisseler}
 
+    # Veri kalitesi teshisi (GitHub Actions loglarinda gorunur)
+    dolu_cmf = sum(1 for h in ham_hisseler if h.get("ChaikinMoneyFlow") is not None)
+    dolu_mfi = sum(1 for h in ham_hisseler if h.get("MoneyFlow") is not None)
+    dolu_rvol_1g = sum(1 for h in ham_hisseler if h.get("relative_volume_10d_calc") is not None)
+    dolu_rvol_1s = sum(1 for h in ham_hisseler if h.get("relative_volume_10d_calc|60") is not None)
+    print(
+        f"[Teshis] Toplam BIST: {len(ham_hisseler)} | "
+        f"CMF dolu: {dolu_cmf} | MFI dolu: {dolu_mfi} | "
+        f"RVOL(1G) dolu: {dolu_rvol_1g} | RVOL(1S) dolu: {dolu_rvol_1s}"
+    )
+
     # 1) Portfoy koruma + canli haber kirmizi bayrak alarmlari
     portfoy_kontrol_et(hisse_haritasi, hafiza, bugun_str)
 
@@ -785,6 +811,16 @@ def ana_calistir():
             "ham": v,
         })
 
+    en_yuksek_5 = sorted(analiz_listesi, key=lambda x: x["on_puan"], reverse=True)[:5]
+    print(f"[Teshis] Likiditeyi gecen: {len(analiz_listesi)} | Rejim: {rejim} | Esik: {esik_puan}")
+    for x in en_yuksek_5:
+        print(
+            f"  -> {x['sembol']}: OnSkor={x['on_puan']} "
+            f"(Tek={x['tek_puan']}, Akis={x['akis']['puan']}, Tem={x['tem_puan']}) | "
+            f"CMF={x['akis']['cmf']:.2f} | MFI={x['akis']['mfi']:.0f} | "
+            f"RVOL({x['akis']['rvol_tipi']})={x['akis']['rvol']:.2f}x"
+        )
+
     # 3) Gun Sonu Ozeti & Cuma Haftalik Karne (18:10-19:00 TSI arasi gunde 1 kez)
     if gun_sonu_penceresi:
         if hafiza.get("gun_sonu_gonderildi") != bugun_str:
@@ -799,16 +835,17 @@ def ana_calistir():
         print("[Tamamlandi] Gun sonu akisi bitti.")
         return
 
-    # 4) Seans Ici Sinyal Secimi (Canli haber + Gemini katalizor puani ile)
+    # 4) Seans Ici Sinyal Secimi
     bugun_gonderilenler = hafiza["gunluk_sinyaller"].setdefault(bugun_str, {})
     adaylar = [
         x for x in analiz_listesi
         if x["sembol"] not in bugun_gonderilenler
         and not x["akis"]["dagitim_riski"]
-        and x["akis"]["cmf"] > 0.0
-        and x["on_puan"] >= (esik_puan - 5)
+        and x["akis"]["cmf"] > -0.02
+        and x["on_puan"] >= (esik_puan - 8)
     ]
     adaylar.sort(key=lambda x: x["on_puan"], reverse=True)
+    print(f"[Teshis] Gemini on elemesine giren aday sayisi: {len(adaylar)}")
 
     gonderilen_sayisi = 0
     for aday in adaylar[: MAX_SEANS_ICI_SINYAL * 2]:
@@ -819,6 +856,7 @@ def ana_calistir():
             aday["sembol"], aday["aciklama"], aday["sektor"], aday["ham"]
         )
         toplam_puan = max(0, min(100, aday["on_puan"] + haber_puan))
+        print(f"  [Aday] {aday['sembol']}: OnSkor={aday['on_puan']} + Haber={haber_puan:+d} => Toplam={toplam_puan} (Esik={esik_puan})")
 
         if toplam_puan < esik_puan:
             continue
