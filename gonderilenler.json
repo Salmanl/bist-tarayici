@@ -76,6 +76,12 @@
         "puan": 74,
         "stop": 25.14,
         "hedef_2r": 31.63
+      },
+      "MPARK": {
+        "fiyat": 445.25,
+        "puan": 70,
+        "stop": 417.49,
+        "hedef_2r": 500.76
       }
     }
   },
@@ -103,6 +109,12 @@
       "sembol": "PCILT",
       "fiyat": 27.3,
       "puan": 74
+    },
+    {
+      "tarih": "2026-12-17",
+      "sembol": "MPARK",
+      "fiyat": 445.25,
+      "puan": 70
     }
   ],
   "portfoy_alarmlar": {
