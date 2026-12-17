@@ -17,7 +17,8 @@
     "THYAO": 339.0,
     "ENJSA": 105.4,
     "KTLEV": 14.56,
-    "MPARK": 456.0
+    "MPARK": 456.0,
+    "PCILT": 27.322
   },
   "haftalik_takip": {
     "hafta": "2026-W50",
@@ -123,8 +124,8 @@
       "KTLEV_STOP"
     ],
     "2026-12-17": [
-      "KTLEV_STOP",
-      "ENJSA_EMA20"
+      "ENJSA_EMA20",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "",
