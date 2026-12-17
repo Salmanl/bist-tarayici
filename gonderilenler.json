@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": true,
+  "gun_sonu_gonderildi": "2026-12-17",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 167.5,
@@ -18,7 +18,7 @@
     "ENJSA": 105.8,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 27.4,
+    "PCILT": 27.42,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -125,16 +125,16 @@
       "KTLEV_STOP"
     ],
     "2026-12-17": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
-      "THYAO_OLUMLU_Yeni İş / İhale",
-      "CCOLA_OLUMLU_Bedelsiz Sermaye",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı",
       "PCILT_OLUMLU_Temettü / Kâr Payı",
-      "ENJSA_EMA20",
       "KTLEV_STOP",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "ENJSA_EMA20",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
+      "PCILT_OLUMLU_Pay Geri Alımı",
       "KTLEV_OLUMLU_Yeni İş / İhale",
-      "CCOLA_OLUMLU_Temettü / Kâr Payı"
+      "CCOLA_OLUMLU_Bedelsiz Sermaye",
+      "THYAO_OLUMLU_Yeni İş / İhale",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -150,7 +150,8 @@
     "THYAO|14 şirket yeni iş ilişkisi açıklaması yaptı: thyao, klypv, qnbtr... - finans hattı": "2026-12-17",
     "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - hibya.com": "2026-12-17",
     "PCILT|kap *** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. *** pcılt *** payların geri alınmasına ilişkin bildirim - ye": "2026-12-17",
-    "PCILT|pc iletişim’in bağlı ortaklıklarından 269,7 milyon tl temettü geliri - hibya.com": "2026-12-17"
+    "PCILT|pc iletişim’in bağlı ortaklıklarından 269,7 milyon tl temettü geliri - hibya.com": "2026-12-17",
+    "THYAO|mkk'dan blume, eukyo, merko, quagr ve thyao için işlem yasağı - yatırımx": "2026-12-17"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
