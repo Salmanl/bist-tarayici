@@ -18,7 +18,8 @@
     "ENJSA": 105.4,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 27.4
+    "PCILT": 27.4,
+    "CCOLA": 80.65
   },
   "haftalik_takip": {
     "hafta": "2026-W50",
@@ -124,10 +125,33 @@
       "KTLEV_STOP"
     ],
     "2026-12-17": [
-      "ENJSA_EMA20",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_OLUMLU_Yeni İş / İhale",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "THYAO_OLUMLU_Yeni İş / İhale",
+      "CCOLA_OLUMLU_Bedelsiz Sermaye",
+      "PCILT_OLUMLU_Temettü / Kâr Payı",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "",
-  "portfoy_gorulen_haberler": {}
+  "portfoy_gorulen_haberler": {
+    "CCOLA|coca cola'dan yatırımcılarına müjde! bedelsiz sermaye artıracak! - sanayi gazetesi": "2026-12-17",
+    "CCOLA|buffett ve coca-cola temettü stratejisi emeklileri uyarıyor - borsatek": "2026-12-17",
+    "KTLEV|ykbnk ve ktlev'den yeni iş ilişkisi ve dev satış duyurusu - finans hattı": "2026-12-17",
+    "PCILT|pc iletişim, bağlı ortaklıklardan 269,8 milyon tl temettü alacak - ınvesting.com türkiye": "2026-12-17",
+    "PCILT|pc iletişim, bağlı ortaklıklarından 269,8 milyon tl temettü alacak - foreks.com": "2026-12-17",
+    "PCILT|pc iletişim'in bağlı ortaklıklarından 269,7 milyon tl temettü geliri - afyon star haber": "2026-12-17",
+    "PCILT|pc iletişim'in pay geri alımında 52 bin 200 adetlik işlem - afyon star haber": "2026-12-17",
+    "THYAO|mkk'dan 6 hisseye spk işlem yasağı: thyao ve 5 şirket listede - yatırımx": "2026-12-17",
+    "THYAO|14 şirket yeni iş ilişkisi açıklaması yaptı: thyao, klypv, qnbtr... - finans hattı": "2026-12-17"
+  },
+  "izleme_alarmlar": {
+    "2026-12-17": [
+      "ATATP_KIRILIM"
+    ]
+  },
+  "izleme_gorulen_haberler": {}
 }
