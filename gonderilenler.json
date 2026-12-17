@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 167.5,
     "THYAO": 339.0,
-    "ENJSA": 102.8,
+    "ENJSA": 103.0,
     "KTLEV": 14.56,
     "MPARK": 456.0
   },
@@ -61,8 +61,8 @@
       "KTLEV_STOP"
     ],
     "2026-12-17": [
-      "ENJSA_EMA20",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": ""
