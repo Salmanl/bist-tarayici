@@ -125,15 +125,15 @@
       "KTLEV_STOP"
     ],
     "2026-12-17": [
-      "KTLEV_STOP",
-      "KTLEV_OLUMLU_Yeni İş / İhale",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "ENJSA_EMA20",
       "THYAO_OLUMLU_Yeni İş / İhale",
-      "CCOLA_OLUMLU_Bedelsiz Sermaye",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "KTLEV_STOP",
       "PCILT_OLUMLU_Temettü / Kâr Payı",
-      "CCOLA_OLUMLU_Temettü / Kâr Payı",
-      "ENJSA_EMA20"
+      "CCOLA_OLUMLU_Bedelsiz Sermaye",
+      "KTLEV_OLUMLU_Yeni İş / İhale",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ]
   },
   "haftalik_karne_gonderildi": "",
