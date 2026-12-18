@@ -85,6 +85,14 @@
         "stop": 417.49,
         "hedef_2r": 500.76
       }
+    },
+    "2026-12-18": {
+      "TOASO": {
+        "fiyat": 287.25,
+        "puan": 70,
+        "stop": 263.86,
+        "hedef_2r": 334.02
+      }
     }
   },
   "haftalik_kayitlar": [
@@ -117,6 +125,16 @@
       "sembol": "MPARK",
       "fiyat": 445.25,
       "puan": 70
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "TOASO",
+      "fiyat": 287.25,
+      "puan": 70,
+      "stop": 263.86,
+      "hedef_2r": 334.02,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -135,6 +153,10 @@
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
       "ENJSA_EMA20",
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
+    ],
+    "2026-12-18": [
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -151,12 +173,18 @@
     "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - hibya.com": "2026-12-17",
     "PCILT|kap *** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. *** pcılt *** payların geri alınmasına ilişkin bildirim - ye": "2026-12-17",
     "PCILT|pc iletişim’in bağlı ortaklıklarından 269,7 milyon tl temettü geliri - hibya.com": "2026-12-17",
-    "THYAO|mkk'dan blume, eukyo, merko, quagr ve thyao için işlem yasağı - yatırımx": "2026-12-17"
+    "THYAO|mkk'dan blume, eukyo, merko, quagr ve thyao için işlem yasağı - yatırımx": "2026-12-17",
+    "THYAO|spk işlem yasağı: thyao ve diğer hisseler için kap duyurusu - finans hattı": "2026-12-18"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
       "ATATP_KIRILIM"
+    ],
+    "2026-12-18": [
+      "ATATP_OLUMLU_Pay Geri Alımı"
     ]
   },
-  "izleme_gorulen_haberler": {}
+  "izleme_gorulen_haberler": {
+    "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
+  }
 }
