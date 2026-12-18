@@ -13,12 +13,12 @@
   "gun_sonu_gonderildi": "2026-12-17",
   "portfoy_zirveler": {
     "CELHA": 33.02,
-    "PGSUS": 167.5,
+    "PGSUS": 169.0,
     "THYAO": 339.0,
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 27.88,
+    "PCILT": 28.0,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -116,6 +116,12 @@
         "puan": 69,
         "stop": 46.82,
         "hedef_2r": 53.67
+      },
+      "MHRGY": {
+        "fiyat": 2.14,
+        "puan": 67,
+        "stop": 1.87,
+        "hedef_2r": 2.68
       }
     }
   },
@@ -199,6 +205,16 @@
       "hedef_2r": 53.67,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "MHRGY",
+      "fiyat": 2.14,
+      "puan": 67,
+      "stop": 1.87,
+      "hedef_2r": 2.68,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -219,10 +235,11 @@
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ],
     "2026-12-18": [
-      "KTLEV_STOP",
       "MPARK_EMA20",
       "ENJSA_EMA20",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -240,7 +257,8 @@
     "PCILT|kap *** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. *** pcılt *** payların geri alınmasına ilişkin bildirim - ye": "2026-12-17",
     "PCILT|pc iletişim’in bağlı ortaklıklarından 269,7 milyon tl temettü geliri - hibya.com": "2026-12-17",
     "THYAO|mkk'dan blume, eukyo, merko, quagr ve thyao için işlem yasağı - yatırımx": "2026-12-17",
-    "THYAO|spk işlem yasağı: thyao ve diğer hisseler için kap duyurusu - finans hattı": "2026-12-18"
+    "THYAO|spk işlem yasağı: thyao ve diğer hisseler için kap duyurusu - finans hattı": "2026-12-18",
+    "PGSUS|pegasus (pgsus) pay geri alım açıklaması - finans hattı": "2026-12-18"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
