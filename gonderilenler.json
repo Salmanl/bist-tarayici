@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-17",
+  "gun_sonu_gonderildi": "2026-12-18",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 169.1,
@@ -267,15 +267,15 @@
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ],
     "2026-12-18": [
-      "KTLEV_STOP",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
       "MPARK_EMA20",
       "PGSUS_OLUMLU_Pay Geri Alımı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_STOP",
       "ENJSA_EMA20"
     ]
   },
-  "haftalik_karne_gonderildi": "",
+  "haftalik_karne_gonderildi": "2026-W50",
   "portfoy_gorulen_haberler": {
     "CCOLA|coca cola'dan yatırımcılarına müjde! bedelsiz sermaye artıracak! - sanayi gazetesi": "2026-12-17",
     "CCOLA|buffett ve coca-cola temettü stratejisi emeklileri uyarıyor - borsatek": "2026-12-17",
