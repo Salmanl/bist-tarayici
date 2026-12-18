@@ -92,6 +92,24 @@
         "puan": 70,
         "stop": 263.86,
         "hedef_2r": 334.02
+      },
+      "KRPLS": {
+        "fiyat": 11.41,
+        "puan": 68,
+        "stop": 10.07,
+        "hedef_2r": 14.08
+      },
+      "SANFM": {
+        "fiyat": 5.83,
+        "puan": 65,
+        "stop": 5.15,
+        "hedef_2r": 7.18
+      },
+      "BRSAN": {
+        "fiyat": 697.0,
+        "puan": 65,
+        "stop": 649.35,
+        "hedef_2r": 792.3
       }
     }
   },
@@ -135,6 +153,36 @@
       "hedef_2r": 334.02,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "KRPLS",
+      "fiyat": 11.41,
+      "puan": 68,
+      "stop": 10.07,
+      "hedef_2r": 14.08,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "SANFM",
+      "fiyat": 5.83,
+      "puan": 65,
+      "stop": 5.15,
+      "hedef_2r": 7.18,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "BRSAN",
+      "fiyat": 697.0,
+      "puan": 65,
+      "stop": 649.35,
+      "hedef_2r": 792.3,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -155,10 +203,10 @@
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ],
     "2026-12-18": [
+      "MPARK_EMA20",
       "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "ENJSA_EMA20",
       "KTLEV_STOP",
-      "MPARK_EMA20"
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -183,8 +231,8 @@
       "ATATP_KIRILIM"
     ],
     "2026-12-18": [
-      "ATATP_OLUMLU_Pay Geri Alımı",
-      "ATATP_KIRILIM"
+      "ATATP_KIRILIM",
+      "ATATP_OLUMLU_Pay Geri Alımı"
     ]
   },
   "izleme_gorulen_haberler": {
