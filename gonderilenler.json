@@ -267,11 +267,11 @@
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ],
     "2026-12-18": [
-      "ENJSA_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
-      "MPARK_EMA20",
-      "KTLEV_STOP",
       "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "MPARK_EMA20",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20",
+      "KTLEV_STOP",
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
