@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 167.5,
     "THYAO": 339.0,
-    "ENJSA": 106.0,
+    "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
     "PCILT": 27.48,
@@ -155,9 +155,9 @@
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ],
     "2026-12-18": [
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
       "ENJSA_EMA20",
-      "KTLEV_STOP",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -182,7 +182,8 @@
       "ATATP_KIRILIM"
     ],
     "2026-12-18": [
-      "ATATP_OLUMLU_Pay Geri Alımı"
+      "ATATP_OLUMLU_Pay Geri Alımı",
+      "ATATP_KIRILIM"
     ]
   },
   "izleme_gorulen_haberler": {
