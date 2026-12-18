@@ -18,7 +18,7 @@
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 28.0,
+    "PCILT": 28.08,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -236,10 +236,11 @@
     ],
     "2026-12-18": [
       "MPARK_EMA20",
-      "ENJSA_EMA20",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_STOP",
       "PGSUS_OLUMLU_Pay Geri Alımı",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "KTLEV_STOP"
+      "ENJSA_EMA20",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -258,15 +259,16 @@
     "PCILT|pc iletişim’in bağlı ortaklıklarından 269,7 milyon tl temettü geliri - hibya.com": "2026-12-17",
     "THYAO|mkk'dan blume, eukyo, merko, quagr ve thyao için işlem yasağı - yatırımx": "2026-12-17",
     "THYAO|spk işlem yasağı: thyao ve diğer hisseler için kap duyurusu - finans hattı": "2026-12-18",
-    "PGSUS|pegasus (pgsus) pay geri alım açıklaması - finans hattı": "2026-12-18"
+    "PGSUS|pegasus (pgsus) pay geri alım açıklaması - finans hattı": "2026-12-18",
+    "KTLEV|katılımevim hisselerine açığa satış ve kredili işlem yasağı - herbir emlak": "2026-12-18"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
       "ATATP_KIRILIM"
     ],
     "2026-12-18": [
-      "ATATP_OLUMLU_Pay Geri Alımı",
-      "ATATP_KIRILIM"
+      "ATATP_KIRILIM",
+      "ATATP_OLUMLU_Pay Geri Alımı"
     ]
   },
   "izleme_gorulen_haberler": {
