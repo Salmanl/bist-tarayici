@@ -18,7 +18,7 @@
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 27.86,
+    "PCILT": 27.88,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -110,6 +110,12 @@
         "puan": 65,
         "stop": 649.35,
         "hedef_2r": 792.3
+      },
+      "AHGAZ": {
+        "fiyat": 49.1,
+        "puan": 69,
+        "stop": 46.82,
+        "hedef_2r": 53.67
       }
     }
   },
@@ -183,6 +189,16 @@
       "hedef_2r": 792.3,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "AHGAZ",
+      "fiyat": 49.1,
+      "puan": 69,
+      "stop": 46.82,
+      "hedef_2r": 53.67,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -204,9 +220,9 @@
     ],
     "2026-12-18": [
       "KTLEV_STOP",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
       "MPARK_EMA20",
-      "ENJSA_EMA20"
+      "ENJSA_EMA20",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -231,8 +247,8 @@
       "ATATP_KIRILIM"
     ],
     "2026-12-18": [
-      "ATATP_KIRILIM",
-      "ATATP_OLUMLU_Pay Geri Alımı"
+      "ATATP_OLUMLU_Pay Geri Alımı",
+      "ATATP_KIRILIM"
     ]
   },
   "izleme_gorulen_haberler": {
