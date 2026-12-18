@@ -13,7 +13,7 @@
   "gun_sonu_gonderildi": "2026-12-17",
   "portfoy_zirveler": {
     "CELHA": 33.02,
-    "PGSUS": 169.0,
+    "PGSUS": 169.1,
     "THYAO": 339.0,
     "ENJSA": 106.6,
     "KTLEV": 14.56,
@@ -128,6 +128,12 @@
         "puan": 64,
         "stop": 1.32,
         "hedef_2r": 1.59
+      },
+      "HRKET": {
+        "fiyat": 7.93,
+        "puan": 65,
+        "stop": 6.82,
+        "hedef_2r": 10.15
       }
     }
   },
@@ -231,6 +237,16 @@
       "hedef_2r": 1.59,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "HRKET",
+      "fiyat": 7.93,
+      "puan": 65,
+      "stop": 6.82,
+      "hedef_2r": 10.15,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -253,10 +269,10 @@
     "2026-12-18": [
       "KTLEV_STOP",
       "MPARK_EMA20",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
       "ENJSA_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı"
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
   "haftalik_karne_gonderildi": "",
@@ -284,8 +300,8 @@
       "ATATP_KIRILIM"
     ],
     "2026-12-18": [
-      "ATATP_KIRILIM",
-      "ATATP_OLUMLU_Pay Geri Alımı"
+      "ATATP_OLUMLU_Pay Geri Alımı",
+      "ATATP_KIRILIM"
     ]
   },
   "izleme_gorulen_haberler": {
