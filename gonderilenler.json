@@ -122,6 +122,12 @@
         "puan": 67,
         "stop": 1.87,
         "hedef_2r": 2.68
+      },
+      "ULUFA": {
+        "fiyat": 1.41,
+        "puan": 64,
+        "stop": 1.32,
+        "hedef_2r": 1.59
       }
     }
   },
@@ -215,6 +221,16 @@
       "hedef_2r": 2.68,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-18",
+      "sembol": "ULUFA",
+      "fiyat": 1.41,
+      "puan": 64,
+      "stop": 1.32,
+      "hedef_2r": 1.59,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -235,12 +251,12 @@
       "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ],
     "2026-12-18": [
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
-      "MPARK_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "KTLEV_STOP",
       "ENJSA_EMA20",
-      "KTLEV_STOP"
+      "MPARK_EMA20",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
   "haftalik_karne_gonderildi": "",
