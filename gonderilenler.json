@@ -268,11 +268,11 @@
     ],
     "2026-12-18": [
       "KTLEV_STOP",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "ENJSA_EMA20",
       "MPARK_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı"
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "",
