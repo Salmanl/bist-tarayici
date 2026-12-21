@@ -326,13 +326,13 @@
     ],
     "2026-12-21": [
       "ENJSA_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "CCOLA_EMA20",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
       "PGSUS_OLUMLU_Pay Geri Alımı",
-      "KTLEV_STOP",
       "CELHA_EMA20",
-      "CCOLA_OLUMLU_Temettü / Kâr Payı"
+      "KTLEV_STOP",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
