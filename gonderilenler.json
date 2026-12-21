@@ -326,8 +326,8 @@
     ],
     "2026-12-21": [
       "KTLEV_STOP",
-      "ENJSA_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -349,7 +349,9 @@
     "PGSUS|pegasus (pgsus) pay geri alım açıklaması - finans hattı": "2026-12-18",
     "KTLEV|katılımevim hisselerine açığa satış ve kredili işlem yasağı - herbir emlak": "2026-12-18",
     "PGSUS|pegasus’tan 3 milyar tl’lik pay geri alım kararı - haber aero": "2026-12-18",
-    "PCILT|pc iletişim (pcılt) pay geri alım kapsamında 56 bin 200 hisse aldı - borsatek": "2026-12-21"
+    "PCILT|pc iletişim (pcılt) pay geri alım kapsamında 56 bin 200 hisse aldı - borsatek": "2026-12-21",
+    "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 47.652 lot pay aldı - borsatek": "2026-12-21",
+    "PCILT|pc iletişim, pay geri alım programı kapsamında 62.507 lot pay geri aldı - borsatek": "2026-12-21"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
