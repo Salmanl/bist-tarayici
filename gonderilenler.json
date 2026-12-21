@@ -325,13 +325,14 @@
       "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-21": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "CCOLA_OLUMLU_Temettü / Kâr Payı",
+      "CELHA_EMA20",
+      "KTLEV_STOP",
       "CCOLA_EMA20",
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
-      "CELHA_EMA20",
-      "ENJSA_EMA20",
-      "KTLEV_STOP"
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -357,7 +358,8 @@
     "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 47.652 lot pay aldı - borsatek": "2026-12-21",
     "PCILT|pc iletişim, pay geri alım programı kapsamında 62.507 lot pay geri aldı - borsatek": "2026-12-21",
     "CCOLA|2027'de piyasa çöküşünden mi endişelisiniz? bu 3 temettü hissesini izleyin - ınvezz": "2026-12-21",
-    "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - afyon star haber": "2026-12-21"
+    "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - afyon star haber": "2026-12-21",
+    "PGSUS|pegasus hava taşımacılığı (pgsus) günlük pay geri alım işlemlerini açıkladı - borsatek": "2026-12-21"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
