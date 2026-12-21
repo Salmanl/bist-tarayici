@@ -135,6 +135,14 @@
         "stop": 6.82,
         "hedef_2r": 10.15
       }
+    },
+    "2026-12-21": {
+      "RNPOL": {
+        "fiyat": 2.4,
+        "puan": 69,
+        "stop": 2.11,
+        "hedef_2r": 2.98
+      }
     }
   },
   "haftalik_kayitlar": [
@@ -247,6 +255,16 @@
       "hedef_2r": 10.15,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-21",
+      "sembol": "RNPOL",
+      "fiyat": 2.4,
+      "puan": 69,
+      "stop": 2.11,
+      "hedef_2r": 2.98,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -273,6 +291,11 @@
       "MPARK_EMA20",
       "KTLEV_STOP",
       "THYAO_KIRMIZI_SPK / İşlem Yasağı"
+    ],
+    "2026-12-21": [
+      "KTLEV_STOP",
+      "ENJSA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -293,7 +316,8 @@
     "THYAO|spk işlem yasağı: thyao ve diğer hisseler için kap duyurusu - finans hattı": "2026-12-18",
     "PGSUS|pegasus (pgsus) pay geri alım açıklaması - finans hattı": "2026-12-18",
     "KTLEV|katılımevim hisselerine açığa satış ve kredili işlem yasağı - herbir emlak": "2026-12-18",
-    "PGSUS|pegasus’tan 3 milyar tl’lik pay geri alım kararı - haber aero": "2026-12-18"
+    "PGSUS|pegasus’tan 3 milyar tl’lik pay geri alım kararı - haber aero": "2026-12-18",
+    "PCILT|pc iletişim (pcılt) pay geri alım kapsamında 56 bin 200 hisse aldı - borsatek": "2026-12-21"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
@@ -302,7 +326,8 @@
     "2026-12-18": [
       "ATATP_OLUMLU_Pay Geri Alımı",
       "ATATP_KIRILIM"
-    ]
+    ],
+    "2026-12-21": []
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
