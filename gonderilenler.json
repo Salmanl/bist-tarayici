@@ -18,7 +18,7 @@
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 28.2,
+    "PCILT": 28.4,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -325,11 +325,12 @@
       "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-21": [
-      "ENJSA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
       "CCOLA_EMA20",
       "KTLEV_STOP",
-      "CCOLA_OLUMLU_Temettü / Kâr Payı",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "ENJSA_EMA20",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -354,7 +355,8 @@
     "PCILT|pc iletişim (pcılt) pay geri alım kapsamında 56 bin 200 hisse aldı - borsatek": "2026-12-21",
     "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 47.652 lot pay aldı - borsatek": "2026-12-21",
     "PCILT|pc iletişim, pay geri alım programı kapsamında 62.507 lot pay geri aldı - borsatek": "2026-12-21",
-    "CCOLA|2027'de piyasa çöküşünden mi endişelisiniz? bu 3 temettü hissesini izleyin - ınvezz": "2026-12-21"
+    "CCOLA|2027'de piyasa çöküşünden mi endişelisiniz? bu 3 temettü hissesini izleyin - ınvezz": "2026-12-21",
+    "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - afyon star haber": "2026-12-21"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
