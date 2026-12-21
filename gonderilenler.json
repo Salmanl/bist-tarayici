@@ -325,13 +325,13 @@
       "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-21": [
-      "ENJSA_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
-      "CELHA_EMA20",
-      "KTLEV_STOP",
       "CCOLA_OLUMLU_Temettü / Kâr Payı",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
       "PCILT_OLUMLU_Pay Geri Alımı",
+      "CELHA_EMA20",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_STOP",
+      "ENJSA_EMA20",
       "CCOLA_EMA20"
     ]
   },
