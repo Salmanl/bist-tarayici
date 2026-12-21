@@ -14,7 +14,7 @@
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 169.2,
-    "THYAO": 340.25,
+    "THYAO": 341.5,
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
@@ -148,6 +148,12 @@
         "puan": 64,
         "stop": 14.52,
         "hedef_2r": 16.88
+      },
+      "TRGYO": {
+        "fiyat": 84.15,
+        "puan": 67,
+        "stop": 80.21,
+        "hedef_2r": 92.03
       }
     }
   },
@@ -281,6 +287,16 @@
       "hedef_2r": 16.88,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-21",
+      "sembol": "TRGYO",
+      "fiyat": 84.15,
+      "puan": 67,
+      "stop": 80.21,
+      "hedef_2r": 92.03,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -343,7 +359,9 @@
       "ATATP_OLUMLU_Pay Geri Alımı",
       "ATATP_KIRILIM"
     ],
-    "2026-12-21": []
+    "2026-12-21": [
+      "ATATP_KIRILIM"
+    ]
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
