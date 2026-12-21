@@ -13,12 +13,12 @@
   "gun_sonu_gonderildi": "2026-12-18",
   "portfoy_zirveler": {
     "CELHA": 33.02,
-    "PGSUS": 169.1,
-    "THYAO": 339.0,
+    "PGSUS": 169.2,
+    "THYAO": 340.25,
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 28.08,
+    "PCILT": 28.18,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -142,6 +142,12 @@
         "puan": 69,
         "stop": 2.11,
         "hedef_2r": 2.98
+      },
+      "ENERY": {
+        "fiyat": 15.31,
+        "puan": 64,
+        "stop": 14.52,
+        "hedef_2r": 16.88
       }
     }
   },
@@ -263,6 +269,16 @@
       "puan": 69,
       "stop": 2.11,
       "hedef_2r": 2.98,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-21",
+      "sembol": "ENERY",
+      "fiyat": 15.31,
+      "puan": 64,
+      "stop": 14.52,
+      "hedef_2r": 16.88,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
