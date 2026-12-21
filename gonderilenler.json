@@ -13,12 +13,12 @@
   "gun_sonu_gonderildi": "2026-12-18",
   "portfoy_zirveler": {
     "CELHA": 33.02,
-    "PGSUS": 169.5,
-    "THYAO": 341.5,
+    "PGSUS": 170.1,
+    "THYAO": 342.5,
     "ENJSA": 106.6,
     "KTLEV": 14.56,
     "MPARK": 456.0,
-    "PCILT": 28.72,
+    "PCILT": 28.74,
     "CCOLA": 80.65
   },
   "haftalik_takip": {
@@ -325,12 +325,13 @@
       "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-21": [
-      "CCOLA_OLUMLU_Temettü / Kâr Payı",
+      "KTLEV_KIRMIZI_SPK / İşlem Yasağı",
       "KTLEV_STOP",
-      "ENJSA_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
       "CCOLA_EMA20",
-      "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
+      "CELHA_EMA20",
+      "ENJSA_EMA20",
+      "CCOLA_OLUMLU_Temettü / Kâr Payı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
