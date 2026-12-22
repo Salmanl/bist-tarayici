@@ -155,7 +155,8 @@
         "stop": 80.21,
         "hedef_2r": 92.03
       }
-    }
+    },
+    "2026-12-22": {}
   },
   "haftalik_kayitlar": [
     {
@@ -335,6 +336,13 @@
       "CCOLA_EMA20",
       "ENJSA_EMA20",
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
+    ],
+    "2026-12-22": [
+      "KTLEV_STOP",
+      "CCOLA_EMA20",
+      "KTLEV_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -362,7 +370,8 @@
     "CCOLA|2027'de piyasa çöküşünden mi endişelisiniz? bu 3 temettü hissesini izleyin - ınvezz": "2026-12-21",
     "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - afyon star haber": "2026-12-21",
     "PGSUS|pegasus hava taşımacılığı (pgsus) günlük pay geri alım işlemlerini açıkladı - borsatek": "2026-12-21",
-    "MPARK|bedelsiz sermaye artırımı yapacak 26 şirket listesi | 2026 - finans hattı": "2026-12-21"
+    "MPARK|bedelsiz sermaye artırımı yapacak 26 şirket listesi | 2026 - finans hattı": "2026-12-21",
+    "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-22"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
@@ -374,7 +383,8 @@
     ],
     "2026-12-21": [
       "ATATP_KIRILIM"
-    ]
+    ],
+    "2026-12-22": []
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
