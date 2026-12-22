@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-21",
+  "gun_sonu_gonderildi": "2026-12-22",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
@@ -355,14 +355,14 @@
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-22": [
-      "CELHA_STOP",
-      "ENJSA_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "CELHA_EMA20",
+      "CELHA_STOP",
+      "KTLEV_EMA20",
+      "KTLEV_STOP",
       "CCOLA_STOP",
       "CCOLA_EMA20",
-      "KTLEV_EMA20",
-      "KTLEV_STOP"
+      "CELHA_EMA20",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
