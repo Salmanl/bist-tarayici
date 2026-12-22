@@ -314,7 +314,7 @@
       "stop": 4.76,
       "hedef_2r": 5.58,
       "hedef_2r_goruldu": false,
-      "stop_goruldu": false
+      "stop_goruldu": true
     }
   ],
   "portfoy_alarmlar": {
@@ -355,12 +355,12 @@
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-22": [
+      "KTLEV_STOP",
+      "CCOLA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
       "ENJSA_EMA20",
       "CELHA_STOP",
-      "CCOLA_EMA20",
       "CELHA_EMA20",
-      "KTLEV_STOP",
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "KTLEV_EMA20"
     ]
   },
