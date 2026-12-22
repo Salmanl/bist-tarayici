@@ -355,13 +355,13 @@
       "KTLEV_KIRMIZI_SPK / İşlem Yasağı"
     ],
     "2026-12-22": [
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CCOLA_EMA20",
+      "KTLEV_EMA20",
       "ENJSA_EMA20",
       "CELHA_EMA20",
-      "KTLEV_EMA20",
       "CELHA_STOP",
-      "KTLEV_STOP",
-      "CCOLA_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
