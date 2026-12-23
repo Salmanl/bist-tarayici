@@ -399,16 +399,16 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-23": [
-      "KTLEV_STOP",
-      "MPARK_EMA20",
-      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "CELHA_EMA20",
-      "CCOLA_EMA20",
       "ENJSA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CCOLA_STOP",
+      "MPARK_EMA20",
+      "CELHA_EMA20",
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_STOP",
+      "CCOLA_EMA20",
       "CELHA_STOP",
-      "KTLEV_EMA20",
-      "CCOLA_STOP"
+      "KTLEV_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -439,7 +439,8 @@
     "MPARK|bedelsiz sermaye artırımı yapacak 26 şirket listesi | 2026 - finans hattı": "2026-12-21",
     "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-22",
     "PCILT|pc iletişim (pcılt) borsada pay geri alımı yaptı - borsatek": "2026-12-23",
-    "ENJSA|spk’dan 124,17 milyar liralık ihraç tavanına onay, 3 kişi ve 1 şirkete işlem yasağı - ekotürk": "2026-12-23"
+    "ENJSA|spk’dan 124,17 milyar liralık ihraç tavanına onay, 3 kişi ve 1 şirkete işlem yasağı - ekotürk": "2026-12-23",
+    "PCILT|pc iletişim, pay geri alım programı kapsamında 47.652 lot pay aldı - borsatek": "2026-12-23"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
