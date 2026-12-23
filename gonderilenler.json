@@ -415,18 +415,18 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-23": [
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
+      "MPARK_EMA20",
       "CCOLA_STOP",
       "ENJSA_EMA20",
-      "MPARK_EMA20",
-      "CELHA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CELHA_STOP",
       "KTLEV_STOP",
-      "CCOLA_EMA20",
       "CELHA_KIRMIZI_Yakın İzleme / Konkordato",
       "KTLEV_KIRMIZI_VBTS / Tedbir Haberi",
-      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
-      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CCOLA_EMA20",
       "KTLEV_EMA20",
-      "CELHA_STOP"
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -460,7 +460,8 @@
     "ENJSA|spk’dan 124,17 milyar liralık ihraç tavanına onay, 3 kişi ve 1 şirkete işlem yasağı - ekotürk": "2026-12-23",
     "PCILT|pc iletişim, pay geri alım programı kapsamında 47.652 lot pay aldı - borsatek": "2026-12-23",
     "KTLEV|ktlev ve bıgen paylarına vbts tedbiri getirildi - paratic haber": "2026-12-23",
-    "CELHA|kocaeli'de 1 yıl süre verilen şirket 6 ay dolmadan iflas etti - kocaeli barış gazetesi": "2026-12-23"
+    "CELHA|kocaeli'de 1 yıl süre verilen şirket 6 ay dolmadan iflas etti - kocaeli barış gazetesi": "2026-12-23",
+    "PCILT|pc iletişim, pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-23"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
