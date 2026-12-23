@@ -163,6 +163,14 @@
         "stop": 4.76,
         "hedef_2r": 5.58
       }
+    },
+    "2026-12-23": {
+      "ATATP": {
+        "fiyat": 187.9,
+        "puan": 76,
+        "stop": 168.71,
+        "hedef_2r": 226.27
+      }
     }
   },
   "haftalik_kayitlar": [
@@ -315,6 +323,16 @@
       "hedef_2r": 5.58,
       "hedef_2r_goruldu": false,
       "stop_goruldu": true
+    },
+    {
+      "tarih": "2026-12-23",
+      "sembol": "ATATP",
+      "fiyat": 187.9,
+      "puan": 76,
+      "stop": 168.71,
+      "hedef_2r": 226.27,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -363,6 +381,15 @@
       "KTLEV_EMA20",
       "KTLEV_STOP",
       "PCILT_OLUMLU_Pay Geri Alımı"
+    ],
+    "2026-12-23": [
+      "CCOLA_STOP",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20",
+      "KTLEV_STOP",
+      "CELHA_EMA20",
+      "KTLEV_EMA20",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -391,7 +418,8 @@
     "KTLEV|ktlev paylarında açığa satış ve kredili işlem yasağı - afyon star haber": "2026-12-21",
     "PGSUS|pegasus hava taşımacılığı (pgsus) günlük pay geri alım işlemlerini açıkladı - borsatek": "2026-12-21",
     "MPARK|bedelsiz sermaye artırımı yapacak 26 şirket listesi | 2026 - finans hattı": "2026-12-21",
-    "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-22"
+    "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-22",
+    "PCILT|pc iletişim (pcılt) borsada pay geri alımı yaptı - borsatek": "2026-12-23"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
@@ -404,7 +432,8 @@
     "2026-12-21": [
       "ATATP_KIRILIM"
     ],
-    "2026-12-22": []
+    "2026-12-22": [],
+    "2026-12-23": []
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
