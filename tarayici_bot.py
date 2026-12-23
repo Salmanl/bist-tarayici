@@ -374,7 +374,6 @@ def piyasa_rejimi_hesapla(xu100):
 
 
 def bist_hisselerini_cek():
-    # Depo sertifikalari (dr) haric, yalnizca normal BIST hisse senetleri (stock)
     payload = {
         "filter": [
             {"left": "type", "operation": "in_range", "right": ["stock"]},
@@ -384,17 +383,35 @@ def bist_hisselerini_cek():
         "symbols": {"query": {"types": []}, "tickers": []},
         "columns": TV_COLUMNS,
         "sort": {"sortBy": "volume", "sortOrder": "desc"},
-        "range": [0, 800],
+        "range": [0, 650],
     }
-    r = requests.post(TV_SCAN_URL, json=payload, timeout=25)
-    r.raise_for_status()
-    ham_liste = r.json().get("data", [])
-    hisseler = []
-    for satir in ham_liste:
-        veri = dict(zip(TV_COLUMNS, satir["d"]))
-        if veri.get("name"):
-            hisseler.append(veri)
-    return hisseler
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": "https://tr.tradingview.com/",
+        "Accept": "application/json",
+    }
+
+    son_hata = None
+    for deneme in range(1, 4):
+        try:
+            with requests.Session() as s:
+                r = s.post(TV_SCAN_URL, json=payload, headers=headers, timeout=30)
+                r.raise_for_status()
+                ham_liste = r.json().get("data", [])
+            hisseler = []
+            for satir in ham_liste:
+                veri = dict(zip(TV_COLUMNS, satir["d"]))
+                if veri.get("name"):
+                    hisseler.append(veri)
+            if hisseler:
+                return hisseler
+        except Exception as e:
+            son_hata = e
+            print(f"[TradingView] Deneme {deneme}/3 hatasi: {e}")
+            time.sleep(2 * deneme)
+
+    raise RuntimeError(f"TradingView verisi alinamadi: {son_hata}")
+
 
 
 # =============================================================================
