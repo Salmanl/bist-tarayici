@@ -415,18 +415,18 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-23": [
-      "CELHA_STOP",
-      "KTLEV_EMA20",
       "KTLEV_KIRMIZI_VBTS / Tedbir Haberi",
+      "CCOLA_STOP",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20",
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
       "CCOLA_EMA20",
       "KTLEV_STOP",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "CELHA_EMA20",
-      "CCOLA_STOP",
-      "ENJSA_EMA20",
+      "KTLEV_EMA20",
+      "CELHA_STOP",
       "CELHA_KIRMIZI_Yakın İzleme / Konkordato",
-      "MPARK_EMA20",
-      "ENJSA_KIRMIZI_SPK / İşlem Yasağı"
+      "CELHA_EMA20",
+      "MPARK_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
