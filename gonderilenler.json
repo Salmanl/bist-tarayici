@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-22",
+  "gun_sonu_gonderildi": "2026-12-23",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
@@ -415,18 +415,18 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-23": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_KIRMIZI_VBTS / Tedbir Haberi",
-      "KTLEV_STOP",
-      "ENJSA_EMA20",
       "MPARK_EMA20",
-      "CELHA_KIRMIZI_Yakın İzleme / Konkordato",
       "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
-      "CELHA_STOP",
+      "ENJSA_EMA20",
+      "KTLEV_STOP",
       "KTLEV_EMA20",
-      "CCOLA_STOP",
+      "KTLEV_KIRMIZI_VBTS / Tedbir Haberi",
+      "CELHA_KIRMIZI_Yakın İzleme / Konkordato",
+      "CELHA_STOP",
+      "CELHA_EMA20",
       "CCOLA_EMA20",
-      "CELHA_EMA20"
+      "CCOLA_STOP",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
