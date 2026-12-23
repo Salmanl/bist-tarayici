@@ -399,16 +399,16 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-23": [
-      "MPARK_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "CCOLA_STOP",
-      "CELHA_EMA20",
-      "KTLEV_EMA20",
-      "ENJSA_EMA20",
-      "CCOLA_EMA20",
-      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
       "KTLEV_STOP",
-      "CELHA_STOP"
+      "MPARK_EMA20",
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CELHA_EMA20",
+      "CCOLA_EMA20",
+      "ENJSA_EMA20",
+      "CELHA_STOP",
+      "KTLEV_EMA20",
+      "CCOLA_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
