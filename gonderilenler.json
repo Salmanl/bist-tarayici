@@ -268,6 +268,12 @@
         "puan": 65,
         "stop": 10.86,
         "hedef_2r": 14.67
+      },
+      "RAYSG": {
+        "fiyat": 89.0,
+        "puan": 64,
+        "stop": 78.89,
+        "hedef_2r": 109.22
       }
     }
   },
@@ -591,6 +597,16 @@
       "hedef_2r": 14.67,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "RAYSG",
+      "fiyat": 89.0,
+      "puan": 64,
+      "stop": 78.89,
+      "hedef_2r": 109.22,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -655,12 +671,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "CCOLA_EMA20",
+      "KTLEV_STOP",
+      "KTLEV_EMA20",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "CELHA_EMA20",
       "ENJSA_EMA20",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
-      "KTLEV_STOP",
-      "KTLEV_EMA20"
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
