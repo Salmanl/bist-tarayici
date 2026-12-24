@@ -280,6 +280,12 @@
         "puan": 64,
         "stop": 11.43,
         "hedef_2r": 17.61
+      },
+      "SANFM": {
+        "fiyat": 5.65,
+        "puan": 64,
+        "stop": 4.91,
+        "hedef_2r": 7.13
       }
     }
   },
@@ -623,6 +629,16 @@
       "hedef_2r": 17.61,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "SANFM",
+      "fiyat": 5.65,
+      "puan": 64,
+      "stop": 4.91,
+      "hedef_2r": 7.13,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -687,13 +703,13 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
       "KTLEV_STOP",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
-      "KTLEV_EMA20",
       "ENJSA_EMA20",
-      "MPARK_EMA20",
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
       "CELHA_EMA20",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
+      "MPARK_EMA20",
+      "KTLEV_EMA20",
       "CCOLA_EMA20"
     ]
   },
