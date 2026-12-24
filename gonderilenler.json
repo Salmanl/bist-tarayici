@@ -244,6 +244,12 @@
         "puan": 67,
         "stop": 26.88,
         "hedef_2r": 41.04
+      },
+      "ULUFA": {
+        "fiyat": 1.49,
+        "puan": 77,
+        "stop": 1.4,
+        "hedef_2r": 1.67
       }
     }
   },
@@ -527,6 +533,16 @@
       "hedef_2r": 41.04,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "ULUFA",
+      "fiyat": 1.49,
+      "puan": 77,
+      "stop": 1.4,
+      "hedef_2r": 1.67,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -592,11 +608,11 @@
     ],
     "2026-12-24": [
       "CELHA_EMA20",
-      "ENJSA_EMA20",
+      "CCOLA_EMA20",
+      "KTLEV_EMA20",
       "MPARK_OLUMLU_Bedelsiz Sermaye",
       "KTLEV_STOP",
-      "KTLEV_EMA20",
-      "CCOLA_EMA20"
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
