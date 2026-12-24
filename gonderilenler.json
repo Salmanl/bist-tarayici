@@ -262,6 +262,12 @@
         "puan": 66,
         "stop": 9.6,
         "hedef_2r": 12.15
+      },
+      "KRPLS": {
+        "fiyat": 12.13,
+        "puan": 65,
+        "stop": 10.86,
+        "hedef_2r": 14.67
       }
     }
   },
@@ -575,6 +581,16 @@
       "hedef_2r": 12.15,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "KRPLS",
+      "fiyat": 12.13,
+      "puan": 65,
+      "stop": 10.86,
+      "hedef_2r": 14.67,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -639,12 +655,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "CCOLA_EMA20",
       "KTLEV_EMA20",
-      "ENJSA_EMA20",
-      "CELHA_EMA20",
       "KTLEV_STOP",
-      "MPARK_OLUMLU_Bedelsiz Sermaye"
+      "CELHA_EMA20",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
+      "ENJSA_EMA20",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
