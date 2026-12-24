@@ -14,7 +14,7 @@
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
-    "THYAO": 342.5,
+    "THYAO": 343.0,
     "ENJSA": 107.2,
     "KTLEV": 14.56,
     "MPARK": 456.0,
@@ -184,7 +184,20 @@
         "hedef_2r": 12.99
       }
     },
-    "2026-12-24": {}
+    "2026-12-24": {
+      "TOASO": {
+        "fiyat": 291.25,
+        "puan": 71,
+        "stop": 271.42,
+        "hedef_2r": 330.91
+      },
+      "ASELS": {
+        "fiyat": 360.75,
+        "puan": 69,
+        "stop": 338.75,
+        "hedef_2r": 404.76
+      }
+    }
   },
   "haftalik_kayitlar": [
     {
@@ -366,6 +379,26 @@
       "hedef_2r": 12.99,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "TOASO",
+      "fiyat": 291.25,
+      "puan": 71,
+      "stop": 271.42,
+      "hedef_2r": 330.91,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "ASELS",
+      "fiyat": 360.75,
+      "puan": 69,
+      "stop": 338.75,
+      "hedef_2r": 404.76,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -430,12 +463,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "CCOLA_EMA20",
       "ENJSA_EMA20",
+      "CCOLA_EMA20",
+      "KTLEV_EMA20",
       "KTLEV_STOP",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "CELHA_EMA20",
-      "KTLEV_EMA20"
+      "MPARK_OLUMLU_Bedelsiz Sermaye"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
