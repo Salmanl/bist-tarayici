@@ -14,7 +14,7 @@
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
-    "THYAO": 343.0,
+    "THYAO": 344.0,
     "ENJSA": 107.2,
     "KTLEV": 14.56,
     "MPARK": 456.0,
@@ -208,6 +208,24 @@
         "puan": 64,
         "stop": 3.89,
         "hedef_2r": 5.33
+      },
+      "DEVA": {
+        "fiyat": 72.9,
+        "puan": 65,
+        "stop": 67.28,
+        "hedef_2r": 84.13
+      },
+      "TATGD": {
+        "fiyat": 14.91,
+        "puan": 68,
+        "stop": 13.78,
+        "hedef_2r": 17.17
+      },
+      "BRSAN": {
+        "fiyat": 676.5,
+        "puan": 66,
+        "stop": 632.59,
+        "hedef_2r": 764.33
       }
     }
   },
@@ -431,6 +449,36 @@
       "hedef_2r": 5.33,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "DEVA",
+      "fiyat": 72.9,
+      "puan": 65,
+      "stop": 67.28,
+      "hedef_2r": 84.13,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "TATGD",
+      "fiyat": 14.91,
+      "puan": 68,
+      "stop": 13.78,
+      "hedef_2r": 17.17,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "BRSAN",
+      "fiyat": 676.5,
+      "puan": 66,
+      "stop": 632.59,
+      "hedef_2r": 764.33,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -495,12 +543,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "KTLEV_STOP",
-      "CCOLA_EMA20",
-      "CELHA_EMA20",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "ENJSA_EMA20",
-      "KTLEV_EMA20"
+      "KTLEV_STOP",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
+      "CELHA_EMA20",
+      "KTLEV_EMA20",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
