@@ -256,6 +256,12 @@
         "puan": 64,
         "stop": 10.83,
         "hedef_2r": 14.68
+      },
+      "KIMMR": {
+        "fiyat": 10.45,
+        "puan": 66,
+        "stop": 9.6,
+        "hedef_2r": 12.15
       }
     }
   },
@@ -559,6 +565,16 @@
       "hedef_2r": 14.68,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "KIMMR",
+      "fiyat": 10.45,
+      "puan": 66,
+      "stop": 9.6,
+      "hedef_2r": 12.15,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -623,10 +639,10 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "CELHA_EMA20",
-      "ENJSA_EMA20",
-      "KTLEV_EMA20",
       "CCOLA_EMA20",
+      "KTLEV_EMA20",
+      "ENJSA_EMA20",
+      "CELHA_EMA20",
       "KTLEV_STOP",
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ]
