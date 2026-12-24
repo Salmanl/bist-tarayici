@@ -226,6 +226,18 @@
         "puan": 66,
         "stop": 632.59,
         "hedef_2r": 764.33
+      },
+      "LIDFA": {
+        "fiyat": 1.58,
+        "puan": 65,
+        "stop": 1.46,
+        "hedef_2r": 1.82
+      },
+      "MHRGY": {
+        "fiyat": 2.56,
+        "puan": 66,
+        "stop": 2.26,
+        "hedef_2r": 3.15
       }
     }
   },
@@ -479,6 +491,26 @@
       "hedef_2r": 764.33,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "LIDFA",
+      "fiyat": 1.58,
+      "puan": 65,
+      "stop": 1.46,
+      "hedef_2r": 1.82,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "MHRGY",
+      "fiyat": 2.56,
+      "puan": 66,
+      "stop": 2.26,
+      "hedef_2r": 3.15,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -543,11 +575,11 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "ENJSA_EMA20",
-      "KTLEV_STOP",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "CELHA_EMA20",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
+      "KTLEV_STOP",
       "KTLEV_EMA20",
+      "ENJSA_EMA20",
       "CCOLA_EMA20"
     ]
   },
