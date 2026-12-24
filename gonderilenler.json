@@ -274,6 +274,12 @@
         "puan": 64,
         "stop": 78.89,
         "hedef_2r": 109.22
+      },
+      "EFOR": {
+        "fiyat": 13.49,
+        "puan": 64,
+        "stop": 11.43,
+        "hedef_2r": 17.61
       }
     }
   },
@@ -607,6 +613,16 @@
       "hedef_2r": 109.22,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "EFOR",
+      "fiyat": 13.49,
+      "puan": 64,
+      "stop": 11.43,
+      "hedef_2r": 17.61,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -671,14 +687,14 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "CCOLA_EMA20",
-      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "KTLEV_STOP",
-      "MPARK_EMA20",
-      "KTLEV_EMA20",
-      "CELHA_EMA20",
       "ENJSA_EMA20",
-      "MPARK_OLUMLU_Bedelsiz Sermaye"
+      "KTLEV_EMA20",
+      "MPARK_EMA20",
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
+      "CCOLA_EMA20",
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
