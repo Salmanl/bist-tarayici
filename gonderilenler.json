@@ -250,6 +250,12 @@
         "puan": 77,
         "stop": 1.4,
         "hedef_2r": 1.67
+      },
+      "MTRKS": {
+        "fiyat": 12.11,
+        "puan": 64,
+        "stop": 10.83,
+        "hedef_2r": 14.68
       }
     }
   },
@@ -543,6 +549,16 @@
       "hedef_2r": 1.67,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "MTRKS",
+      "fiyat": 12.11,
+      "puan": 64,
+      "stop": 10.83,
+      "hedef_2r": 14.68,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -607,12 +623,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
+      "CELHA_EMA20",
+      "ENJSA_EMA20",
+      "KTLEV_EMA20",
       "CCOLA_EMA20",
       "KTLEV_STOP",
-      "CELHA_EMA20",
-      "KTLEV_EMA20",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
-      "ENJSA_EMA20"
+      "MPARK_OLUMLU_Bedelsiz Sermaye"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
