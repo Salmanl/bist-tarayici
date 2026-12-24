@@ -591,10 +591,10 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "KTLEV_STOP",
       "KTLEV_EMA20",
-      "CELHA_EMA20",
       "CCOLA_EMA20",
+      "CELHA_EMA20",
+      "KTLEV_STOP",
       "MPARK_OLUMLU_Bedelsiz Sermaye",
       "ENJSA_EMA20"
     ]
