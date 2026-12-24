@@ -671,12 +671,13 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "KTLEV_STOP",
+      "CCOLA_EMA20",
       "KTLEV_EMA20",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
+      "MPARK_EMA20",
       "CELHA_EMA20",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "ENJSA_EMA20",
-      "CCOLA_EMA20"
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
