@@ -238,6 +238,12 @@
         "puan": 66,
         "stop": 2.26,
         "hedef_2r": 3.15
+      },
+      "SANEL": {
+        "fiyat": 31.6,
+        "puan": 67,
+        "stop": 26.88,
+        "hedef_2r": 41.04
       }
     }
   },
@@ -350,7 +356,7 @@
       "stop": 6.82,
       "hedef_2r": 10.15,
       "hedef_2r_goruldu": false,
-      "stop_goruldu": false
+      "stop_goruldu": true
     },
     {
       "tarih": "2026-12-21",
@@ -511,6 +517,16 @@
       "hedef_2r": 3.15,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-24",
+      "sembol": "SANEL",
+      "fiyat": 31.6,
+      "puan": 67,
+      "stop": 26.88,
+      "hedef_2r": 41.04,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -575,12 +591,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "CELHA_EMA20",
-      "MPARK_OLUMLU_Bedelsiz Sermaye",
       "KTLEV_STOP",
       "KTLEV_EMA20",
-      "ENJSA_EMA20",
-      "CCOLA_EMA20"
+      "CELHA_EMA20",
+      "CCOLA_EMA20",
+      "MPARK_OLUMLU_Bedelsiz Sermaye",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
