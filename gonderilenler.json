@@ -671,13 +671,14 @@
       "CCOLA_EMA20"
     ],
     "2026-12-24": [
-      "KTLEV_STOP",
-      "KTLEV_EMA20",
-      "ENJSA_EMA20",
-      "CELHA_EMA20",
       "MPARK_OLUMLU_Bedelsiz Sermaye",
       "CCOLA_EMA20",
-      "MPARK_EMA20"
+      "ENJSA_EMA20",
+      "CELHA_EMA20",
+      "KTLEV_STOP",
+      "MPARK_EMA20",
+      "ENJSA_KIRMIZI_SPK / İşlem Yasağı",
+      "KTLEV_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -713,7 +714,8 @@
     "KTLEV|ktlev ve bıgen paylarına vbts tedbiri getirildi - paratic haber": "2026-12-23",
     "CELHA|kocaeli'de 1 yıl süre verilen şirket 6 ay dolmadan iflas etti - kocaeli barış gazetesi": "2026-12-23",
     "PCILT|pc iletişim, pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-23",
-    "MPARK|spk'dan onay bekleyen 26 şirket: bedelsiz sermaye artırımı listesi - finans hattı": "2026-12-24"
+    "MPARK|spk'dan onay bekleyen 26 şirket: bedelsiz sermaye artırımı listesi - finans hattı": "2026-12-24",
+    "ENJSA|spk’dan sermaye artırımı, ihraç ve işlem yasağı kararları - paratic haber": "2026-12-24"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
