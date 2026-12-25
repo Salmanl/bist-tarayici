@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-24",
+  "gun_sonu_gonderildi": "2026-12-25",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
@@ -795,16 +795,16 @@
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ],
     "2026-12-25": [
-      "PGSUS_OLUMLU_Pay Geri Alımı",
-      "PCILT_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "ENJSA_EMA20",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "KTLEV_STOP",
       "CCOLA_EMA20",
+      "PCILT_EMA20",
       "CELHA_EMA20",
-      "KTLEV_STOP"
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
-  "haftalik_karne_gonderildi": "2026-W50",
+  "haftalik_karne_gonderildi": "2026-W51",
   "portfoy_gorulen_haberler": {
     "CCOLA|coca cola'dan yatırımcılarına müjde! bedelsiz sermaye artıracak! - sanayi gazetesi": "2026-12-17",
     "CCOLA|buffett ve coca-cola temettü stratejisi emeklileri uyarıyor - borsatek": "2026-12-17",
