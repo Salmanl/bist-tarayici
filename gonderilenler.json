@@ -17,7 +17,7 @@
     "THYAO": 344.0,
     "ENJSA": 107.2,
     "KTLEV": 14.56,
-    "MPARK": 456.0,
+    "MPARK": 458.5,
     "PCILT": 28.96,
     "CCOLA": 80.65
   },
@@ -294,6 +294,12 @@
         "puan": 65,
         "stop": 8.25,
         "hedef_2r": 10.16
+      },
+      "GENIL": {
+        "fiyat": 4.65,
+        "puan": 68,
+        "stop": 4.09,
+        "hedef_2r": 5.77
       }
     }
   },
@@ -657,6 +663,16 @@
       "hedef_2r": 10.16,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-25",
+      "sembol": "GENIL",
+      "fiyat": 4.65,
+      "puan": 68,
+      "stop": 4.09,
+      "hedef_2r": 5.77,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -732,12 +748,12 @@
     ],
     "2026-12-25": [
       "ENJSA_EMA20",
-      "CELHA_EMA20",
-      "CCOLA_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
-      "PCILT_EMA20",
       "KTLEV_STOP",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "CELHA_EMA20",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "PCILT_EMA20",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
