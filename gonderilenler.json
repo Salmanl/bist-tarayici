@@ -312,6 +312,12 @@
         "puan": 66,
         "stop": 200.14,
         "hedef_2r": 258.22
+      },
+      "PETUN": {
+        "fiyat": 8.76,
+        "puan": 64,
+        "stop": 8.1,
+        "hedef_2r": 10.08
       }
     }
   },
@@ -705,6 +711,16 @@
       "hedef_2r": 258.22,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-25",
+      "sembol": "PETUN",
+      "fiyat": 8.76,
+      "puan": 64,
+      "stop": 8.1,
+      "hedef_2r": 10.08,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -779,8 +795,8 @@
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ],
     "2026-12-25": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "ENJSA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
       "CELHA_EMA20",
       "CCOLA_EMA20",
       "PCILT_EMA20",
