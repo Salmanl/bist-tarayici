@@ -763,12 +763,12 @@
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ],
     "2026-12-25": [
-      "PCILT_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
       "CELHA_EMA20",
-      "KTLEV_STOP",
       "CCOLA_EMA20",
       "ENJSA_EMA20",
+      "PCILT_EMA20",
+      "KTLEV_STOP",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
       "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
