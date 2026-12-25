@@ -763,13 +763,13 @@
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ],
     "2026-12-25": [
-      "CELHA_EMA20",
-      "CCOLA_EMA20",
-      "KTLEV_STOP",
+      "PCILT_EMA20",
       "PGSUS_OLUMLU_Pay Geri Alımı",
+      "CELHA_EMA20",
+      "KTLEV_STOP",
+      "CCOLA_EMA20",
       "ENJSA_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "PCILT_EMA20"
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -824,7 +824,9 @@
     "2026-12-22": [],
     "2026-12-23": [],
     "2026-12-24": [],
-    "2026-12-25": []
+    "2026-12-25": [
+      "ATATP_KIRILIM"
+    ]
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
