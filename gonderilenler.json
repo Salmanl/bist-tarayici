@@ -288,7 +288,14 @@
         "hedef_2r": 7.13
       }
     },
-    "2026-12-25": {}
+    "2026-12-25": {
+      "LKMNH": {
+        "fiyat": 8.89,
+        "puan": 65,
+        "stop": 8.25,
+        "hedef_2r": 10.16
+      }
+    }
   },
   "haftalik_kayitlar": [
     {
@@ -640,6 +647,16 @@
       "hedef_2r": 7.13,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-25",
+      "sembol": "LKMNH",
+      "fiyat": 8.89,
+      "puan": 65,
+      "stop": 8.25,
+      "hedef_2r": 10.16,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -714,11 +731,12 @@
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ],
     "2026-12-25": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "CELHA_EMA20",
-      "CCOLA_EMA20",
       "KTLEV_STOP",
-      "ENJSA_EMA20"
+      "ENJSA_EMA20",
+      "CCOLA_EMA20",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W50",
@@ -756,7 +774,8 @@
     "PCILT|pc iletişim, pay geri alım programı kapsamında 20.900 lot pay aldı - borsatek": "2026-12-23",
     "MPARK|spk'dan onay bekleyen 26 şirket: bedelsiz sermaye artırımı listesi - finans hattı": "2026-12-24",
     "ENJSA|spk’dan sermaye artırımı, ihraç ve işlem yasağı kararları - paratic haber": "2026-12-24",
-    "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 100.250 lot pay aldı - borsatek": "2026-12-25"
+    "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 100.250 lot pay aldı - borsatek": "2026-12-25",
+    "PGSUS|pegasus (pgsus) geri alım programına devam etti: detaylar - finans hattı": "2026-12-25"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
