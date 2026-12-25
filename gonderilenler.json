@@ -306,6 +306,12 @@
         "puan": 68,
         "stop": 4.25,
         "hedef_2r": 6.81
+      },
+      "GRSEL": {
+        "fiyat": 219.5,
+        "puan": 66,
+        "stop": 200.14,
+        "hedef_2r": 258.22
       }
     }
   },
@@ -689,6 +695,16 @@
       "hedef_2r": 6.81,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-25",
+      "sembol": "GRSEL",
+      "fiyat": 219.5,
+      "puan": 66,
+      "stop": 200.14,
+      "hedef_2r": 258.22,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -764,11 +780,11 @@
     ],
     "2026-12-25": [
       "CCOLA_EMA20",
-      "ENJSA_EMA20",
-      "PCILT_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
       "KTLEV_STOP",
+      "PCILT_EMA20",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20",
       "CELHA_EMA20"
     ]
   },
