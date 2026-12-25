@@ -300,6 +300,12 @@
         "puan": 68,
         "stop": 4.09,
         "hedef_2r": 5.77
+      },
+      "RUZYE": {
+        "fiyat": 5.1,
+        "puan": 68,
+        "stop": 4.25,
+        "hedef_2r": 6.81
       }
     }
   },
@@ -431,7 +437,7 @@
       "puan": 64,
       "stop": 14.52,
       "hedef_2r": 16.88,
-      "hedef_2r_goruldu": false,
+      "hedef_2r_goruldu": true,
       "stop_goruldu": false
     },
     {
@@ -673,6 +679,16 @@
       "hedef_2r": 5.77,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-25",
+      "sembol": "RUZYE",
+      "fiyat": 5.1,
+      "puan": 68,
+      "stop": 4.25,
+      "hedef_2r": 6.81,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -747,12 +763,12 @@
       "MPARK_OLUMLU_Bedelsiz Sermaye"
     ],
     "2026-12-25": [
-      "CELHA_EMA20",
+      "CCOLA_EMA20",
       "KTLEV_STOP",
       "PCILT_EMA20",
-      "PGSUS_OLUMLU_Pay Geri Alımı",
-      "CCOLA_EMA20",
+      "CELHA_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
+      "PGSUS_OLUMLU_Pay Geri Alımı",
       "ENJSA_EMA20"
     ]
   },
