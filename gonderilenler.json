@@ -374,6 +374,12 @@
         "puan": 64,
         "stop": 4.74,
         "hedef_2r": 5.58
+      },
+      "KUVVA": {
+        "fiyat": 64.0,
+        "puan": 65,
+        "stop": 53.49,
+        "hedef_2r": 85.02
       }
     }
   },
@@ -867,6 +873,16 @@
       "hedef_2r": 5.58,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "KUVVA",
+      "fiyat": 64.0,
+      "puan": 65,
+      "stop": 53.49,
+      "hedef_2r": 85.02,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -950,17 +966,17 @@
       "CELHA_EMA20"
     ],
     "2026-12-28": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "ENJSA_EMA20",
-      "THYAO_OLUMLU_Bedelsiz Sermaye",
-      "KTLEV_STOP",
-      "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "PGSUS_TRAILING",
-      "CCOLA_EMA20",
       "PCILT_EMA20",
       "PGSUS_EMA20",
+      "ENJSA_EMA20",
+      "CELHA_EMA20",
+      "PGSUS_TRAILING",
+      "KTLEV_STOP",
+      "CCOLA_EMA20",
+      "ENJSA_OLUMLU_Temettü / Kâr Payı",
+      "THYAO_OLUMLU_Bedelsiz Sermaye",
       "KTLEV_TRAILING",
-      "CELHA_EMA20"
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
