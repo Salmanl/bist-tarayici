@@ -50,7 +50,7 @@ PORTFOY = {
     "CCOLA": {"adet": 19,  "maliyet": 80.650,  "tip": "cekirdek"},
     "CELHA": {"adet": 18,  "maliyet": 31.968,  "tip": "trade"},
     "ENJSA": {"adet": 37,  "maliyet": 100.900, "tip": "cekirdek"},
-    "KTLEV": {"adet": 300, "maliyet": 14.320,  "tip": "trade"},
+    "KTLEV": {"adet": 740, "maliyet": 12.441,  "tip": "trade"},
     "MPARK": {"adet": 11,  "maliyet": 446.000, "tip": "cekirdek"},
     "PCILT": {"adet": 200, "maliyet": 27.322,  "tip": "cekirdek"},
     "PGSUS": {"adet": 10,  "maliyet": 153.400, "tip": "cekirdek"},
