@@ -983,17 +983,17 @@
     ],
     "2026-12-28": [
       "THYAO_OLUMLU_Bedelsiz Sermaye",
-      "ENJSA_OLUMLU_Temettü / Kâr Payı",
+      "CELHA_EMA20",
       "PCILT_EMA20",
       "PGSUS_TRAILING",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "CELHA_EMA20",
+      "PGSUS_EMA20",
+      "ENJSA_OLUMLU_Temettü / Kâr Payı",
       "KTLEV_TRAILING",
       "KTLEV_EMA20",
-      "KTLEV_STOP",
+      "ENJSA_EMA20",
       "CCOLA_EMA20",
-      "PGSUS_EMA20",
-      "ENJSA_EMA20"
+      "KTLEV_STOP",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
