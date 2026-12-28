@@ -350,6 +350,12 @@
         "puan": 64,
         "stop": 0.84,
         "hedef_2r": 1.28
+      },
+      "BIMAS": {
+        "fiyat": 389.75,
+        "puan": 69,
+        "stop": 371.4,
+        "hedef_2r": 426.46
       }
     }
   },
@@ -803,6 +809,16 @@
       "hedef_2r": 1.28,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "BIMAS",
+      "fiyat": 389.75,
+      "puan": 69,
+      "stop": 371.4,
+      "hedef_2r": 426.46,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -886,16 +902,16 @@
       "CELHA_EMA20"
     ],
     "2026-12-28": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "ENJSA_EMA20",
-      "KTLEV_STOP",
-      "THYAO_OLUMLU_Bedelsiz Sermaye",
-      "CELHA_EMA20",
-      "CCOLA_EMA20",
-      "PCILT_EMA20",
       "PGSUS_TRAILING",
+      "CELHA_EMA20",
       "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "PGSUS_EMA20"
+      "KTLEV_STOP",
+      "PGSUS_EMA20",
+      "CCOLA_EMA20",
+      "THYAO_OLUMLU_Bedelsiz Sermaye",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "PCILT_EMA20",
+      "ENJSA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
