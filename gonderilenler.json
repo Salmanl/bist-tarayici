@@ -319,6 +319,14 @@
         "stop": 8.1,
         "hedef_2r": 10.08
       }
+    },
+    "2026-12-28": {
+      "RNPOL": {
+        "fiyat": 2.4,
+        "puan": 75,
+        "stop": 2.11,
+        "hedef_2r": 2.98
+      }
     }
   },
   "haftalik_kayitlar": [
@@ -721,6 +729,16 @@
       "hedef_2r": 10.08,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "RNPOL",
+      "fiyat": 2.4,
+      "puan": 75,
+      "stop": 2.11,
+      "hedef_2r": 2.98,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -802,6 +820,13 @@
       "ENJSA_EMA20",
       "CCOLA_EMA20",
       "CELHA_EMA20"
+    ],
+    "2026-12-28": [
+      "CCOLA_EMA20",
+      "ENJSA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "PCILT_EMA20",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
@@ -840,7 +865,8 @@
     "MPARK|spk'dan onay bekleyen 26 şirket: bedelsiz sermaye artırımı listesi - finans hattı": "2026-12-24",
     "ENJSA|spk’dan sermaye artırımı, ihraç ve işlem yasağı kararları - paratic haber": "2026-12-24",
     "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 100.250 lot pay aldı - borsatek": "2026-12-25",
-    "PGSUS|pegasus (pgsus) geri alım programına devam etti: detaylar - finans hattı": "2026-12-25"
+    "PGSUS|pegasus (pgsus) geri alım programına devam etti: detaylar - finans hattı": "2026-12-25",
+    "PCILT|***pcılt*** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. (payların geri alınmasına ilişkin bildirim) - cnn türk f": "2026-12-28"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
@@ -858,7 +884,8 @@
     "2026-12-24": [],
     "2026-12-25": [
       "ATATP_KIRILIM"
-    ]
+    ],
+    "2026-12-28": []
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
