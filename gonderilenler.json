@@ -968,14 +968,14 @@
     "2026-12-28": [
       "PGSUS_TRAILING",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "ENJSA_EMA20",
       "THYAO_OLUMLU_Bedelsiz Sermaye",
-      "CCOLA_EMA20",
-      "KTLEV_TRAILING",
-      "KTLEV_STOP",
       "CELHA_EMA20",
+      "ENJSA_OLUMLU_Temettü / Kâr Payı",
+      "KTLEV_TRAILING",
       "PCILT_EMA20",
+      "KTLEV_STOP",
+      "CCOLA_EMA20",
+      "ENJSA_EMA20",
       "PGSUS_EMA20"
     ]
   },
