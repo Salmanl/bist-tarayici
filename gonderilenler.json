@@ -356,6 +356,18 @@
         "puan": 69,
         "stop": 371.4,
         "hedef_2r": 426.46
+      },
+      "ISCTR": {
+        "fiyat": 13.71,
+        "puan": 66,
+        "stop": 12.84,
+        "hedef_2r": 15.44
+      },
+      "AYGAZ": {
+        "fiyat": 253.0,
+        "puan": 65,
+        "stop": 236.31,
+        "hedef_2r": 286.38
       }
     }
   },
@@ -819,6 +831,26 @@
       "hedef_2r": 426.46,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "ISCTR",
+      "fiyat": 13.71,
+      "puan": 66,
+      "stop": 12.84,
+      "hedef_2r": 15.44,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "AYGAZ",
+      "fiyat": 253.0,
+      "puan": 65,
+      "stop": 236.31,
+      "hedef_2r": 286.38,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -903,15 +935,15 @@
     ],
     "2026-12-28": [
       "CELHA_EMA20",
-      "PCILT_EMA20",
-      "PGSUS_TRAILING",
       "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "ENJSA_EMA20",
+      "KTLEV_STOP",
       "CCOLA_EMA20",
       "THYAO_OLUMLU_Bedelsiz Sermaye",
-      "KTLEV_STOP",
+      "ENJSA_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "PGSUS_EMA20"
+      "PGSUS_EMA20",
+      "PCILT_EMA20",
+      "PGSUS_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
