@@ -380,6 +380,12 @@
         "puan": 65,
         "stop": 53.49,
         "hedef_2r": 85.02
+      },
+      "ONCSM": {
+        "fiyat": 8.57,
+        "puan": 65,
+        "stop": 7.4,
+        "hedef_2r": 10.92
       }
     }
   },
@@ -883,6 +889,16 @@
       "hedef_2r": 85.02,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "ONCSM",
+      "fiyat": 8.57,
+      "puan": 65,
+      "stop": 7.4,
+      "hedef_2r": 10.92,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -966,18 +982,18 @@
       "CELHA_EMA20"
     ],
     "2026-12-28": [
-      "PGSUS_TRAILING",
-      "PCILT_EMA20",
-      "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "CCOLA_EMA20",
-      "PGSUS_EMA20",
-      "KTLEV_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "KTLEV_STOP",
       "CELHA_EMA20",
+      "KTLEV_EMA20",
       "KTLEV_TRAILING",
+      "ENJSA_OLUMLU_Temettü / Kâr Payı",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "ENJSA_EMA20",
+      "PGSUS_EMA20",
+      "CCOLA_EMA20",
       "THYAO_OLUMLU_Bedelsiz Sermaye",
-      "ENJSA_EMA20"
+      "PCILT_EMA20",
+      "PGSUS_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
