@@ -17,7 +17,7 @@
     "THYAO": 344.0,
     "ENJSA": 107.2,
     "KTLEV": 14.56,
-    "MPARK": 458.5,
+    "MPARK": 459.5,
     "PCILT": 28.96,
     "CCOLA": 80.65
   },
@@ -687,7 +687,7 @@
       "puan": 65,
       "stop": 8.25,
       "hedef_2r": 10.16,
-      "hedef_2r_goruldu": false,
+      "hedef_2r_goruldu": true,
       "stop_goruldu": false
     },
     {
@@ -822,11 +822,13 @@
       "CELHA_EMA20"
     ],
     "2026-12-28": [
-      "CCOLA_EMA20",
       "ENJSA_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "PCILT_EMA20",
-      "KTLEV_STOP"
+      "CCOLA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "ENJSA_OLUMLU_Temettü / Kâr Payı",
+      "KTLEV_STOP",
+      "THYAO_OLUMLU_Bedelsiz Sermaye"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
@@ -866,7 +868,10 @@
     "ENJSA|spk’dan sermaye artırımı, ihraç ve işlem yasağı kararları - paratic haber": "2026-12-24",
     "PCILT|pc iletişim (pcılt), pay geri alım programı kapsamında 100.250 lot pay aldı - borsatek": "2026-12-25",
     "PGSUS|pegasus (pgsus) geri alım programına devam etti: detaylar - finans hattı": "2026-12-25",
-    "PCILT|***pcılt*** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. (payların geri alınmasına ilişkin bildirim) - cnn türk f": "2026-12-28"
+    "PCILT|***pcılt*** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. (payların geri alınmasına ilişkin bildirim) - cnn türk f": "2026-12-28",
+    "ENJSA|enerjisa temettü ödeme tarihi (2023) enjsa temettü verimi ve geçmişi - midas": "2026-12-28",
+    "THYAO|türk hava yolları (thyao) bedelsiz sermaye artırımı potansiyeli - rota borsa": "2026-12-28",
+    "THYAO|thyao'da bedelsiz sermaye artırımı potansiyeli yüksek: bilanço rakamları açıklandı - finans hattı": "2026-12-28"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
