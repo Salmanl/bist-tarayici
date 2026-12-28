@@ -326,6 +326,18 @@
         "puan": 75,
         "stop": 2.11,
         "hedef_2r": 2.98
+      },
+      "ENERY": {
+        "fiyat": 17.1,
+        "puan": 67,
+        "stop": 16.22,
+        "hedef_2r": 18.86
+      },
+      "ORGE": {
+        "fiyat": 17.5,
+        "puan": 67,
+        "stop": 16.32,
+        "hedef_2r": 19.86
       }
     }
   },
@@ -739,6 +751,26 @@
       "hedef_2r": 2.98,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "ENERY",
+      "fiyat": 17.1,
+      "puan": 67,
+      "stop": 16.22,
+      "hedef_2r": 18.86,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "ORGE",
+      "fiyat": 17.5,
+      "puan": 67,
+      "stop": 16.32,
+      "hedef_2r": 19.86,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -822,13 +854,14 @@
       "CELHA_EMA20"
     ],
     "2026-12-28": [
+      "THYAO_OLUMLU_Bedelsiz Sermaye",
+      "KTLEV_STOP",
       "ENJSA_EMA20",
       "PCILT_EMA20",
-      "CCOLA_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "KTLEV_STOP",
-      "THYAO_OLUMLU_Bedelsiz Sermaye"
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "CELHA_EMA20",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
