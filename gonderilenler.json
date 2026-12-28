@@ -344,6 +344,12 @@
         "puan": 64,
         "stop": 16.79,
         "hedef_2r": 21.3
+      },
+      "MERKO": {
+        "fiyat": 0.99,
+        "puan": 64,
+        "stop": 0.84,
+        "hedef_2r": 1.28
       }
     }
   },
@@ -787,6 +793,16 @@
       "hedef_2r": 21.3,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-28",
+      "sembol": "MERKO",
+      "fiyat": 0.99,
+      "puan": 64,
+      "stop": 0.84,
+      "hedef_2r": 1.28,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -870,16 +886,16 @@
       "CELHA_EMA20"
     ],
     "2026-12-28": [
-      "ENJSA_OLUMLU_Temettü / Kâr Payı",
-      "CELHA_EMA20",
-      "THYAO_OLUMLU_Bedelsiz Sermaye",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "PGSUS_TRAILING",
       "ENJSA_EMA20",
-      "CCOLA_EMA20",
-      "PGSUS_EMA20",
       "KTLEV_STOP",
-      "PCILT_EMA20"
+      "THYAO_OLUMLU_Bedelsiz Sermaye",
+      "CELHA_EMA20",
+      "CCOLA_EMA20",
+      "PCILT_EMA20",
+      "PGSUS_TRAILING",
+      "ENJSA_OLUMLU_Temettü / Kâr Payı",
+      "PGSUS_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
