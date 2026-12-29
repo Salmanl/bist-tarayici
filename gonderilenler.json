@@ -607,7 +607,7 @@
       "puan": 71,
       "stop": 6.59,
       "hedef_2r": 8.73,
-      "hedef_2r_goruldu": false,
+      "hedef_2r_goruldu": true,
       "stop_goruldu": false
     },
     {
@@ -1129,10 +1129,10 @@
       "KTLEV_TRAILING",
       "KTLEV_STOP",
       "PCILT_EMA20",
-      "KTLEV_EMA20",
-      "CCOLA_EMA20",
       "CELHA_EMA20",
-      "ENJSA_EMA20"
+      "KTLEV_EMA20",
+      "ENJSA_EMA20",
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
