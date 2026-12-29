@@ -1094,13 +1094,13 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-29": [
-      "CCOLA_EMA20",
       "KTLEV_STOP",
-      "CELHA_EMA20",
       "KTLEV_EMA20",
       "ENJSA_EMA20",
       "PCILT_EMA20",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "CCOLA_EMA20",
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
