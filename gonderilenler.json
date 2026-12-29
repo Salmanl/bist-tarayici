@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 107.8,
+    "ENJSA": 108.1,
     "KTLEV": 14.56,
     "MPARK": 459.5,
     "PCILT": 28.96,
@@ -412,6 +412,12 @@
         "puan": 64,
         "stop": 15.19,
         "hedef_2r": 18.77
+      },
+      "BKRGY": {
+        "fiyat": 4.03,
+        "puan": 65,
+        "stop": 3.61,
+        "hedef_2r": 4.88
       }
     }
   },
@@ -965,6 +971,16 @@
       "hedef_2r": 18.77,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-29",
+      "sembol": "BKRGY",
+      "fiyat": 4.03,
+      "puan": 65,
+      "stop": 3.61,
+      "hedef_2r": 4.88,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1064,11 +1080,11 @@
     "2026-12-29": [
       "KTLEV_STOP",
       "PCILT_EMA20",
+      "CCOLA_EMA20",
+      "KTLEV_EMA20",
       "KTLEV_TRAILING",
       "ENJSA_EMA20",
-      "CCOLA_EMA20",
-      "CELHA_EMA20",
-      "KTLEV_EMA20"
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
