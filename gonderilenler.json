@@ -10,14 +10,14 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-28",
+  "gun_sonu_gonderildi": "2026-12-29",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
     "ENJSA": 109.5,
     "KTLEV": 14.56,
-    "MPARK": 459.5,
+    "MPARK": 460.75,
     "PCILT": 28.96,
     "CCOLA": 80.65
   },
@@ -1126,13 +1126,13 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-29": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP",
       "PCILT_EMA20",
       "CELHA_EMA20",
-      "KTLEV_EMA20",
+      "KTLEV_TRAILING",
       "ENJSA_EMA20",
-      "CCOLA_EMA20"
+      "CCOLA_EMA20",
+      "KTLEV_STOP",
+      "KTLEV_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
