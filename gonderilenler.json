@@ -400,6 +400,12 @@
         "puan": 66,
         "stop": 164.7,
         "hedef_2r": 217.49
+      },
+      "GOKNR": {
+        "fiyat": 12.03,
+        "puan": 64,
+        "stop": 11.09,
+        "hedef_2r": 13.9
       }
     }
   },
@@ -933,6 +939,16 @@
       "hedef_2r": 217.49,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-29",
+      "sembol": "GOKNR",
+      "fiyat": 12.03,
+      "puan": 64,
+      "stop": 11.09,
+      "hedef_2r": 13.9,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1030,13 +1046,13 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-29": [
-      "PCILT_EMA20",
-      "CCOLA_EMA20",
-      "CELHA_EMA20",
-      "ENJSA_EMA20",
-      "KTLEV_EMA20",
       "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "CCOLA_EMA20",
+      "ENJSA_EMA20",
+      "CELHA_EMA20",
+      "PCILT_EMA20",
+      "KTLEV_STOP",
+      "KTLEV_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
