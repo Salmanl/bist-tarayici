@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 107.5,
+    "ENJSA": 107.6,
     "KTLEV": 14.56,
     "MPARK": 459.5,
     "PCILT": 28.96,
@@ -406,6 +406,12 @@
         "puan": 64,
         "stop": 11.09,
         "hedef_2r": 13.9
+      },
+      "OZYSR": {
+        "fiyat": 16.38,
+        "puan": 64,
+        "stop": 15.19,
+        "hedef_2r": 18.77
       }
     }
   },
@@ -949,6 +955,16 @@
       "hedef_2r": 13.9,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-29",
+      "sembol": "OZYSR",
+      "fiyat": 16.38,
+      "puan": 64,
+      "stop": 15.19,
+      "hedef_2r": 18.77,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1046,12 +1062,12 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-29": [
+      "CCOLA_EMA20",
       "KTLEV_STOP",
       "KTLEV_TRAILING",
-      "PCILT_EMA20",
-      "KTLEV_EMA20",
       "ENJSA_EMA20",
-      "CCOLA_EMA20",
+      "KTLEV_EMA20",
+      "PCILT_EMA20",
       "CELHA_EMA20"
     ]
   },
