@@ -1032,10 +1032,10 @@
     "2026-12-29": [
       "KTLEV_EMA20",
       "CCOLA_EMA20",
-      "PCILT_EMA20",
-      "KTLEV_TRAILING",
-      "CELHA_EMA20",
       "ENJSA_EMA20",
+      "PCILT_EMA20",
+      "CELHA_EMA20",
+      "KTLEV_TRAILING",
       "KTLEV_STOP"
     ]
   },
