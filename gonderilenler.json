@@ -1047,12 +1047,12 @@
     ],
     "2026-12-29": [
       "KTLEV_TRAILING",
-      "CCOLA_EMA20",
-      "ENJSA_EMA20",
-      "CELHA_EMA20",
       "PCILT_EMA20",
       "KTLEV_STOP",
-      "KTLEV_EMA20"
+      "CCOLA_EMA20",
+      "ENJSA_EMA20",
+      "KTLEV_EMA20",
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
