@@ -1049,9 +1049,9 @@
       "KTLEV_STOP",
       "KTLEV_TRAILING",
       "PCILT_EMA20",
+      "KTLEV_EMA20",
       "ENJSA_EMA20",
       "CCOLA_EMA20",
-      "KTLEV_EMA20",
       "CELHA_EMA20"
     ]
   },
