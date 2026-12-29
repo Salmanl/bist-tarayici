@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 109.5,
+    "ENJSA": 109.8,
     "KTLEV": 14.56,
     "MPARK": 460.75,
     "PCILT": 28.96,
@@ -1126,12 +1126,12 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-29": [
-      "PCILT_EMA20",
-      "CELHA_EMA20",
-      "KTLEV_TRAILING",
       "ENJSA_EMA20",
+      "CELHA_EMA20",
       "CCOLA_EMA20",
+      "KTLEV_TRAILING",
       "KTLEV_STOP",
+      "PCILT_EMA20",
       "KTLEV_EMA20"
     ]
   },
