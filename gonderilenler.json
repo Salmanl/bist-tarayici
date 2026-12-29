@@ -430,6 +430,12 @@
         "puan": 64,
         "stop": 79.78,
         "hedef_2r": 92.14
+      },
+      "BORSK": {
+        "fiyat": 4.92,
+        "puan": 64,
+        "stop": 4.55,
+        "hedef_2r": 5.67
       }
     }
   },
@@ -1013,6 +1019,16 @@
       "hedef_2r": 92.14,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-29",
+      "sembol": "BORSK",
+      "fiyat": 4.92,
+      "puan": 64,
+      "stop": 4.55,
+      "hedef_2r": 5.67,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1110,13 +1126,13 @@
       "PCILT_OLUMLU_Pay Geri Alımı"
     ],
     "2026-12-29": [
-      "KTLEV_EMA20",
-      "CCOLA_EMA20",
-      "KTLEV_TRAILING",
       "ENJSA_EMA20",
+      "KTLEV_TRAILING",
       "KTLEV_STOP",
+      "CELHA_EMA20",
+      "KTLEV_EMA20",
       "PCILT_EMA20",
-      "CELHA_EMA20"
+      "CCOLA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
