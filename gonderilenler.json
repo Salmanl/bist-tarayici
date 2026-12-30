@@ -15,9 +15,9 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 112.7,
+    "ENJSA": 113.2,
     "KTLEV": 14.56,
-    "MPARK": 463.0,
+    "MPARK": 466.25,
     "PCILT": 28.96,
     "CCOLA": 80.65
   },
@@ -1313,12 +1313,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
+      "CELHA_EMA20",
       "KTLEV_EMA20",
       "KTLEV_STOP",
       "PCILT_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_TRAILING",
-      "CELHA_EMA20"
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
