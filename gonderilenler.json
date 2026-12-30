@@ -516,6 +516,12 @@
         "puan": 65,
         "stop": 11.33,
         "hedef_2r": 15.03
+      },
+      "LIDFA": {
+        "fiyat": 1.62,
+        "puan": 67,
+        "stop": 1.5,
+        "hedef_2r": 1.86
       }
     }
   },
@@ -1239,6 +1245,16 @@
       "hedef_2r": 15.03,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "LIDFA",
+      "fiyat": 1.62,
+      "puan": 67,
+      "stop": 1.5,
+      "hedef_2r": 1.86,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1345,11 +1361,11 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
-      "PCILT_EMA20",
+      "KTLEV_TRAILING",
       "KTLEV_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
+      "PCILT_EMA20",
       "KTLEV_STOP",
-      "KTLEV_TRAILING",
       "CELHA_EMA20"
     ]
   },
