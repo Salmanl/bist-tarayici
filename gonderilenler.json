@@ -504,6 +504,12 @@
         "puan": 64,
         "stop": 39.14,
         "hedef_2r": 56.66
+      },
+      "KLGYO": {
+        "fiyat": 3.44,
+        "puan": 64,
+        "stop": 3.14,
+        "hedef_2r": 4.04
       }
     }
   },
@@ -1207,6 +1213,16 @@
       "hedef_2r": 56.66,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "KLGYO",
+      "fiyat": 3.44,
+      "puan": 64,
+      "stop": 3.14,
+      "hedef_2r": 4.04,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1315,8 +1331,8 @@
     "2026-12-30": [
       "KTLEV_TRAILING",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "PCILT_EMA20",
       "KTLEV_EMA20",
+      "PCILT_EMA20",
       "KTLEV_STOP",
       "CELHA_EMA20"
     ]
