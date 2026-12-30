@@ -1364,8 +1364,8 @@
       "KTLEV_TRAILING",
       "KTLEV_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "PCILT_EMA20",
       "KTLEV_STOP",
+      "PCILT_EMA20",
       "CELHA_EMA20"
     ]
   },
