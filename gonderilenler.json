@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 110.6,
+    "ENJSA": 110.9,
     "KTLEV": 14.56,
     "MPARK": 462.5,
     "PCILT": 28.96,
@@ -1249,12 +1249,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
-      "CELHA_EMA20",
+      "PCILT_OLUMLU_Pay Geri Alımı",
       "KTLEV_STOP",
       "KTLEV_EMA20",
-      "KTLEV_TRAILING",
       "PCILT_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "CELHA_EMA20",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
@@ -1323,7 +1323,9 @@
     "2026-12-29": [
       "ATATP_KIRILIM"
     ],
-    "2026-12-30": []
+    "2026-12-30": [
+      "ATATP_KIRILIM"
+    ]
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
