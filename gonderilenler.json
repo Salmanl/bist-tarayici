@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 111.4,
+    "ENJSA": 112.2,
     "KTLEV": 14.56,
     "MPARK": 462.5,
     "PCILT": 28.96,
@@ -498,6 +498,12 @@
         "puan": 68,
         "stop": 14.04,
         "hedef_2r": 20.43
+      },
+      "VANGD": {
+        "fiyat": 44.98,
+        "puan": 64,
+        "stop": 39.14,
+        "hedef_2r": 56.66
       }
     }
   },
@@ -1191,6 +1197,16 @@
       "hedef_2r": 20.43,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "VANGD",
+      "fiyat": 44.98,
+      "puan": 64,
+      "stop": 39.14,
+      "hedef_2r": 56.66,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1297,12 +1313,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
-      "KTLEV_TRAILING",
-      "CELHA_EMA20",
-      "KTLEV_STOP",
-      "KTLEV_EMA20",
       "PCILT_EMA20",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "KTLEV_TRAILING",
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "KTLEV_STOP",
+      "CELHA_EMA20",
+      "KTLEV_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
