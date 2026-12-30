@@ -15,9 +15,9 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 110.1,
+    "ENJSA": 110.3,
     "KTLEV": 14.56,
-    "MPARK": 460.75,
+    "MPARK": 462.5,
     "PCILT": 28.96,
     "CCOLA": 80.65
   },
@@ -462,6 +462,18 @@
         "puan": 64,
         "stop": 677.09,
         "hedef_2r": 807.32
+      },
+      "VRGYO": {
+        "fiyat": 0.83,
+        "puan": 68,
+        "stop": 0.73,
+        "hedef_2r": 1.02
+      },
+      "ASELS": {
+        "fiyat": 393.5,
+        "puan": 73,
+        "stop": 369.85,
+        "hedef_2r": 440.8
       }
     }
   },
@@ -1095,6 +1107,26 @@
       "hedef_2r": 807.32,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "VRGYO",
+      "fiyat": 0.83,
+      "puan": 68,
+      "stop": 0.73,
+      "hedef_2r": 1.02,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "ASELS",
+      "fiyat": 393.5,
+      "puan": 73,
+      "stop": 369.85,
+      "hedef_2r": 440.8,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1202,9 +1234,9 @@
     ],
     "2026-12-30": [
       "KTLEV_EMA20",
-      "KTLEV_TRAILING",
       "PCILT_OLUMLU_Pay Geri Alımı",
       "CELHA_EMA20",
+      "KTLEV_TRAILING",
       "PCILT_EMA20",
       "KTLEV_STOP"
     ]
