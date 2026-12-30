@@ -437,6 +437,20 @@
         "stop": 4.55,
         "hedef_2r": 5.67
       }
+    },
+    "2026-12-30": {
+      "ULUFA": {
+        "fiyat": 1.54,
+        "puan": 79,
+        "stop": 1.44,
+        "hedef_2r": 1.74
+      },
+      "AHGAZ": {
+        "fiyat": 50.95,
+        "puan": 69,
+        "stop": 48.2,
+        "hedef_2r": 56.44
+      }
     }
   },
   "haftalik_kayitlar": [
@@ -1029,6 +1043,26 @@
       "hedef_2r": 5.67,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "ULUFA",
+      "fiyat": 1.54,
+      "puan": 79,
+      "stop": 1.44,
+      "hedef_2r": 1.74,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "AHGAZ",
+      "fiyat": 50.95,
+      "puan": 69,
+      "stop": 48.2,
+      "hedef_2r": 56.44,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1133,6 +1167,13 @@
       "PCILT_EMA20",
       "KTLEV_EMA20",
       "CCOLA_EMA20"
+    ],
+    "2026-12-30": [
+      "KTLEV_TRAILING",
+      "KTLEV_EMA20",
+      "KTLEV_STOP",
+      "CELHA_EMA20",
+      "PCILT_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
@@ -1197,7 +1238,8 @@
     "2026-12-28": [],
     "2026-12-29": [
       "ATATP_KIRILIM"
-    ]
+    ],
+    "2026-12-30": []
   },
   "izleme_gorulen_haberler": {
     "ATATP|atp yazılım ve teknoloji (atatp) pay geri alımlarına devam etti - borsatek": "2026-12-18"
