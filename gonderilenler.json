@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 111.0,
+    "ENJSA": 111.4,
     "KTLEV": 14.56,
     "MPARK": 462.5,
     "PCILT": 28.96,
@@ -486,6 +486,18 @@
         "puan": 72,
         "stop": 5.85,
         "hedef_2r": 7.26
+      },
+      "GLCVY": {
+        "fiyat": 33.06,
+        "puan": 70,
+        "stop": 30.45,
+        "hedef_2r": 38.28
+      },
+      "EFOR": {
+        "fiyat": 16.17,
+        "puan": 68,
+        "stop": 14.04,
+        "hedef_2r": 20.43
       }
     }
   },
@@ -1159,6 +1171,26 @@
       "hedef_2r": 7.26,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "GLCVY",
+      "fiyat": 33.06,
+      "puan": 70,
+      "stop": 30.45,
+      "hedef_2r": 38.28,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "EFOR",
+      "fiyat": 16.17,
+      "puan": 68,
+      "stop": 14.04,
+      "hedef_2r": 20.43,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1265,12 +1297,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_EMA20",
-      "CELHA_EMA20",
       "KTLEV_TRAILING",
+      "CELHA_EMA20",
+      "KTLEV_STOP",
+      "KTLEV_EMA20",
       "PCILT_EMA20",
-      "KTLEV_STOP"
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
