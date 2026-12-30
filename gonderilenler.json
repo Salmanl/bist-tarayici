@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 109.8,
+    "ENJSA": 110.1,
     "KTLEV": 14.56,
     "MPARK": 460.75,
     "PCILT": 28.96,
@@ -450,6 +450,18 @@
         "puan": 69,
         "stop": 48.2,
         "hedef_2r": 56.44
+      },
+      "TOASO": {
+        "fiyat": 299.5,
+        "puan": 65,
+        "stop": 280.21,
+        "hedef_2r": 338.08
+      },
+      "BRSAN": {
+        "fiyat": 720.5,
+        "puan": 64,
+        "stop": 677.09,
+        "hedef_2r": 807.32
       }
     }
   },
@@ -671,7 +683,7 @@
       "puan": 64,
       "stop": 3.89,
       "hedef_2r": 5.33,
-      "hedef_2r_goruldu": false,
+      "hedef_2r_goruldu": true,
       "stop_goruldu": false
     },
     {
@@ -1063,6 +1075,26 @@
       "hedef_2r": 56.44,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "TOASO",
+      "fiyat": 299.5,
+      "puan": 65,
+      "stop": 280.21,
+      "hedef_2r": 338.08,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "BRSAN",
+      "fiyat": 720.5,
+      "puan": 64,
+      "stop": 677.09,
+      "hedef_2r": 807.32,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1169,11 +1201,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
-      "KTLEV_TRAILING",
       "KTLEV_EMA20",
-      "KTLEV_STOP",
+      "KTLEV_TRAILING",
+      "PCILT_OLUMLU_Pay Geri Alımı",
       "CELHA_EMA20",
-      "PCILT_EMA20"
+      "PCILT_EMA20",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
@@ -1216,7 +1249,10 @@
     "PCILT|***pcılt*** pc iletişim ve medya hizmetleri sanayi ticaret a.ş. (payların geri alınmasına ilişkin bildirim) - cnn türk f": "2026-12-28",
     "ENJSA|enerjisa temettü ödeme tarihi (2023) enjsa temettü verimi ve geçmişi - midas": "2026-12-28",
     "THYAO|türk hava yolları (thyao) bedelsiz sermaye artırımı potansiyeli - rota borsa": "2026-12-28",
-    "THYAO|thyao'da bedelsiz sermaye artırımı potansiyeli yüksek: bilanço rakamları açıklandı - finans hattı": "2026-12-28"
+    "THYAO|thyao'da bedelsiz sermaye artırımı potansiyeli yüksek: bilanço rakamları açıklandı - finans hattı": "2026-12-28",
+    "PCILT|pc iletişim (pcılt) geri alım programını revize etti - finans hattı": "2026-12-30",
+    "PCILT|pc iletişim, geri alım programında azami pay sayısını 6,15 milyona çıkardı - borsatek": "2026-12-30",
+    "PCILT|pc iletişim’den 10 bin 200 lotluk pay geri alımı - urfadabugun": "2026-12-30"
   },
   "izleme_alarmlar": {
     "2026-12-17": [
