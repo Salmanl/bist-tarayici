@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 110.9,
+    "ENJSA": 111.0,
     "KTLEV": 14.56,
     "MPARK": 462.5,
     "PCILT": 28.96,
@@ -480,6 +480,12 @@
         "puan": 68,
         "stop": 6.83,
         "hedef_2r": 9.87
+      },
+      "YYLGD": {
+        "fiyat": 6.32,
+        "puan": 72,
+        "stop": 5.85,
+        "hedef_2r": 7.26
       }
     }
   },
@@ -1143,6 +1149,16 @@
       "hedef_2r": 9.87,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "YYLGD",
+      "fiyat": 6.32,
+      "puan": 72,
+      "stop": 5.85,
+      "hedef_2r": 7.26,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1250,11 +1266,11 @@
     ],
     "2026-12-30": [
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_STOP",
       "KTLEV_EMA20",
-      "PCILT_EMA20",
       "CELHA_EMA20",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "PCILT_EMA20",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
