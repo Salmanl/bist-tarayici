@@ -522,6 +522,12 @@
         "puan": 67,
         "stop": 1.5,
         "hedef_2r": 1.86
+      },
+      "DOFRB": {
+        "fiyat": 51.45,
+        "puan": 64,
+        "stop": 46.0,
+        "hedef_2r": 62.35
       }
     }
   },
@@ -1255,6 +1261,16 @@
       "hedef_2r": 1.86,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-30",
+      "sembol": "DOFRB",
+      "fiyat": 51.45,
+      "puan": 64,
+      "stop": 46.0,
+      "hedef_2r": 62.35,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1361,12 +1377,12 @@
       "CCOLA_EMA20"
     ],
     "2026-12-30": [
+      "KTLEV_STOP",
+      "PCILT_EMA20",
       "KTLEV_EMA20",
       "KTLEV_TRAILING",
-      "PCILT_EMA20",
-      "CELHA_EMA20",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_STOP"
+      "CELHA_EMA20"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
