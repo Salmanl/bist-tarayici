@@ -14,10 +14,10 @@
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
-    "THYAO": 344.0,
+    "THYAO": 344.25,
     "ENJSA": 115.1,
     "KTLEV": 14.56,
-    "MPARK": 466.25,
+    "MPARK": 467.25,
     "PCILT": 28.96,
     "CCOLA": 80.65
   },
@@ -595,6 +595,18 @@
         "puan": 67,
         "stop": 4.88,
         "hedef_2r": 7.03
+      },
+      "ISMEN": {
+        "fiyat": 30.18,
+        "puan": 69,
+        "stop": 27.92,
+        "hedef_2r": 34.69
+      },
+      "TCELL": {
+        "fiyat": 83.55,
+        "puan": 67,
+        "stop": 79.04,
+        "hedef_2r": 92.56
       }
     }
   },
@@ -1446,6 +1458,26 @@
       "puan": 67,
       "stop": 4.88,
       "hedef_2r": 7.03,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "ISMEN",
+      "fiyat": 30.18,
+      "puan": 69,
+      "stop": 27.92,
+      "hedef_2r": 34.69,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "TCELL",
+      "fiyat": 83.55,
+      "puan": 67,
+      "stop": 79.04,
+      "hedef_2r": 92.56,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
