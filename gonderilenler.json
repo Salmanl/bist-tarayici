@@ -631,6 +631,18 @@
         "puan": 65,
         "stop": 402.24,
         "hedef_2r": 466.02
+      },
+      "RYSAS": {
+        "fiyat": 23.98,
+        "puan": 64,
+        "stop": 22.08,
+        "hedef_2r": 27.78
+      },
+      "AVPGY": {
+        "fiyat": 47.54,
+        "puan": 65,
+        "stop": 44.79,
+        "hedef_2r": 53.03
       }
     }
   },
@@ -1542,6 +1554,26 @@
       "puan": 65,
       "stop": 402.24,
       "hedef_2r": 466.02,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "RYSAS",
+      "fiyat": 23.98,
+      "puan": 64,
+      "stop": 22.08,
+      "hedef_2r": 27.78,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "AVPGY",
+      "fiyat": 47.54,
+      "puan": 65,
+      "stop": 44.79,
+      "hedef_2r": 53.03,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
