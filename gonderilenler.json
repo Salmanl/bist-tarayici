@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-30",
+  "gun_sonu_gonderildi": "2026-12-31",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
@@ -1814,8 +1814,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
