@@ -607,6 +607,12 @@
         "puan": 67,
         "stop": 79.04,
         "hedef_2r": 92.56
+      },
+      "YEOTK": {
+        "fiyat": 27.32,
+        "puan": 64,
+        "stop": 24.43,
+        "hedef_2r": 33.1
       }
     }
   },
@@ -1480,6 +1486,16 @@
       "hedef_2r": 92.56,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "YEOTK",
+      "fiyat": 27.32,
+      "puan": 64,
+      "stop": 24.43,
+      "hedef_2r": 33.1,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1590,8 +1606,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
