@@ -649,6 +649,12 @@
         "puan": 65,
         "stop": 14.61,
         "hedef_2r": 17.73
+      },
+      "TRCAS": {
+        "fiyat": 37.14,
+        "puan": 64,
+        "stop": 34.57,
+        "hedef_2r": 42.28
       }
     }
   },
@@ -1590,6 +1596,16 @@
       "puan": 65,
       "stop": 14.61,
       "hedef_2r": 17.73,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "TRCAS",
+      "fiyat": 37.14,
+      "puan": 64,
+      "stop": 34.57,
+      "hedef_2r": 42.28,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
