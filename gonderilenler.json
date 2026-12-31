@@ -625,6 +625,12 @@
         "puan": 65,
         "stop": 10.06,
         "hedef_2r": 12.45
+      },
+      "MGROS": {
+        "fiyat": 423.5,
+        "puan": 65,
+        "stop": 402.24,
+        "hedef_2r": 466.02
       }
     }
   },
@@ -1528,6 +1534,16 @@
       "hedef_2r": 12.45,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "MGROS",
+      "fiyat": 423.5,
+      "puan": 65,
+      "stop": 402.24,
+      "hedef_2r": 466.02,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1638,8 +1654,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_STOP",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
