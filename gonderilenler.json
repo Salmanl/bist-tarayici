@@ -535,6 +535,12 @@
         "puan": 73,
         "stop": 234.54,
         "hedef_2r": 303.42
+      },
+      "ARDYZ": {
+        "fiyat": 52.7,
+        "puan": 70,
+        "stop": 47.39,
+        "hedef_2r": 63.31
       }
     }
   },
@@ -1286,6 +1292,16 @@
       "puan": 73,
       "stop": 234.54,
       "hedef_2r": 303.42,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "ARDYZ",
+      "fiyat": 52.7,
+      "puan": 70,
+      "stop": 47.39,
+      "hedef_2r": 63.31,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
