@@ -14,7 +14,7 @@
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
-    "THYAO": 344.5,
+    "THYAO": 344.75,
     "ENJSA": 115.1,
     "KTLEV": 14.56,
     "MPARK": 467.25,
@@ -661,6 +661,12 @@
         "puan": 64,
         "stop": 1.29,
         "hedef_2r": 1.6
+      },
+      "TUKAS": {
+        "fiyat": 1.95,
+        "puan": 66,
+        "stop": 1.81,
+        "hedef_2r": 2.23
       }
     }
   },
@@ -1624,6 +1630,16 @@
       "hedef_2r": 1.6,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "TUKAS",
+      "fiyat": 1.95,
+      "puan": 66,
+      "stop": 1.81,
+      "hedef_2r": 2.23,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1734,8 +1750,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
