@@ -1750,8 +1750,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_STOP",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
