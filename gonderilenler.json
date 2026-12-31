@@ -643,6 +643,12 @@
         "puan": 65,
         "stop": 44.79,
         "hedef_2r": 53.03
+      },
+      "GLYHO": {
+        "fiyat": 15.65,
+        "puan": 65,
+        "stop": 14.61,
+        "hedef_2r": 17.73
       }
     }
   },
@@ -1576,6 +1582,16 @@
       "hedef_2r": 53.03,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "GLYHO",
+      "fiyat": 15.65,
+      "puan": 65,
+      "stop": 14.61,
+      "hedef_2r": 17.73,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1686,8 +1702,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_STOP",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
