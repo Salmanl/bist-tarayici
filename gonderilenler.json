@@ -541,6 +541,30 @@
         "puan": 70,
         "stop": 47.39,
         "hedef_2r": 63.31
+      },
+      "TUPRS": {
+        "fiyat": 367.25,
+        "puan": 67,
+        "stop": 345.75,
+        "hedef_2r": 410.25
+      },
+      "SURGY": {
+        "fiyat": 15.01,
+        "puan": 69,
+        "stop": 13.5,
+        "hedef_2r": 18.04
+      },
+      "DMRGD": {
+        "fiyat": 9.24,
+        "puan": 69,
+        "stop": 7.92,
+        "hedef_2r": 11.87
+      },
+      "ULKER": {
+        "fiyat": 64.8,
+        "puan": 67,
+        "stop": 60.3,
+        "hedef_2r": 73.8
       }
     }
   },
@@ -932,7 +956,7 @@
       "puan": 66,
       "stop": 200.14,
       "hedef_2r": 258.22,
-      "hedef_2r_goruldu": false,
+      "hedef_2r_goruldu": true,
       "stop_goruldu": false
     },
     {
@@ -1304,6 +1328,46 @@
       "hedef_2r": 63.31,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "TUPRS",
+      "fiyat": 367.25,
+      "puan": 67,
+      "stop": 345.75,
+      "hedef_2r": 410.25,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "SURGY",
+      "fiyat": 15.01,
+      "puan": 69,
+      "stop": 13.5,
+      "hedef_2r": 18.04,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "DMRGD",
+      "fiyat": 9.24,
+      "puan": 69,
+      "stop": 7.92,
+      "hedef_2r": 11.87,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "ULKER",
+      "fiyat": 64.8,
+      "puan": 67,
+      "stop": 60.3,
+      "hedef_2r": 73.8,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1414,8 +1478,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
