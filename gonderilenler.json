@@ -619,6 +619,12 @@
         "puan": 78,
         "stop": 20.25,
         "hedef_2r": 26.09
+      },
+      "KIMMR": {
+        "fiyat": 10.86,
+        "puan": 65,
+        "stop": 10.06,
+        "hedef_2r": 12.45
       }
     }
   },
@@ -1512,6 +1518,16 @@
       "hedef_2r": 26.09,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "KIMMR",
+      "fiyat": 10.86,
+      "puan": 65,
+      "stop": 10.06,
+      "hedef_2r": 12.45,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1622,8 +1638,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
