@@ -14,7 +14,7 @@
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
-    "THYAO": 344.25,
+    "THYAO": 344.5,
     "ENJSA": 115.1,
     "KTLEV": 14.56,
     "MPARK": 467.25,
@@ -655,6 +655,12 @@
         "puan": 64,
         "stop": 34.57,
         "hedef_2r": 42.28
+      },
+      "OZGYO": {
+        "fiyat": 1.39,
+        "puan": 64,
+        "stop": 1.29,
+        "hedef_2r": 1.6
       }
     }
   },
@@ -1606,6 +1612,16 @@
       "puan": 64,
       "stop": 34.57,
       "hedef_2r": 42.28,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "OZGYO",
+      "fiyat": 1.39,
+      "puan": 64,
+      "stop": 1.29,
+      "hedef_2r": 1.6,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
