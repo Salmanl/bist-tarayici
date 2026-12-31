@@ -667,6 +667,30 @@
         "puan": 66,
         "stop": 1.81,
         "hedef_2r": 2.23
+      },
+      "EDIP": {
+        "fiyat": 21.1,
+        "puan": 64,
+        "stop": 19.44,
+        "hedef_2r": 24.43
+      },
+      "DEVA": {
+        "fiyat": 76.65,
+        "puan": 69,
+        "stop": 69.57,
+        "hedef_2r": 90.82
+      },
+      "EKGYO": {
+        "fiyat": 15.92,
+        "puan": 67,
+        "stop": 14.87,
+        "hedef_2r": 18.02
+      },
+      "KZBGY": {
+        "fiyat": 1.16,
+        "puan": 65,
+        "stop": 1.07,
+        "hedef_2r": 1.33
       }
     }
   },
@@ -1638,6 +1662,46 @@
       "puan": 66,
       "stop": 1.81,
       "hedef_2r": 2.23,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "EDIP",
+      "fiyat": 21.1,
+      "puan": 64,
+      "stop": 19.44,
+      "hedef_2r": 24.43,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "DEVA",
+      "fiyat": 76.65,
+      "puan": 69,
+      "stop": 69.57,
+      "hedef_2r": 90.82,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "EKGYO",
+      "fiyat": 15.92,
+      "puan": 67,
+      "stop": 14.87,
+      "hedef_2r": 18.02,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "KZBGY",
+      "fiyat": 1.16,
+      "puan": 65,
+      "stop": 1.07,
+      "hedef_2r": 1.33,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
     }
