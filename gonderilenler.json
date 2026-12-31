@@ -613,6 +613,12 @@
         "puan": 64,
         "stop": 24.43,
         "hedef_2r": 33.1
+      },
+      "MACKO": {
+        "fiyat": 22.2,
+        "puan": 78,
+        "stop": 20.25,
+        "hedef_2r": 26.09
       }
     }
   },
@@ -1496,6 +1502,16 @@
       "hedef_2r": 33.1,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "MACKO",
+      "fiyat": 22.2,
+      "puan": 78,
+      "stop": 20.25,
+      "hedef_2r": 26.09,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1606,8 +1622,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_STOP",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
