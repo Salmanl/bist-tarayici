@@ -15,7 +15,7 @@
     "CELHA": 33.02,
     "PGSUS": 172.5,
     "THYAO": 344.0,
-    "ENJSA": 113.4,
+    "ENJSA": 115.1,
     "KTLEV": 14.56,
     "MPARK": 466.25,
     "PCILT": 28.96,
@@ -565,6 +565,36 @@
         "puan": 67,
         "stop": 60.3,
         "hedef_2r": 73.8
+      },
+      "NTGAZ": {
+        "fiyat": 8.58,
+        "puan": 70,
+        "stop": 8.14,
+        "hedef_2r": 9.46
+      },
+      "ESCOM": {
+        "fiyat": 3.25,
+        "puan": 68,
+        "stop": 3.0,
+        "hedef_2r": 3.75
+      },
+      "OYYAT": {
+        "fiyat": 20.9,
+        "puan": 68,
+        "stop": 18.98,
+        "hedef_2r": 24.75
+      },
+      "SNGYO": {
+        "fiyat": 2.38,
+        "puan": 64,
+        "stop": 2.17,
+        "hedef_2r": 2.8
+      },
+      "SANFM": {
+        "fiyat": 5.6,
+        "puan": 67,
+        "stop": 4.88,
+        "hedef_2r": 7.03
       }
     }
   },
@@ -1368,6 +1398,56 @@
       "hedef_2r": 73.8,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "NTGAZ",
+      "fiyat": 8.58,
+      "puan": 70,
+      "stop": 8.14,
+      "hedef_2r": 9.46,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "ESCOM",
+      "fiyat": 3.25,
+      "puan": 68,
+      "stop": 3.0,
+      "hedef_2r": 3.75,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "OYYAT",
+      "fiyat": 20.9,
+      "puan": 68,
+      "stop": 18.98,
+      "hedef_2r": 24.75,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "SNGYO",
+      "fiyat": 2.38,
+      "puan": 64,
+      "stop": 2.17,
+      "hedef_2r": 2.8,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
+    },
+    {
+      "tarih": "2026-12-31",
+      "sembol": "SANFM",
+      "fiyat": 5.6,
+      "puan": 67,
+      "stop": 4.88,
+      "hedef_2r": 7.03,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1478,8 +1558,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_STOP",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
