@@ -984,7 +984,7 @@
       "puan": 64,
       "stop": 11.43,
       "hedef_2r": 17.61,
-      "hedef_2r_goruldu": false,
+      "hedef_2r_goruldu": true,
       "stop_goruldu": false
     },
     {
@@ -1686,8 +1686,8 @@
       "PCILT_EMA20"
     ],
     "2026-12-31": [
-      "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
