@@ -1810,10 +1810,10 @@
       "KTLEV_TRAILING"
     ],
     "2027-01-01": [
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_TRAILING",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
       "KTLEV_STOP",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
+      "KTLEV_TRAILING",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
