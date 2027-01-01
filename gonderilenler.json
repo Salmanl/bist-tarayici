@@ -673,6 +673,12 @@
         "puan": 64,
         "stop": 6.04,
         "hedef_2r": 7.42
+      },
+      "ENKAI": {
+        "fiyat": 82.45,
+        "puan": 65,
+        "stop": 77.72,
+        "hedef_2r": 91.91
       }
     }
   },
@@ -1676,6 +1682,16 @@
       "hedef_2r": 7.42,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2027-01-01",
+      "sembol": "ENKAI",
+      "fiyat": 82.45,
+      "puan": 65,
+      "stop": 77.72,
+      "hedef_2r": 91.91,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1778,10 +1794,10 @@
       "KTLEV_TRAILING"
     ],
     "2027-01-01": [
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "PCILT_OLUMLU_Pay Geri Alımı",
       "KTLEV_TRAILING",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
