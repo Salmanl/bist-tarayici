@@ -10,7 +10,7 @@
     "ENJSA",
     "KTLEV"
   ],
-  "gun_sonu_gonderildi": "2026-12-31",
+  "gun_sonu_gonderildi": "2027-01-01",
   "portfoy_zirveler": {
     "CELHA": 33.02,
     "PGSUS": 172.5,
@@ -1826,13 +1826,13 @@
       "KTLEV_TRAILING"
     ],
     "2027-01-01": [
-      "KTLEV_TRAILING",
-      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
       "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_STOP"
+      "KTLEV_STOP",
+      "KTLEV_TRAILING",
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
-  "haftalik_karne_gonderildi": "2026-W51",
+  "haftalik_karne_gonderildi": "2027-W00",
   "portfoy_gorulen_haberler": {
     "THYAO|spk işlem yasağı: thyao ve diğer hisseler için kap duyurusu - finans hattı": "2026-12-18",
     "PGSUS|pegasus (pgsus) pay geri alım açıklaması - finans hattı": "2026-12-18",
