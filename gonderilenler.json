@@ -1778,9 +1778,10 @@
       "KTLEV_TRAILING"
     ],
     "2027-01-01": [
+      "THYAO_KIRMIZI_SPK / İşlem Yasağı",
       "KTLEV_STOP",
-      "PCILT_OLUMLU_Pay Geri Alımı",
-      "KTLEV_TRAILING"
+      "KTLEV_TRAILING",
+      "PCILT_OLUMLU_Pay Geri Alımı"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
@@ -1814,7 +1815,8 @@
     "PCILT|pc iletişim (pcılt) geri alım programını revize etti - finans hattı": "2026-12-30",
     "PCILT|pc iletişim, geri alım programında azami pay sayısını 6,15 milyona çıkardı - borsatek": "2026-12-30",
     "PCILT|pc iletişim’den 10 bin 200 lotluk pay geri alımı - urfadabugun": "2026-12-30",
-    "PCILT|pc iletişim'den (pcılt) ortalama 27,516 tl'den 35.833 lot pay geri alımı - borsatek": "2027-01-01"
+    "PCILT|pc iletişim'den (pcılt) ortalama 27,516 tl'den 35.833 lot pay geri alımı - borsatek": "2027-01-01",
+    "THYAO|mkk'dan 6 hisseye spk işlem yasağı: thyao ve 5 şirket listede - yatırımx": "2027-01-01"
   },
   "izleme_alarmlar": {
     "2026-12-18": [
