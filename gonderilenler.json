@@ -685,6 +685,12 @@
         "puan": 65,
         "stop": 130.08,
         "hedef_2r": 192.83
+      },
+      "ADESE": {
+        "fiyat": 0.46,
+        "puan": 64,
+        "stop": 0.41,
+        "hedef_2r": 0.56
       }
     }
   },
@@ -1708,6 +1714,16 @@
       "hedef_2r": 192.83,
       "hedef_2r_goruldu": false,
       "stop_goruldu": false
+    },
+    {
+      "tarih": "2027-01-01",
+      "sembol": "ADESE",
+      "fiyat": 0.46,
+      "puan": 64,
+      "stop": 0.41,
+      "hedef_2r": 0.56,
+      "hedef_2r_goruldu": false,
+      "stop_goruldu": false
     }
   ],
   "portfoy_alarmlar": {
@@ -1811,9 +1827,9 @@
     ],
     "2027-01-01": [
       "KTLEV_TRAILING",
-      "KTLEV_STOP",
       "THYAO_KIRMIZI_SPK / İşlem Yasağı",
-      "PCILT_OLUMLU_Pay Geri Alımı"
+      "PCILT_OLUMLU_Pay Geri Alımı",
+      "KTLEV_STOP"
     ]
   },
   "haftalik_karne_gonderildi": "2026-W51",
