@@ -1795,8 +1795,8 @@
     ],
     "2027-01-01": [
       "KTLEV_STOP",
-      "KTLEV_TRAILING",
       "PCILT_OLUMLU_Pay Geri Alımı",
+      "KTLEV_TRAILING",
       "THYAO_KIRMIZI_SPK / İşlem Yasağı"
     ]
   },
